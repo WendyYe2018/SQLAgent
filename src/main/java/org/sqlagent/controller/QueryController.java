@@ -1,42 +1,69 @@
 package org.sqlagent.controller;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
+import org.sqlagent.config.DatabaseContextHolder;
 import org.sqlagent.dto.QueryRequest;
 import org.sqlagent.dto.QueryResponse;
-import org.sqlagent.service.AgentExecutionLogService;
+import org.sqlagent.service.EmbeddingService;
 import org.sqlagent.service.OllamaAiService;
 
 import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api")
+@Slf4j
 public class QueryController {
 
     private final OllamaAiService ollamaAiService;
-    private final AgentExecutionLogService agentExecutionLogService;
+    private final EmbeddingService embeddingService;
+    private final DatabaseContextHolder databaseContextHolder;
 
     public QueryController(
             OllamaAiService ollamaAiService,
-            AgentExecutionLogService agentExecutionLogService) {
+            EmbeddingService embeddingService,
+            DatabaseContextHolder databaseContextHolder) {
         this.ollamaAiService = ollamaAiService;
-        this.agentExecutionLogService = agentExecutionLogService;
+        this.embeddingService = embeddingService;
+        this.databaseContextHolder = databaseContextHolder;
     }
 
-
-    @GetMapping("/examples")
+    /**
+     * 推荐问题接口：用于 UI 左侧“换一批”与示例问题列表。
+     * 这里不做数据库上下文切换，纯粹返回示例问题。
+     */
+    @GetMapping("/api/examples")
     public List<String> examples(@RequestParam(value = "refresh", required = false, defaultValue = "false") boolean refresh) {
-        // 推荐问题先按稳定的 Ollama 生成链路走，不再在这里触发异步刷新或写入向量库。
         return ollamaAiService.generateExamples();
     }
 
-    @PostMapping("/query")
-    public QueryResponse query(
-            @RequestBody QueryRequest request) {
+    /**
+     * 统一查询入口：POST /api/query
+     *
+     * 设计说明：
+     * 1) 前端显式传 database；
+     * 2) 服务端按本次请求切到该 database 执行；
+     * 3) 不在 finally 里恢复旧库，否则会在真正查询前把上下文又改回去，导致 taobao/ssis 混用。
+     */
+    @PostMapping("/api/query")
+    public QueryResponse query(@RequestBody QueryRequest request) {
 
         QueryResponse response = new QueryResponse();
         try {
             String question = request.getQuestion();
+            String database = request.getDatabase();
+
+            if (database != null && !database.isBlank()) {
+                String normalizedDatabase = database.trim();
+                String currentDatabase = databaseContextHolder.getCurrentDatabase();
+                boolean switched = currentDatabase == null || !currentDatabase.equalsIgnoreCase(normalizedDatabase);
+                ollamaAiService.setActiveDatabase(database);
+                if (switched) {
+                    embeddingService.initializeSchemaCollection();
+                    log.info("请求数据库切换: database={}", normalizedDatabase);
+                }
+            }
+
             Map<String, Object> queryResult = ollamaAiService.queryWithRetry(question);
             String sql = (String) queryResult.getOrDefault("sql", "");
             List<Map<String, Object>> data = (List<Map<String, Object>>) queryResult.get("data");
@@ -66,8 +93,4 @@ public class QueryController {
         return response;
     }
 
-    @GetMapping("/agent-logs")
-    public List<Map<String, Object>> agentLogs() {
-        return agentExecutionLogService.getLogs();
-    }
 }

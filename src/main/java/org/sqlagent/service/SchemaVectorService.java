@@ -14,15 +14,17 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
 @Slf4j
 public class SchemaVectorService {
 
-    private static final String COLLECTION_NAME = "Taobao";
+    private static final String COLLECTION_NAME = "taobao";
     private static final String DATABASE_NAME = "Taobao";
 
     @Value("${ollama.base-url:http://localhost:11434}")
@@ -80,10 +82,12 @@ public class SchemaVectorService {
 
             List<Object> results = (List<Object>) response.get("result");
             StringBuilder builder = new StringBuilder();
+            Set<String> seenDocuments = new HashSet<>();
             for (Object item : results) {
-                if (!(item instanceof Map<?, ?> entry)) {
+                if (!(item instanceof Map<?, ?>)) {
                     continue;
                 }
+                Map<?, ?> entry = (Map<?, ?>) item;
                 Map<?, ?> payload = (Map<?, ?>) entry.get("payload");
                 if (payload == null) {
                     continue;
@@ -91,10 +95,14 @@ public class SchemaVectorService {
                 Object tableName = payload.get("table");
                 Object document = payload.get("document");
                 if (tableName != null && document != null) {
+                    String normalizedDocument = String.valueOf(document).trim();
+                    if (!seenDocuments.add(normalizedDocument)) {
+                        continue;
+                    }
                     builder.append("Table: ")
                             .append(tableName)
                             .append("\n")
-                            .append(document)
+                            .append(normalizedDocument)
                             .append("\n\n");
                 }
             }
@@ -150,18 +158,18 @@ public class SchemaVectorService {
             return;
         }
 
-        ensureCollection(points.get(0).get("vector") instanceof List<?> list ? ((List<?>) list).size() : 3);
+        Object firstVector = points.get(0).get("vector");
+        int vectorSize = firstVector instanceof List<?> ? ((List<?>) firstVector).size() : 3;
+        ensureCollection(vectorSize);
         upsertPoints(points);
         log.info("已写入 {} 个表的 schema metadata 到 Qdrant collection {}。", points.size(), COLLECTION_NAME);
     }
 
     private List<String> getTableNames() {
-        String sql = """
-                SELECT TABLE_NAME
-                FROM INFORMATION_SCHEMA.TABLES
-                WHERE TABLE_TYPE = 'BASE TABLE'
-                ORDER BY TABLE_NAME
-                """;
+        String sql = "SELECT TABLE_NAME "
+                + "FROM INFORMATION_SCHEMA.TABLES "
+                + "WHERE TABLE_TYPE = 'BASE TABLE' "
+                + "ORDER BY TABLE_NAME";
         return jdbcTemplate.queryForList(sql, String.class);
     }
 
@@ -242,14 +250,19 @@ public class SchemaVectorService {
         }
 
         Object embeddings = response.get("embeddings");
-        if (!(embeddings instanceof List<?> list) || list.isEmpty()) {
+        if (!(embeddings instanceof List<?>)) {
+            return List.of();
+        }
+        List<?> list = (List<?>) embeddings;
+        if (list.isEmpty()) {
             return List.of();
         }
 
         Object firstEmbedding = list.get(0);
-        if (!(firstEmbedding instanceof List<?> values)) {
+        if (!(firstEmbedding instanceof List<?>)) {
             return List.of();
         }
+        List<?> values = (List<?>) firstEmbedding;
 
         List<Double> vector = new ArrayList<>();
         for (Object value : values) {

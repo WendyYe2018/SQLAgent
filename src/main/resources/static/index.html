@@ -221,6 +221,16 @@
        <div class="layout">
            <main class="main">
                <div class="panel">
+                   <div class="example-header" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                       <div style="display: flex; align-items: center; gap: 8px;">
+                           <label for="databaseSelect" style="font-size: 14px; font-weight: 600;">数据库</label>
+                           <select id="databaseSelect" style="padding: 8px 10px; border-radius: 10px; border: 1px solid #d1d5db; background: white; min-width: 140px;">
+                               <option value="taobao">taobao</option>
+                               <option value="ssis">ssis</option>
+                           </select>
+                       </div>
+                       <span id="currentDatabaseBadge" style="background: #e0ecff; color: #2a5bd7; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: bold;">Current DB: taobao</span>
+                   </div>
                    <textarea id="question" placeholder="请输入问题，例如：统计最近30天的订单总数"></textarea>
                    <div class="actions">
                        <button class="primary" onclick="ask()">发送</button>
@@ -259,8 +269,13 @@
            answer: document.getElementById('answer'),
            sql: document.getElementById('sql'),
            tableResult: document.getElementById('table-result'),
-           examples: document.getElementById('examples')
+           examples: document.getElementById('examples'),
+           databaseSelect: document.getElementById('databaseSelect')
        };
+
+       function getCurrentDatabase() {
+           return (elements.databaseSelect && elements.databaseSelect.value) || 'taobao';
+       }
 
        function setEmptyTable() {
            elements.tableResult.innerHTML = '<div class="empty">暂无数据</div>';
@@ -343,12 +358,13 @@
        }
 
        function handleError(data) {
-           setAnswer('❌ ' + (data.error || '查询失败') + data.lastAttemptError);
+           setAnswer('❌ ' + (data.error || '查询失败') + (data.lastAttemptError ? '\n' + data.lastAttemptError : ''));
            setEmptyTable();
        }
 
        async function ask() {
            const question = elements.question.value.trim();
+           const database = getCurrentDatabase();
            if (!question) {
                setAnswer('请输入查询问题');
                return;
@@ -360,7 +376,7 @@
                    headers: {
                        'Content-Type': 'application/json'
                    },
-                   body: JSON.stringify({ question })
+                   body: JSON.stringify({ question, database })
                });
 
                const data = await response.json();
@@ -385,7 +401,19 @@
            }
        }
 
-       window.onload = () => loadExamples();
+       function updateCurrentDatabaseLabel() {
+           const currentDb = getCurrentDatabase();
+           const badge = document.getElementById('currentDatabaseBadge');
+           if (badge) {
+               badge.textContent = `Current DB: ${currentDb}`;
+           }
+       }
+
+       window.onload = () => {
+           updateCurrentDatabaseLabel();
+           elements.databaseSelect.addEventListener('change', updateCurrentDatabaseLabel);
+           loadExamples();
+       };
     </script>
 </body>
 

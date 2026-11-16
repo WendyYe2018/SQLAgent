@@ -16,6 +16,9 @@ ollama:
 qdrant:
   base-url: http://localhost:6333
 
+app:
+  database-name: Taobao
+
 logging:
   level:
     root: INFO

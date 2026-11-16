@@ -7,6 +7,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.sqlagent.config.DatabaseContextHolder;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -25,17 +26,31 @@ public class SchemaService {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    @Cacheable(value = "schema", key = "'database-schema'")
+    @Autowired
+    private DatabaseContextHolder databaseContextHolder;
+
+    private volatile String activeDatabaseName = "Taobao";
+
+    public void setActiveDatabaseName(String databaseName) {
+        if (databaseName != null && !databaseName.isBlank()) {
+            this.activeDatabaseName = databaseName;
+        }
+    }
+
+    public String getActiveDatabaseName() {
+        return activeDatabaseName;
+    }
+
+    @Cacheable(value = "schema", key = "#root.target.activeDatabaseName")
     public String getSchema() {
-        String schemaSql = """
-                SELECT
-                    TABLE_NAME,
-                    COLUMN_NAME,
-                    DATA_TYPE,
-                    IS_NULLABLE
-                FROM INFORMATION_SCHEMA.COLUMNS
-                ORDER BY TABLE_NAME,COLUMN_NAME
-                """;
+        String currentDatabase = databaseContextHolder.getCurrentDatabase();
+        if (currentDatabase != null && !currentDatabase.isBlank()) {
+            activeDatabaseName = currentDatabase;
+            jdbcTemplate = databaseContextHolder.getJdbcTemplate(currentDatabase);
+        }
+        String schemaSql = "SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, IS_NULLABLE "
+                + "FROM INFORMATION_SCHEMA.COLUMNS "
+                + "ORDER BY TABLE_NAME, COLUMN_NAME";
 
         try {
             List<Map<String,Object>> rows = jdbcTemplate.queryForList(schemaSql);
@@ -122,13 +137,11 @@ public class SchemaService {
     }
 
     private String getTableCommentFromDatabase(String tableName) {
-        String sql = """
-                SELECT CAST(value AS NVARCHAR(MAX)) AS table_comment
-                FROM sys.extended_properties
-                WHERE major_id = OBJECT_ID(?)
-                 AND minor_id = 0
-                 AND name = 'MS_Description'
-                """;
+        String sql = "SELECT CAST(value AS NVARCHAR(MAX)) AS table_comment "
+                + "FROM sys.extended_properties "
+                + "WHERE major_id = OBJECT_ID(?) "
+                + "AND minor_id = 0 "
+                + "AND name = 'MS_Description'";
         try {
             List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, tableName);
             if (rows.isEmpty()) {
@@ -158,16 +171,13 @@ public class SchemaService {
     }
 
     public String getTableRelationships(String tableName) {
-        String sql = """
-                SELECT
-                    OBJECT_NAME(fkc.parent_object_id) AS table_name,
-                    COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS column_name,
-                    OBJECT_NAME(fkc.referenced_object_id) AS referenced_table_name,
-                    COL_NAME(fkc.referenced_object_id, fkc.referenced_column_id) AS referenced_column_name
-                FROM sys.foreign_key_columns fkc
-                WHERE OBJECT_NAME(fkc.parent_object_id) = ?
-                ORDER BY COL_NAME(fkc.parent_object_id, fkc.parent_column_id)
-                """;
+        String sql = "SELECT OBJECT_NAME(fkc.parent_object_id) AS table_name, "
+                + "COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS column_name, "
+                + "OBJECT_NAME(fkc.referenced_object_id) AS referenced_table_name, "
+                + "COL_NAME(fkc.referenced_object_id, fkc.referenced_column_id) AS referenced_column_name "
+                + "FROM sys.foreign_key_columns fkc "
+                + "WHERE OBJECT_NAME(fkc.parent_object_id) = ? "
+                + "ORDER BY COL_NAME(fkc.parent_object_id, fkc.parent_column_id)";
 
         try {
             List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, tableName);

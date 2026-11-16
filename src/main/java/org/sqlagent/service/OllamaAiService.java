@@ -4,11 +4,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.scheduling.annotation.Async;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.sqlagent.config.DatabaseContextHolder;
 import org.sqlagent.util.SqlCleaner;
 import org.sqlagent.util.SqlValidator;
 
@@ -23,7 +23,14 @@ import java.util.Map;
 public class OllamaAiService {
 
     private static final Logger log = LoggerFactory.getLogger(OllamaAiService.class);
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
+
+    public OllamaAiService() {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(1000000);
+        factory.setReadTimeout(3000000);
+        this.restTemplate = new RestTemplate(factory);
+    }
 
     @Value("${ollama.base-url:http://localhost:11434}")
     private String ollamaBaseUrl;
@@ -44,7 +51,22 @@ public class OllamaAiService {
     PromptContextBuilder promptContextBuilder;
 
     @Autowired
-    AgentExecutionLogService agentExecutionLogService;
+    EmbeddingService embeddingService;
+
+    @Autowired
+    DatabaseContextHolder databaseContextHolder;
+
+    private volatile String activeDatabase = "Taobao";
+
+    public void setActiveDatabase(String database) {
+        if (database != null && !database.isBlank()) {
+            this.activeDatabase = database;
+            databaseContextHolder.setCurrentDatabase(database);
+            embeddingService.setDatabaseName(database);
+            schemaService.setActiveDatabaseName(database);
+            log.info("已切换 activeDatabase={}，collection={}，schema cache will refresh on next call", database, database);
+        }
+    }
 
     public String generateSql(String question) {
         return generateSql(question, null, null);
@@ -57,7 +79,9 @@ public class OllamaAiService {
                 : "Previous SQL:\n" + lastSql + "\n\nPrevious error:\n" + lastError;
 
         String relevantSchema = promptContextBuilder.buildSchemaContext(question);
+        String sampleRowsContext = promptContextBuilder.buildSampleRowsContext(relevantSchema);
         prompt = prompt.replace("{{schema}}", relevantSchema)
+                .replace("{{sample_rows}}", sampleRowsContext)
                 .replace("{{question}}", question)
                 .replace("{{retry_context}}", retryContext);
 
@@ -85,7 +109,7 @@ public class OllamaAiService {
                 result.put("status", "success");
                 result.put("sql", sql);
                 result.put("data", data);
-                agentExecutionLogService.recordSuccess(question, sql, data, 3, i + 1);
+
                 return result;
             } catch (Exception e) {
                 lastError = e.getMessage();
@@ -95,12 +119,12 @@ public class OllamaAiService {
                 attempt.put("error", lastError);
                 attempts.add(attempt);
                 log.warn("SQL 执行失败，重试第 {} 次，question={}，sql={}，error={}", i + 1, question, sql, lastError);
-                agentExecutionLogService.recordFailure(question, sql, lastError, i + 1, 3);
+
             }
         }
 
         String finalMessage = "我已经尝试了 3 次 SQL，但仍无法确定业务语义。请确认你要统计的定义，例如“已发货”还是“已完成”，以及对应字段名是什么。";
-        agentExecutionLogService.recordFailure(question, sql, finalMessage, 3, 3);
+
 
         Map<String, Object> result = new HashMap<>();
         result.put("status", "needs_clarification");

@@ -1,0 +1,27 @@
+Relationships:
+SSISIR_ErrorSummary 用来统计错误码总述[ExecutionId,ErrorCode]
+SSISIR_EventLog 是每个ExecutionId执行的日志详细信息，经常包含batchpoolid等相关错误具体信息
+- SSISIR_EventLog.ExecutionId -> SSISIR_ErrorSummary.ExecutionId
+
+Objective:
+- Find BatchPoolId values for SSISIR_ErrorSummary rows whose ErrorCode = 'WORKER_ALLOCATION_FAILED'.
+- Join SSISIR_EventLog on ExecutionId.
+- Extract the value that appears after 'BatchPoolId=' in SSISIR_EventLog.ErrorMessage.
+- Return only the batch pool value(s), not the full error message.
+
+Required SQL behavior:
+- Use only existing columns from these two tables.
+- Do not invent columns like Status, Message, ErrorCode unless they really exist in the schema.
+- Do not generate arbitrary transforms such as TRY_CAST(... AS INT) when the column is not known to be numeric.
+- If the text pattern is BatchPoolId=..., use SQL Server string functions such as PATINDEX and SUBSTRING to extract it.
+- Use SQL Server syntax only.
+- Return only SQL, no explanation.
+
+Example pattern:
+- BatchPoolId=ssisir-prod-pool-eastus-01
+- Expected output: ssisir-prod-pool-eastus-01
+
+Do not do this:
+- Do not create a query that filters on Status = 'WORKER_ALLOCATION_FAILED' if the real table uses ErrorCode.
+- Do not use nonexistent columns or unsupported functions.
+- Do not return the entire error message when the requirement is only the BatchPoolId value.

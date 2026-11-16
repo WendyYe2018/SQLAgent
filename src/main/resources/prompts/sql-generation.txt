@@ -27,6 +27,10 @@ Database Schema:
 
 {{schema}}
 
+Sample Rows Context:
+
+{{sample_rows}}
+
 User Question:
 
 {{question}}
