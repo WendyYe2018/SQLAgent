@@ -2,11 +2,9 @@ package org.sqlagent.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
-import org.sqlagent.config.DatabaseContextHolder;
+import org.sqlagent.application.query.QueryOrchestrator;
 import org.sqlagent.dto.QueryRequest;
 import org.sqlagent.dto.QueryResponse;
-import org.sqlagent.service.EmbeddingService;
-import org.sqlagent.service.OllamaAiService;
 
 import java.util.List;
 import java.util.Map;
@@ -15,26 +13,10 @@ import java.util.Map;
 @Slf4j
 public class QueryController {
 
-    private final OllamaAiService ollamaAiService;
-    private final EmbeddingService embeddingService;
-    private final DatabaseContextHolder databaseContextHolder;
+    private final QueryOrchestrator queryOrchestrator;
 
-    public QueryController(
-            OllamaAiService ollamaAiService,
-            EmbeddingService embeddingService,
-            DatabaseContextHolder databaseContextHolder) {
-        this.ollamaAiService = ollamaAiService;
-        this.embeddingService = embeddingService;
-        this.databaseContextHolder = databaseContextHolder;
-    }
-
-    /**
-     * 推荐问题接口：用于 UI 左侧“换一批”与示例问题列表。
-     * 这里不做数据库上下文切换，纯粹返回示例问题。
-     */
-    @GetMapping("/api/examples")
-    public List<String> examples(@RequestParam(value = "refresh", required = false, defaultValue = "false") boolean refresh) {
-        return ollamaAiService.generateExamples();
+    public QueryController(QueryOrchestrator queryOrchestrator) {
+        this.queryOrchestrator = queryOrchestrator;
     }
 
     /**
@@ -50,21 +32,19 @@ public class QueryController {
 
         QueryResponse response = new QueryResponse();
         try {
+            // 1) 读取本次请求参数
             String question = request.getQuestion();
             String database = request.getDatabase();
 
+            // 2) 如果前端指定了数据库，先切到该库再继续后续流程
             if (database != null && !database.isBlank()) {
                 String normalizedDatabase = database.trim();
-                String currentDatabase = databaseContextHolder.getCurrentDatabase();
-                boolean switched = currentDatabase == null || !currentDatabase.equalsIgnoreCase(normalizedDatabase);
-                ollamaAiService.setActiveDatabase(database);
-                if (switched) {
-                    embeddingService.initializeSchemaCollection();
-                    log.info("请求数据库切换: database={}", normalizedDatabase);
-                }
+                queryOrchestrator.setActiveDatabase(database);
+                log.info("请求数据库切换: database={}", normalizedDatabase);
             }
 
-            Map<String, Object> queryResult = ollamaAiService.queryWithRetry(question);
+            // 3) 统一走“生成 SQL -> 校验 -> 执行 -> 失败重试”的主链路
+            Map<String, Object> queryResult = queryOrchestrator.queryWithRetry(question);
             String sql = (String) queryResult.getOrDefault("sql", "");
             List<Map<String, Object>> data = (List<Map<String, Object>>) queryResult.get("data");
             response.setStatus((String) queryResult.getOrDefault("status", "success"));
@@ -74,16 +54,19 @@ public class QueryController {
             response.setLastAttemptSql((String) queryResult.get("lastAttemptSql"));
             response.setLastAttemptError((String) queryResult.get("lastAttemptError"));
 
+            // 4) 如果多次失败仍无法确定语义，直接返回澄清问题给前端
             if ("needs_clarification".equals(response.getStatus())) {
                 response.setAnswer(response.getClarificationQuestion());
                 response.setSql(response.getLastAttemptSql() != null ? response.getLastAttemptSql() : sql);
                 return response;
             }
 
-            String answer = ollamaAiService.generateAnswer(question, data);
+            // 5) SQL 执行成功后再生成自然语言回答
+            String answer = queryOrchestrator.generateAnswer(question, data);
             response.setAnswer(answer);
 
         } catch (Exception e) {
+            // 统一兜底错误响应，避免前端拿到 500 页面
             response.setAnswer("查询失败");
             response.setError(e.getMessage());
             response.setStatus("error");

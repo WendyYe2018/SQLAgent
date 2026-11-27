@@ -1,4 +1,4 @@
-package org.sqlagent.config;
+package org.sqlagent.db;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
@@ -32,6 +32,9 @@ public class DatabaseContextHolder {
     private final Map<String, String> qdrantCollectionByDatabase = new ConcurrentHashMap<>();
     private volatile String currentDatabase;
 
+    /**
+     * 启动时注册默认数据库，保证系统有一个可用上下文。
+     */
     @PostConstruct
     public void initialize() {
         String initialDatabase = defaultDatabaseName == null || defaultDatabaseName.isBlank() ? "Taobao" : defaultDatabaseName;
@@ -39,6 +42,9 @@ public class DatabaseContextHolder {
         registerDatabase(initialDatabase);
     }
 
+    /**
+     * 请求级切库入口：切换 currentDatabase，并确保 JDBC 与 collection 映射已注册。
+     */
     public void setCurrentDatabase(String databaseName) {
         if (databaseName == null || databaseName.isBlank()) {
             return;
@@ -55,6 +61,9 @@ public class DatabaseContextHolder {
         return getJdbcTemplate(currentDatabase);
     }
 
+    /**
+     * 按数据库名懒加载 JdbcTemplate，避免提前创建全部连接。
+     */
     public JdbcTemplate getJdbcTemplate(String databaseName) {
         if (databaseName == null || databaseName.isBlank()) {
             databaseName = defaultDatabaseName;
@@ -104,6 +113,9 @@ public class DatabaseContextHolder {
         return new JdbcTemplate(dataSource);
     }
 
+    /**
+     * 在默认 JDBC URL 基础上替换 databaseName，实现多库复用同一连接配置模板。
+     */
     private String buildJdbcUrl(String databaseName) {
         if (defaultJdbcUrl == null || defaultJdbcUrl.isBlank()) {
             return "jdbc:sqlserver://localhost:1434;databaseName=" + databaseName + ";encrypt=false";

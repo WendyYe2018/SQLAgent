@@ -1,0 +1,25 @@
+WORKER_ALLOCATION_FAILED
+
+Objective:
+- Find BatchPoolId values for SSISIR_ErrorSummary rows whose ErrorCode = 'WORKER_ALLOCATION_FAILED'.
+- Join SSISIR_EventLog on ExecutionId.
+- Extract the value that appears after 'BatchPoolId=' in SSISIR_EventLog.ErrorMessage.
+- Return only the batch pool value(s), not the full error message.
+
+Example pattern:
+- BatchPoolId=ssisir-prod-pool-eastus-01
+- Expected output: ssisir-prod-pool-eastus-01
+
+WITH CTE AS
+(
+    SELECT
+        e.ExecutionId,
+        value AS Line
+    FROM SSISIR_EventLog e
+    CROSS APPLY STRING_SPLIT(e.Message, CHAR(10))
+)
+SELECT
+    ExecutionId,
+    REPLACE(Line, 'BatchPoolId=', '') AS BatchPoolId
+FROM CTE
+WHERE Line LIKE 'BatchPoolId=%';

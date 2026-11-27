@@ -1,4 +1,4 @@
-package org.sqlagent.service;
+package org.sqlagent.retrieval.prompt;
 
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 @Service
-public class PromptService {
+public class PromptTemplateService {
 
     public String loadPrompt(String fileName) {
 

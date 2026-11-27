@@ -1,4 +1,4 @@
-package org.sqlagent.service;
+package org.sqlagent.storage.metadata;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -7,7 +7,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
-import org.sqlagent.config.DatabaseContextHolder;
+import org.sqlagent.db.DatabaseContextHolder;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -16,12 +16,11 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
 
 @Service
-public class SchemaService {
+public class DatabaseMetadataService {
 
-    private static final Logger log = LoggerFactory.getLogger(SchemaService.class);
+    private static final Logger log = LoggerFactory.getLogger(DatabaseMetadataService.class);
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -31,15 +30,22 @@ public class SchemaService {
 
     private volatile String activeDatabaseName = "Taobao";
 
+    /**
+     * 显式切换 metadata 服务当前数据库上下文。
+     * 该值会参与 @Cacheable 的 key，确保不同库的 schema 缓存隔离。
+     */
     public void setActiveDatabaseName(String databaseName) {
-        if (databaseName != null && !databaseName.isBlank()) {
-            this.activeDatabaseName = databaseName;
+        if (databaseName == null || databaseName.isBlank()) {
+            return;
         }
+        this.activeDatabaseName = databaseName.trim();
+        this.jdbcTemplate = databaseContextHolder.getJdbcTemplate(this.activeDatabaseName);
     }
 
     public String getActiveDatabaseName() {
         return activeDatabaseName;
     }
+
 
     @Cacheable(value = "schema", key = "#root.target.activeDatabaseName")
     public String getSchema() {

@@ -1,0 +1,4 @@
+Relationships:
+SSISIR_ErrorSummary 这张表你只需要关注统计错误码总述[ExecutionId,ErrorCode,starttime]三个字段
+SSISIR_EventLog 是每个ExecutionId执行的日志详细信息，经常包含batchpoolid等相关错误具体信息
+- SSISIR_EventLog.ExecutionId -> SSISIR_ErrorSummary.ExecutionId

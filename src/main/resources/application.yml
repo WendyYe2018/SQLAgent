@@ -18,6 +18,8 @@ qdrant:
 
 app:
   database-name: Taobao
+  logging:
+    full-prompt: true
 
 logging:
   level:

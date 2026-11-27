@@ -45,7 +45,7 @@
 
        .layout {
            display: grid;
-           grid-template-columns: 1fr 320px;
+           grid-template-columns: 1fr;
            gap: 24px;
            align-items: start;
        }
@@ -58,53 +58,12 @@
            padding: 20px;
        }
 
-       .examples-title {
-           margin: 0 0 16px 0;
-           font-size: 18px;
-       }
-
-       .example-list {
-           display: flex;
-           flex-direction: column;
-           gap: 10px;
-       }
-
        .example-header {
            display: flex;
            justify-content: space-between;
            align-items: center;
            gap: 12px;
            margin-bottom: 12px;
-       }
-
-       .refresh-btn {
-           border: 1px solid #dbeafe;
-           background: #eff6ff;
-           color: #2563eb;
-           border-radius: 10px;
-           padding: 8px 12px;
-           cursor: pointer;
-           font-size: 12px;
-           font-weight: bold;
-       }
-
-       .example-btn {
-           width: 100%;
-           border: 1px solid #dbeafe;
-           background: #f8fbff;
-           text-align: left;
-           padding: 12px 14px;
-           border-radius: 12px;
-           cursor: pointer;
-           color: #1f2937;
-           font-size: 14px;
-           transition: all 0.2s ease;
-       }
-
-       .example-btn:hover {
-           background: #edf5ff;
-           transform: translateY(-1px);
-           border-color: #bfdbfe;
        }
 
        .main {
@@ -253,13 +212,6 @@
                </div>
            </main>
 
-           <aside class="panel">
-               <div class="example-header">
-                   <h3 class="examples-title">💡 推荐问题</h3>
-                   <button class="refresh-btn" onclick="loadExamples(true)">换一批</button>
-               </div>
-               <div id="examples" class="example-list">加载中...</div>
-           </aside>
        </div>
     </div>
 
@@ -269,7 +221,6 @@
            answer: document.getElementById('answer'),
            sql: document.getElementById('sql'),
            tableResult: document.getElementById('table-result'),
-           examples: document.getElementById('examples'),
            databaseSelect: document.getElementById('databaseSelect')
        };
 
@@ -287,10 +238,6 @@
 
        function setSql(text) {
            elements.sql.value = text || '';
-       }
-
-       function fillQuestion(value) {
-           elements.question.value = value;
        }
 
        function renderTable(rows) {
@@ -319,34 +266,6 @@
 
            html += '</tbody></table>';
            elements.tableResult.innerHTML = html;
-       }
-
-       async function loadExamples(forceRefresh = false) {
-           elements.examples.innerHTML = '<div class="empty">加载中...</div>';
-
-           try {
-               const url = forceRefresh ? '/api/examples?refresh=true' : '/api/examples';
-               const response = await fetch(url);
-               const list = await response.json();
-
-               if (!list || list.length === 0) {
-                   elements.examples.innerHTML = '<div class="empty">暂无推荐问题</div>';
-                   return;
-               }
-
-               elements.examples.innerHTML = list
-                   .map(item => {
-                       const safeItem = item.replace(/'/g, "\\'");
-                       return `
-                           <button class="example-btn" onclick="fillQuestion('${safeItem}')">
-                               ${item}
-                           </button>
-                       `;
-                   })
-                   .join('');
-           } catch (error) {
-               elements.examples.innerHTML = '<div class="empty">推荐问题加载失败</div>';
-           }
        }
 
        function handleNeedsClarification(data) {
@@ -412,7 +331,6 @@
        window.onload = () => {
            updateCurrentDatabaseLabel();
            elements.databaseSelect.addEventListener('change', updateCurrentDatabaseLabel);
-           loadExamples();
        };
     </script>
 </body>

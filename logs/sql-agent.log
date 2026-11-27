@@ -1,1674 +1,341 @@
-2026-11-13T15:17:44.958+08:00  INFO 36732 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 36732 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T15:17:44.983+08:00 DEBUG 36732 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T15:17:44.985+08:00  INFO 36732 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T15:17:48.357+08:00  INFO 36732 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T15:17:48.424+08:00  INFO 36732 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T15:17:48.425+08:00  INFO 36732 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T15:17:48.620+08:00  INFO 36732 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T15:17:48.621+08:00  INFO 36732 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3498 ms
-2026-11-13T15:17:49.321+08:00  INFO 36732 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T15:17:50.659+08:00  INFO 36732 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 7c717d2a-a0e1-43e1-9fe0-1423aae8c54d
-2026-11-13T15:17:50.666+08:00  INFO 36732 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T15:17:57.185+08:00  WARN 36732 --- [main] o.sqlagent.service.SchemaVectorService   : 数据库 Taobao embedding 失败，跳过写入。
-2026-11-13T15:17:57.427+08:00  INFO 36732 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T15:17:58.373+08:00  INFO 36732 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T15:17:58.395+08:00  INFO 36732 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 14.972 seconds (process running for 16.179)
-2026-11-13T15:18:06.453+08:00  INFO 36732 --- [http-nio-8083-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-13T15:18:06.453+08:00  INFO 36732 --- [http-nio-8083-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-13T15:18:06.456+08:00  INFO 36732 --- [http-nio-8083-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
-2026-11-13T15:18:07.468+08:00  INFO 36732 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : 正在生成推荐问题
-2026-11-13T15:18:28.917+08:00 ERROR 36732 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : 调用 Ollama 失败，prompt=你是一名数据分析顾问。
+2026-11-27T10:00:41.575+08:00  INFO 30616 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 30616 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
+2026-11-27T10:00:41.584+08:00 DEBUG 30616 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
+2026-11-27T10:00:41.585+08:00  INFO 30616 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T10:00:42.548+08:00  INFO 30616 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+2026-11-27T10:00:42.563+08:00  INFO 30616 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-27T10:00:42.564+08:00  INFO 30616 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-11-27T10:00:42.616+08:00  INFO 30616 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-27T10:00:42.618+08:00  INFO 30616 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 977 ms
+2026-11-27T10:00:42.936+08:00  INFO 30616 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-11-27T10:00:43.235+08:00  INFO 30616 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
+2026-11-27T10:00:43.242+08:00  INFO 30616 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 2.165 seconds (process running for 2.612)
+2026-11-27T10:00:49.976+08:00  INFO 30616 --- [http-nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27T10:00:49.976+08:00  INFO 30616 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-27T10:00:49.980+08:00  INFO 30616 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2026-11-27T10:01:47.591+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL 向量库切换：database=ssis，collection=ssis
+2026-11-27T10:01:47.591+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : 已切换 activeDatabase=ssis，collection=ssis，schema cache will refresh on next call
+2026-11-27T10:01:47.591+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.sqlagent.controller.QueryController    : 请求数据库切换: database=ssis
+2026-11-27T10:01:47.591+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : 进入 SQL 重试轮次：attempt=1，question=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid
+2026-11-27T10:01:47.591+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : 开始生成 SQL：question=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid，retryContext=false，introspectionContext=false
+2026-11-27T10:01:53.166+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.r.prompt.PromptContextAssembler      : Schema 上下文已装配：question=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid，schemaChars=3947
+2026-11-27T10:01:53.169+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.r.prompt.PromptContextAssembler      : Sample rows 从当前 schema 提取成功：chars=3446
+2026-11-27T10:01:53.169+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.s.sqlmemory.QuestionSqlVectorStore   : 开始 Question-SQL 召回：collection=ssis_qa，limit=3，question=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid
+2026-11-27T10:01:56.014+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.s.sqlmemory.QuestionSqlVectorStore   : Embedding 完成：model=nomic-embed-text，textPreview=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid，vectorSize=768
+2026-11-27T10:01:56.039+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.s.sqlmemory.QuestionSqlVectorStore   : Qdrant Question-SQL 召回完成：collection=ssis_qa，hits=3
+2026-11-27T10:01:56.040+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.r.s.QuestionSqlMemoryService         : Question-SQL 召回：question=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid，requestLimit=3，retrieved=3
+2026-11-27T10:01:56.042+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.r.s.QuestionSqlMemoryService         : Question-SQL 召回格式化后条数：3
+2026-11-27T10:01:56.042+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.retrieval.sop.SopRetrievalService    : 开始 SOP 召回：database=ssis，topN=3，question=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid
+2026-11-27T10:01:56.048+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.retrieval.sop.SopRetrievalService    : 扫描到 SOP 文件：count=2，database=ssis
+2026-11-27T10:01:56.050+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.retrieval.sop.SopRetrievalService    : 命中 SOP：file=WORKER_ALLOCATION_FAILED.txt，score=0
+2026-11-27T10:01:56.050+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.retrieval.sop.SopRetrievalService    : 命中 SOP：file=ssis.txt，score=0
+2026-11-27T10:01:56.051+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.retrieval.sop.SopRetrievalService    : SOP 召回完成：selected=2，contextChars=981
+2026-11-27T10:01:56.051+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.r.prompt.PromptContextAssembler      : Prompt 预算裁剪：maxTokens=12000，schemaBudget=6600，sampleBudget=3000，examplesBudget=1800，sopBudget=1200，schemaChars=3947，sampleChars=3446，examplesChars=2131，sopChars=981
+2026-11-27T10:01:56.059+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : Prompt 组装完成：schemaChars=3947，sampleChars=3446，exampleChars=2131，sopChars=981，finalChars=12455，maxTokens=12000
+2026-11-27T10:01:56.059+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : Schema 预览：Table: SSISIR_ErrorSummary Columns: - EndTime (datetime) - ErrorCategory (varchar) - ErrorCode (varchar) - ExecutionId (bigint) - FolderName (varchar) - IRName (varchar) - IRNodeName (varchar) - PackageName (varchar) - PipelineRunId (varchar) - StartTime (datetime) - Status (varchar) Relationships: - no foreign keys Sample rows (top 10): - {EndTime=2024-10-01 09:00:20.0, ErrorCategory=Dependency, ...(truncated)
+2026-11-27T10:01:56.060+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : Sample rows 预览：Table: SSISIR_ErrorSummary Sample rows: - {EndTime=2024-10-01 09:00:20.0, ErrorCategory=Dependency, ErrorCode=SQL_CONNECTION_FAILED, ExecutionId=10001, FolderName=Finance, IRName=IR-Prod-EastUS, IRNodeName=Node-01, PackageName=LoadCustomer.dtsx, PipelineRunId=pipeline-001, StartTime=2024-10-01 09:00:00.0, Status=Failed} - {EndTime=2024-10-02 07:30:15.0, ErrorCategory=Security, ErrorCode=AKV_SECRET...(truncated)
+2026-11-27T10:01:56.060+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : Question-SQL 示例预览：1. Question: 我有一个错误 WORKER_ALLOCATION_FAILED 把具体的BatchPoolId 给我 SQL: WITH ErrorSummary AS ( SELECT ExecutionId, ErrorCode, StartTime FROM SSISIR_ErrorSummary WHERE ErrorCode = 'WORKER_ALLOCATION_FAILED' ), EventLogs AS ( SELECT ExecutionId, [Message] FROM SSISIR_EventLog ) SELECT SUBSTRING([Message], CHARINDEX('BatchPoolId=', [Message]) + 10, LEN([Message]) - CHARINDEX(',', [Message], CHARINDEX('B...(truncated)
+2026-11-27T10:01:56.060+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : SOP 预览：SOP File: WORKER_ALLOCATION_FAILED.txt Objective: - Find BatchPoolId values for SSISIR_ErrorSummary rows whose ErrorCode = 'WORKER_ALLOCATION_FAILED'. - Join SSISIR_EventLog on ExecutionId. - Extract the value that appears after 'BatchPoolId=' in SSISIR_EventLog.ErrorMessage. - Return only the batch pool value(s), not the full error message. Example pattern: - BatchPoolId=ssisir-prod-pool-eastus-0...(truncated)
+2026-11-27T10:01:56.061+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : SQL 生成 Prompt 预览：You are a Microsoft SQL Server expert. Generate SQL Server SQL only. Rules: 1. Use TOP instead of LIMIT. 2. Use GETDATE() instead of CURDATE(). 3. Use DATEADD() instead of DATE_SUB(). 4. Return SQL only. 5. Do not explain. 6. Do not use markdown. 7. Do not use code blocks. 8. Never generate DELETE UPDATE INSERT DROP. 9. Use ONLY the tables and columns listed below. 10. Do NOT invent tables. 11. Do NOT invent columns. 12. If a column does not exist in schema, do not use it. 13. Do not guess business meanings. Use only the schema and the provided sample rows to infer semantics. 14. Do not assume enum values; if a field is a category, inspect the sample rows before writing filters. 15. When calculating ratio or percentage, always use the total number of rows as the denominator. 16. If the previous SQL failed, fix it based on the previous error. Do not repeat the same invalid table or column names. 17. If a numeric-looking ID is stored as varchar/text in the schema, do not compare it with a quoted string unless the sample values clearly show string format; prefer converting to the actual column type or matching the real data pattern. 18. If the user mentions a numeric ID such as 37, an...(truncated)
+2026-11-27T10:01:56.062+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : SQL 生成完整 Prompt 开始 >>>
+You are a Microsoft SQL Server expert.
 
-根据数据库 Schema 和样例数据，生成十个最有可能被业务人员提问的问题。
+Generate SQL Server SQL only.
 
-强制规则：
-
-- 只使用真实存在的表名、列名和样例数据中的原始值，不允许猜测任何业务语义。
-- 不允许把英文值翻译成中文，不允许把中文业务名当成数据库字段值。
-- 如果样例数据中真实值是 Gold / Diamond / Silver / Premium / Standard，就只能输出这些英文原值，不能输出 金卡 / 钻石 / 白银 / 高级 / 标准。
-- 如果样例数据中没有某个值，就不要生成与该值相关的问题。
-- 不要假设某个字段代表“会员等级”“状态”“渠道”之类中文业务概念，除非这些字段和样例值明确支持这种解释。
-- 只基于数据库 Schema 和样例数据判断问题，不要靠常识补充业务含义。
-- 不要生成主键、ID、编号、customer_id、order_id、product_id 等标识字段相关问题。
-- 不要问“某个 ID 是多少”“某个 ID 对应的 XX 是什么”“按 ID 统计 / 过滤”的问题。
-- 只生成聚合统计、筛选、分组、状态维度、分类维度的问题。
-- 不要生成纯日期类的推荐问题；用户自己会输入日期范围。
-- 例如：不要生成“最近 30 天”“2025 年 6 月”“按日期统计”等一切和日期有关的问题。
-- 问题必须简短、可直接点击执行、不要生成 SQL。
-- 每行一个问题，返回十条。
-- 如果字段内容本身是英文，保留英文原值，不要翻译。
-
+Rules:
+1. Use TOP instead of LIMIT.
+2. Use GETDATE() instead of CURDATE().
+3. Use DATEADD() instead of DATE_SUB().
+4. Return SQL only.
+5. Do not explain.
+6. Do not use markdown.
+7. Do not use code blocks.
+8. Never generate DELETE UPDATE INSERT DROP.
+9. Use ONLY the tables and columns listed below.
+10. Do NOT invent tables.
+11. Do NOT invent columns.
+12. If a column does not exist in schema, do not use it.
+13. Do not guess business meanings. Use only the schema and the provided sample rows to infer semantics.
+14. Do not assume enum values; if a field is a category, inspect the sample rows before writing filters.
+15. When calculating ratio or percentage, always use the total number of rows as the denominator.
+16. If the previous SQL failed, fix it based on the previous error. Do not repeat the same invalid table or column names.
+17. If a numeric-looking ID is stored as varchar/text in the schema, do not compare it with a quoted string unless the sample values clearly show string format; prefer converting to the actual column type or matching the real data pattern.
+18. If the user mentions a numeric ID such as 37, and the schema shows the column is varchar or text, do not add quotes automatically just because the user wrote a string-like value; instead follow the actual column type and the sample data.
+19. For user identity filters, inspect sample rows first to confirm whether the identifier is stored as bigint, int, varchar, or includes prefixes like 'customer_'.
+20. If context is almost enough but a category/value is unclear, return an intermediate query with a leading comment "intermediate_sql" and only one SQL statement.
 
 Database Schema:
 
-Table: customers
-Table comment:
-- ﻿表：customers
-说明：客户主表，保存客户/会员/用户主体的基础信息。通常用于建立客户维度分析，关联订单、地址、支付、评价等表。可用于用户画像、复购分析、区域分布和客户消费行为研究。
-
-典型用途：
-- 按地域、渠道、等级等维度统计客户数量
-- 关联订单表做新增客户和复购客户分析
-- 关联 addresses、orders 等表，做收货和交易行为维度汇总
-
-注意：
-- customer_id、user_id 可能在不同系统中含义不同，需要和真实业务字段结合确认
-- 会员等级、客户状态等字段不要凭经验直接命名为中文语义，需以样例值为准
+Table: SSISIR_ErrorSummary
 Columns:
-- city
-- customer_id
-- customer_name
-- gender
-- member_level
-- register_time
-- source_channel
+- EndTime (datetime)
+- ErrorCategory (varchar)
+- ErrorCode (varchar)
+- ExecutionId (bigint)
+- FolderName (varchar)
+- IRName (varchar)
+- IRNodeName (varchar)
+- PackageName (varchar)
+- PipelineRunId (varchar)
+- StartTime (datetime)
+- Status (varchar)
 Relationships:
 - no foreign keys
 Sample rows (top 10):
-- {city=Los Angeles, customer_id=1, customer_name=Customer_1, gender=Female, member_level=Silver, register_time=2024-03-09 13:49:08.31, source_channel=Web}
-- {city=Chicago, customer_id=2, customer_name=Customer_2, gender=Male, member_level=Gold, register_time=2026-06-12 13:49:08.31, source_channel=TikTok}
-- {city=Houston, customer_id=3, customer_name=Customer_3, gender=Female, member_level=Diamond, register_time=2025-05-23 13:49:08.31, source_channel=Instagram}
-- {city=Seattle, customer_id=4, customer_name=Customer_4, gender=Male, member_level=Regular, register_time=2025-05-06 13:49:08.31, source_channel=Facebook}
-- {city=Austin, customer_id=5, customer_name=Customer_5, gender=Female, member_level=Silver, register_time=2026-06-16 13:49:08.31, source_channel=App}
-- {city=Miami, customer_id=6, customer_name=Customer_6, gender=Male, member_level=Gold, register_time=2025-08-01 13:49:08.31, source_channel=Web}
-- {city=Boston, customer_id=7, customer_name=Customer_7, gender=Female, member_level=Diamond, register_time=2025-01-24 13:49:08.31, source_channel=TikTok}
-- {city=Dallas, customer_id=8, customer_name=Customer_8, gender=Male, member_level=Regular, register_time=2024-04-06 13:49:08.31, source_channel=Instagram}
-- {city=San Diego, customer_id=9, customer_name=Customer_9, gender=Female, member_level=Silver, register_time=2026-05-27 13:49:08.31, source_channel=Facebook}
-- {city=New York, customer_id=10, customer_name=Customer_10, gender=Male, member_level=Gold, register_time=2024-05-06 13:49:08.31, source_channel=App}
+- {EndTime=2024-10-01 09:00:20.0, ErrorCategory=Dependency, ErrorCode=SQL_CONNECTION_FAILED, ExecutionId=10001, FolderName=Finance, IRName=IR-Prod-EastUS, IRNodeName=Node-01, PackageName=LoadCustomer.dtsx, PipelineRunId=pipeline-001, StartTime=2024-10-01 09:00:00.0, Status=Failed}
+- {EndTime=2024-10-02 07:30:15.0, ErrorCategory=Security, ErrorCode=AKV_SECRET_ACCESS_DENIED, ExecutionId=10002, FolderName=Finance, IRName=IR-Prod-EastUS, IRNodeName=Node-03, PackageName=LoadRevenue.dtsx, PipelineRunId=pipeline-002, StartTime=2024-10-02 07:30:00.0, Status=Failed}
+- {EndTime=2024-10-03 06:05:00.0, ErrorCategory=Infrastructure, ErrorCode=SSISIR_NODE_STARTUP_TIMEOUT, ExecutionId=10003, FolderName=Retail, IRName=IR-Prod-EastUS, IRNodeName=Node-05, PackageName=DailySales.dtsx, PipelineRunId=pipeline-003, StartTime=2024-10-03 06:00:00.0, Status=Failed}
+- {EndTime=2024-10-04 11:15:30.0, ErrorCategory=Dependency, ErrorCode=BLOB_STORAGE_AUTH_FAILURE, ExecutionId=10004, FolderName=SupplyChain, IRName=IR-Prod-EastUS, IRNodeName=Node-02, PackageName=ImportOrders.dtsx, PipelineRunId=pipeline-004, StartTime=2024-10-04 11:15:00.0, Status=Failed}
+- {EndTime=2024-11-01 08:03:02.0, ErrorCategory=Capacity, ErrorCode=WORKER_ALLOCATION_FAILED, ExecutionId=20001, FolderName=Finance, IRName=IR-EastUS-Prod, IRNodeName=Node-07, PackageName=FinanceETL.dtsx, PipelineRunId=pipeline-finance-001, StartTime=2024-11-01 08:00:00.0, Status=Failed}
+- {EndTime=2026-11-05 22:02:05.0, ErrorCategory=Capacity, ErrorCode=WORKER_ALLOCATION_FAILED, ExecutionId=30001, FolderName=Sales, IRName=IR-JPEast-Prod, IRNodeName=Node-11, PackageName=SalesSync.dtsx, PipelineRunId=pipeline-sales-003, StartTime=2026-11-05 22:00:00.0, Status=Failed}
 
-Table: inventory
+Table: SSISIR_EventLog
 Columns:
-- last_update_time
-- product_id
-- safety_stock
-- stock_quantity
-Relationships:
-- product_id -> products.product_id
-Sample rows (top 10):
-- {last_update_time=2026-11-10 13:49:08.373, product_id=1, safety_stock=240, stock_quantity=3003}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=2, safety_stock=311, stock_quantity=4637}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=3, safety_stock=249, stock_quantity=2926}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=4, safety_stock=377, stock_quantity=2938}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=5, safety_stock=342, stock_quantity=1505}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=6, safety_stock=156, stock_quantity=372}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=7, safety_stock=384, stock_quantity=1960}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=8, safety_stock=196, stock_quantity=1920}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=9, safety_stock=136, stock_quantity=2571}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=10, safety_stock=271, stock_quantity=849}
-
-Table: orders
-Table comment:
-- 表：orders
-说明：订单主表，保存用户下单后的交易记录。通常一条记录代表一次订单，包含订单金额、状态、下单时间、支付/物流关联信息，以及与客户和商品相关的外键。用于订单查询、成交统计、支付状态分析、退换货前置筛选等场景。
-
-典型用途：
-- 统计每日成交额、订单数量、转化率
-- 按订单状态筛选待支付/已支付/已发货/已完成订单
-- 关联 customers、payments、shipping 等表，做用户和履约维度分析
-
-注意：
-- 订单表通常不直接存商品明细，明细在 order_items 或 similar 表中
-- 订单状态、支付状态、配送状态值要结合真实数据字典确认，不能盲猜
-Columns:
-- create_time
-- customer_id
-- discount_amount
-- order_amount
-- order_id
-- order_status
-- payment_amount
-- payment_method
-- product_id
-- quantity
-- unit_price
-Relationships:
-- customer_id -> customers.customer_id
-- product_id -> products.product_id
-Sample rows (top 10):
-- {create_time=2026-08-14 13:49:08.39, customer_id=618, discount_amount=474.00, order_amount=1454.00, order_id=1, order_status=Completed, payment_amount=980.00, payment_method=CreditCard, product_id=33, quantity=3, unit_price=1454.00}
-- {create_time=2026-07-08 13:49:08.39, customer_id=334, discount_amount=222.00, order_amount=11805.00, order_id=2, order_status=Completed, payment_amount=11583.00, payment_method=BankTransfer, product_id=57, quantity=3, unit_price=3935.00}
-- {create_time=2025-12-07 13:49:08.39, customer_id=282, discount_amount=261.00, order_amount=4320.00, order_id=3, order_status=Completed, payment_amount=4059.00, payment_method=BankTransfer, product_id=68, quantity=5, unit_price=864.00}
-- {create_time=2026-06-08 13:49:08.39, customer_id=937, discount_amount=371.00, order_amount=6356.00, order_id=4, order_status=Completed, payment_amount=5985.00, payment_method=PayPal, product_id=78, quantity=1, unit_price=3178.00}
-- {create_time=2026-02-07 13:49:08.39, customer_id=787, discount_amount=407.00, order_amount=652.00, order_id=5, order_status=Completed, payment_amount=245.00, payment_method=CreditCard, product_id=62, quantity=1, unit_price=326.00}
-- {create_time=2026-06-19 13:49:08.39, customer_id=860, discount_amount=157.00, order_amount=11012.00, order_id=6, order_status=Refunded, payment_amount=10855.00, payment_method=BankTransfer, product_id=92, quantity=4, unit_price=2753.00}
-- {create_time=2026-04-08 13:49:08.39, customer_id=961, discount_amount=417.00, order_amount=6736.00, order_id=7, order_status=Completed, payment_amount=6319.00, payment_method=ApplePay, product_id=47, quantity=4, unit_price=1684.00}
-- {create_time=2026-06-27 13:49:08.39, customer_id=817, discount_amount=404.00, order_amount=2885.00, order_id=8, order_status=Completed, payment_amount=2481.00, payment_method=BankTransfer, product_id=4, quantity=2, unit_price=2885.00}
-- {create_time=2025-12-16 13:49:08.39, customer_id=322, discount_amount=460.00, order_amount=1648.00, order_id=9, order_status=Completed, payment_amount=1188.00, payment_method=BankTransfer, product_id=39, quantity=4, unit_price=824.00}
-- {create_time=2026-10-17 13:49:08.39, customer_id=100, discount_amount=494.00, order_amount=7989.00, order_id=10, order_status=Completed, payment_amount=7495.00, payment_method=BankTransfer, product_id=45, quantity=1, unit_price=2663.00}
-
-Table: products
-Columns:
-- brand_name
-- category_name
-- product_id
-- product_name
-- status
-- unit_price
+- Component (varchar)
+- EventId (bigint)
+- EventType (varchar)
+- ExecutionId (bigint)
+- Level (varchar)
+- Message (nvarchar)
+- Timestamp (datetime)
 Relationships:
 - no foreign keys
 Sample rows (top 10):
-- {brand_name=Microsoft, category_name=Laptop, product_id=1, product_name=Product_1, status=Active, unit_price=1812.00}
-- {brand_name=Lenovo, category_name=Tablet, product_id=2, product_name=Product_2, status=Active, unit_price=1430.00}
-- {brand_name=Huawei, category_name=Earbuds, product_id=3, product_name=Product_3, status=Active, unit_price=4465.00}
-- {brand_name=Dell, category_name=SmartHome, product_id=4, product_name=Product_4, status=Active, unit_price=3381.00}
-- {brand_name=Xiaomi, category_name=Phone, product_id=5, product_name=Product_5, status=Active, unit_price=425.00}
-- {brand_name=Apple, category_name=Laptop, product_id=6, product_name=Product_6, status=Active, unit_price=1847.00}
-- {brand_name=Microsoft, category_name=Tablet, product_id=7, product_name=Product_7, status=Active, unit_price=1993.00}
-- {brand_name=Lenovo, category_name=Earbuds, product_id=8, product_name=Product_8, status=Active, unit_price=1206.00}
-- {brand_name=Huawei, category_name=SmartHome, product_id=9, product_name=Product_9, status=Active, unit_price=3721.00}
-- {brand_name=Dell, category_name=Phone, product_id=10, product_name=Product_10, status=Active, unit_price=1304.00}
+- {Component=Package, EventId=1, EventType=PackageStart, ExecutionId=10001, Level=INFO, Message=Package execution started., Timestamp=2024-10-01 09:00:00.0}
+- {Component=ConnectionManager, EventId=2, EventType=Connect, ExecutionId=10001, Level=INFO, Message=Opening Azure SQL connection., Timestamp=2024-10-01 09:00:05.0}
+- {Component=ConnectionManager, EventId=3, EventType=Connect, ExecutionId=10001, Level=ERROR, Message=Login failed for user ETLService., Timestamp=2024-10-01 09:00:08.0}
+- {Component=ConnectionManager, EventId=4, EventType=Connect, ExecutionId=10001, Level=ERROR, Message=Cannot open database CustomerDW requested by login., Timestamp=2024-10-01 09:00:08.0}
+- {Component=Package, EventId=5, EventType=PackageEnd, ExecutionId=10001, Level=ERROR, Message=Package execution failed., Timestamp=2024-10-01 09:00:10.0}
+- {Component=KeyVault, EventId=10, EventType=GetSecret, ExecutionId=10002, Level=INFO, Message=Retrieving secret SQLPassword, Timestamp=2024-10-02 07:30:01.0}
+- {Component=KeyVault, EventId=11, EventType=Authentication, ExecutionId=10002, Level=ERROR, Message=Managed Identity authentication failed, Timestamp=2024-10-02 07:30:05.0}
+- {Component=KeyVault, EventId=12, EventType=Authorization, ExecutionId=10002, Level=ERROR, Message=Access denied to secret SQLPassword, Timestamp=2024-10-02 07:30:05.0}
+- {Component=Package, EventId=13, EventType=PackageEnd, ExecutionId=10002, Level=ERROR, Message=Package execution failed, Timestamp=2024-10-02 07:30:08.0}
+- {Component=IR, EventId=20, EventType=Startup, ExecutionId=10003, Level=INFO, Message=Starting Azure SSIS Integration Runtime, Timestamp=2024-10-03 06:00:00.0}
 
 
 
+Question-SQL Examples:
 
-org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error on POST request for "http://localhost:11434/api/generate": "{"error":"model runner has unexpectedly stopped, this may be due to resource limitations or an internal error, check ollama server logs for details"}"
-	at org.springframework.web.client.HttpServerErrorException.create(HttpServerErrorException.java:102) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:189) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:953) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:902) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.postForObject(RestTemplate.java:518) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.OllamaAiService.callOllama(OllamaAiService.java:115) ~[classes/:na]
-	at org.sqlagent.service.OllamaAiService.generateExamples(OllamaAiService.java:182) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheInterceptor.lambda$invoke$0(CacheInterceptor.java:55) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.invokeOperation(CacheAspectSupport.java:431) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.evaluate(CacheAspectSupport.java:601) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.execute(CacheAspectSupport.java:448) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.execute(CacheAspectSupport.java:410) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheInterceptor.invoke(CacheInterceptor.java:65) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.OllamaAiService$$SpringCGLIB$$0.generateExamples(<generated>) ~[classes/:na]
-	at org.sqlagent.controller.QueryController.examples(QueryController.java:30) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.46.jar:6.0]
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.46.jar:6.0]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1776) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:975) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:493) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+1. Question: 我有一个错误 WORKER_ALLOCATION_FAILED  把具体的BatchPoolId 给我
+   SQL: WITH ErrorSummary AS (
+    SELECT
+        ExecutionId,
+        ErrorCode,
+        StartTime
+    FROM
+        SSISIR_ErrorSummary
+    WHERE
+        ErrorCode = 'WORKER_ALLOCATION_FAILED'
+),
+EventLogs AS (
+    SELECT
+        ExecutionId,
+        [Message]
+    FROM
+        SSISIR_EventLog
+)
+SELECT
+    SUBSTRING([Message], CHARINDEX('BatchPoolId=', [Message]) + 10, LEN([Message]) - CHARINDEX(',', [Message], CHARINDEX('BatchPoolId=', [Message])) - 10) AS BatchPoolId
+FROM
+    EventLogs
+WHERE
+    ExecutionId IN (
+        SELECT
+            ExecutionId
+        FROM
+            ErrorSummary
+    )
+2. Question: 我最近一个月 有一个错误 WORKER_ALLOCATION_FAILED  把具体的BatchPoolId 给我
+   SQL: WITH ErrorSummary AS (
+    SELECT
+        ExecutionId,
+        ErrorCode,
+        StartTime
+    FROM
+        SSISIR_ErrorSummary
+    WHERE
+        ErrorCode = 'WORKER_ALLOCATION_FAILED'
+    AND
+        StartTime >= DATEADD(day, -30, GETDATE())
+),
+EventLogs AS (
+    SELECT
+        ExecutionId,
+        [Message]
+    FROM
+        SSISIR_EventLog
+)
+SELECT
+    SUBSTRING([Message], CHARINDEX('BatchPoolId=', [Message]) + 10, LEN([Message]) - CHARINDEX(',', [Message], CHARINDEX('BatchPoolId=', [Message])) - 10) AS BatchPoolId
+FROM
+    EventLogs
+WHERE
+    ExecutionId IN (
+        SELECT
+            ExecutionId
+        FROM
+            ErrorSummary
+    )
+3. Question: 我最近一个月 有一个错误 WORKER_ALLOCATION_FAILED  把具体的BatchPoolId 给我
+   SQL: WITH ErrorSummary AS (
+    SELECT
+        ExecutionId,
+        ErrorCode,
+        StartTime
+    FROM
+        SSISIR_ErrorSummary
+    WHERE
+        ErrorCode = 'WORKER_ALLOCATION_FAILED'
+    AND
+        StartTime >= DATEADD(day, -30, GETDATE())
+),
+EventLogs AS (
+    SELECT
+        ExecutionId,
+        [Message]
+    FROM
+        SSISIR_EventLog
+)
+SELECT
+    SUBSTRING([Message], CHARINDEX('BatchPoolId=', [Message]) + 10, LEN([Message]) - CHARINDEX(',', [Message], CHARINDEX('BatchPoolId=', [Message])) - 10) AS BatchPoolId
+FROM
+    EventLogs
+WHERE
+    ExecutionId IN (
+        SELECT
+            ExecutionId
+        FROM
+            ErrorSummary
+    )
 
-2026-11-13T15:18:28.943+08:00 ERROR 36732 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : 生成推荐问题失败，schema=Table: customers
-Table comment:
-- ﻿表：customers
-说明：客户主表，保存客户/会员/用户主体的基础信息。通常用于建立客户维度分析，关联订单、地址、支付、评价等表。可用于用户画像、复购分析、区域分布和客户消费行为研究。
+Sample Rows Context:
 
-典型用途：
-- 按地域、渠道、等级等维度统计客户数量
-- 关联订单表做新增客户和复购客户分析
-- 关联 addresses、orders 等表，做收货和交易行为维度汇总
+Table: SSISIR_ErrorSummary
+Sample rows:
+- {EndTime=2024-10-01 09:00:20.0, ErrorCategory=Dependency, ErrorCode=SQL_CONNECTION_FAILED, ExecutionId=10001, FolderName=Finance, IRName=IR-Prod-EastUS, IRNodeName=Node-01, PackageName=LoadCustomer.dtsx, PipelineRunId=pipeline-001, StartTime=2024-10-01 09:00:00.0, Status=Failed}
+- {EndTime=2024-10-02 07:30:15.0, ErrorCategory=Security, ErrorCode=AKV_SECRET_ACCESS_DENIED, ExecutionId=10002, FolderName=Finance, IRName=IR-Prod-EastUS, IRNodeName=Node-03, PackageName=LoadRevenue.dtsx, PipelineRunId=pipeline-002, StartTime=2024-10-02 07:30:00.0, Status=Failed}
+- {EndTime=2024-10-03 06:05:00.0, ErrorCategory=Infrastructure, ErrorCode=SSISIR_NODE_STARTUP_TIMEOUT, ExecutionId=10003, FolderName=Retail, IRName=IR-Prod-EastUS, IRNodeName=Node-05, PackageName=DailySales.dtsx, PipelineRunId=pipeline-003, StartTime=2024-10-03 06:00:00.0, Status=Failed}
+- {EndTime=2024-10-04 11:15:30.0, ErrorCategory=Dependency, ErrorCode=BLOB_STORAGE_AUTH_FAILURE, ExecutionId=10004, FolderName=SupplyChain, IRName=IR-Prod-EastUS, IRNodeName=Node-02, PackageName=ImportOrders.dtsx, PipelineRunId=pipeline-004, StartTime=2024-10-04 11:15:00.0, Status=Failed}
+- {EndTime=2024-11-01 08:03:02.0, ErrorCategory=Capacity, ErrorCode=WORKER_ALLOCATION_FAILED, ExecutionId=20001, FolderName=Finance, IRName=IR-EastUS-Prod, IRNodeName=Node-07, PackageName=FinanceETL.dtsx, PipelineRunId=pipeline-finance-001, StartTime=2024-11-01 08:00:00.0, Status=Failed}
+- {EndTime=2026-11-05 22:02:05.0, ErrorCategory=Capacity, ErrorCode=WORKER_ALLOCATION_FAILED, ExecutionId=30001, FolderName=Sales, IRName=IR-JPEast-Prod, IRNodeName=Node-11, PackageName=SalesSync.dtsx, PipelineRunId=pipeline-sales-003, StartTime=2026-11-05 22:00:00.0, Status=Failed}
 
-注意：
-- customer_id、user_id 可能在不同系统中含义不同，需要和真实业务字段结合确认
-- 会员等级、客户状态等字段不要凭经验直接命名为中文语义，需以样例值为准
-Columns:
-- city
-- customer_id
-- customer_name
-- gender
-- member_level
-- register_time
-- source_channel
+Table: SSISIR_EventLog
+Sample rows:
+- {Component=Package, EventId=1, EventType=PackageStart, ExecutionId=10001, Level=INFO, Message=Package execution started., Timestamp=2024-10-01 09:00:00.0}
+- {Component=ConnectionManager, EventId=2, EventType=Connect, ExecutionId=10001, Level=INFO, Message=Opening Azure SQL connection., Timestamp=2024-10-01 09:00:05.0}
+- {Component=ConnectionManager, EventId=3, EventType=Connect, ExecutionId=10001, Level=ERROR, Message=Login failed for user ETLService., Timestamp=2024-10-01 09:00:08.0}
+- {Component=ConnectionManager, EventId=4, EventType=Connect, ExecutionId=10001, Level=ERROR, Message=Cannot open database CustomerDW requested by login., Timestamp=2024-10-01 09:00:08.0}
+- {Component=Package, EventId=5, EventType=PackageEnd, ExecutionId=10001, Level=ERROR, Message=Package execution failed., Timestamp=2024-10-01 09:00:10.0}
+- {Component=KeyVault, EventId=10, EventType=GetSecret, ExecutionId=10002, Level=INFO, Message=Retrieving secret SQLPassword, Timestamp=2024-10-02 07:30:01.0}
+- {Component=KeyVault, EventId=11, EventType=Authentication, ExecutionId=10002, Level=ERROR, Message=Managed Identity authentication failed, Timestamp=2024-10-02 07:30:05.0}
+- {Component=KeyVault, EventId=12, EventType=Authorization, ExecutionId=10002, Level=ERROR, Message=Access denied to secret SQLPassword, Timestamp=2024-10-02 07:30:05.0}
+- {Component=Package, EventId=13, EventType=PackageEnd, ExecutionId=10002, Level=ERROR, Message=Package execution failed, Timestamp=2024-10-02 07:30:08.0}
+- {Component=IR, EventId=20, EventType=Startup, ExecutionId=10003, Level=INFO, Message=Starting Azure SSIS Integration Runtime, Timestamp=2024-10-03 06:00:00.0}
+
+SOP Context:
+
+SOP File: WORKER_ALLOCATION_FAILED.txt
+Objective:
+- Find BatchPoolId values for SSISIR_ErrorSummary rows whose ErrorCode = 'WORKER_ALLOCATION_FAILED'.
+- Join SSISIR_EventLog on ExecutionId.
+- Extract the value that appears after 'BatchPoolId=' in SSISIR_EventLog.ErrorMessage.
+- Return only the batch pool value(s), not the full error message.
+
+Example pattern:
+- BatchPoolId=ssisir-prod-pool-eastus-01
+- Expected output: ssisir-prod-pool-eastus-01
+
+WITH CTE AS
+(
+    SELECT
+        e.ExecutionId,
+        value AS Line
+    FROM SSISIR_EventLog e
+    CROSS APPLY STRING_SPLIT(e.Message, CHAR(10))
+)
+SELECT
+    ExecutionId,
+    REPLACE(Line, 'BatchPoolId=', '') AS BatchPoolId
+FROM CTE
+WHERE Line LIKE 'BatchPoolId=%';
+
+SOP File: ssis.txt
 Relationships:
-- no foreign keys
-Sample rows (top 10):
-- {city=Los Angeles, customer_id=1, customer_name=Customer_1, gender=Female, member_level=Silver, register_time=2024-03-09 13:49:08.31, source_channel=Web}
-- {city=Chicago, customer_id=2, customer_name=Customer_2, gender=Male, member_level=Gold, register_time=2026-06-12 13:49:08.31, source_channel=TikTok}
-- {city=Houston, customer_id=3, customer_name=Customer_3, gender=Female, member_level=Diamond, register_time=2025-05-23 13:49:08.31, source_channel=Instagram}
-- {city=Seattle, customer_id=4, customer_name=Customer_4, gender=Male, member_level=Regular, register_time=2025-05-06 13:49:08.31, source_channel=Facebook}
-- {city=Austin, customer_id=5, customer_name=Customer_5, gender=Female, member_level=Silver, register_time=2026-06-16 13:49:08.31, source_channel=App}
-- {city=Miami, customer_id=6, customer_name=Customer_6, gender=Male, member_level=Gold, register_time=2025-08-01 13:49:08.31, source_channel=Web}
-- {city=Boston, customer_id=7, customer_name=Customer_7, gender=Female, member_level=Diamond, register_time=2025-01-24 13:49:08.31, source_channel=TikTok}
-- {city=Dallas, customer_id=8, customer_name=Customer_8, gender=Male, member_level=Regular, register_time=2024-04-06 13:49:08.31, source_channel=Instagram}
-- {city=San Diego, customer_id=9, customer_name=Customer_9, gender=Female, member_level=Silver, register_time=2026-05-27 13:49:08.31, source_channel=Facebook}
-- {city=New York, customer_id=10, customer_name=Customer_10, gender=Male, member_level=Gold, register_time=2024-05-06 13:49:08.31, source_channel=App}
+SSISIR_ErrorSummary 这张表你只需要关注统计错误码总述[ExecutionId,ErrorCode,starttime]三个字段
+SSISIR_EventLog 是每个ExecutionId执行的日志详细信息，经常包含batchpoolid等相关错误具体信息
+- SSISIR_EventLog.ExecutionId -> SSISIR_ErrorSummary.ExecutionId
 
-Table: inventory
-Columns:
-- last_update_time
-- product_id
-- safety_stock
-- stock_quantity
-Relationships:
-- product_id -> products.product_id
-Sample rows (top 10):
-- {last_update_time=2026-11-10 13:49:08.373, product_id=1, safety_stock=240, stock_quantity=3003}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=2, safety_stock=311, stock_quantity=4637}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=3, safety_stock=249, stock_quantity=2926}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=4, safety_stock=377, stock_quantity=2938}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=5, safety_stock=342, stock_quantity=1505}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=6, safety_stock=156, stock_quantity=372}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=7, safety_stock=384, stock_quantity=1960}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=8, safety_stock=196, stock_quantity=1920}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=9, safety_stock=136, stock_quantity=2571}
-- {last_update_time=2026-11-10 13:49:08.373, product_id=10, safety_stock=271, stock_quantity=849}
-
-Table: orders
-Table comment:
-- 表：orders
-说明：订单主表，保存用户下单后的交易记录。通常一条记录代表一次订单，包含订单金额、状态、下单时间、支付/物流关联信息，以及与客户和商品相关的外键。用于订单查询、成交统计、支付状态分析、退换货前置筛选等场景。
-
-典型用途：
-- 统计每日成交额、订单数量、转化率
-- 按订单状态筛选待支付/已支付/已发货/已完成订单
-- 关联 customers、payments、shipping 等表，做用户和履约维度分析
-
-注意：
-- 订单表通常不直接存商品明细，明细在 order_items 或 similar 表中
-- 订单状态、支付状态、配送状态值要结合真实数据字典确认，不能盲猜
-Columns:
-- create_time
-- customer_id
-- discount_amount
-- order_amount
-- order_id
-- order_status
-- payment_amount
-- payment_method
-- product_id
-- quantity
-- unit_price
-Relationships:
-- customer_id -> customers.customer_id
-- product_id -> products.product_id
-Sample rows (top 10):
-- {create_time=2026-08-14 13:49:08.39, customer_id=618, discount_amount=474.00, order_amount=1454.00, order_id=1, order_status=Completed, payment_amount=980.00, payment_method=CreditCard, product_id=33, quantity=3, unit_price=1454.00}
-- {create_time=2026-07-08 13:49:08.39, customer_id=334, discount_amount=222.00, order_amount=11805.00, order_id=2, order_status=Completed, payment_amount=11583.00, payment_method=BankTransfer, product_id=57, quantity=3, unit_price=3935.00}
-- {create_time=2025-12-07 13:49:08.39, customer_id=282, discount_amount=261.00, order_amount=4320.00, order_id=3, order_status=Completed, payment_amount=4059.00, payment_method=BankTransfer, product_id=68, quantity=5, unit_price=864.00}
-- {create_time=2026-06-08 13:49:08.39, customer_id=937, discount_amount=371.00, order_amount=6356.00, order_id=4, order_status=Completed, payment_amount=5985.00, payment_method=PayPal, product_id=78, quantity=1, unit_price=3178.00}
-- {create_time=2026-02-07 13:49:08.39, customer_id=787, discount_amount=407.00, order_amount=652.00, order_id=5, order_status=Completed, payment_amount=245.00, payment_method=CreditCard, product_id=62, quantity=1, unit_price=326.00}
-- {create_time=2026-06-19 13:49:08.39, customer_id=860, discount_amount=157.00, order_amount=11012.00, order_id=6, order_status=Refunded, payment_amount=10855.00, payment_method=BankTransfer, product_id=92, quantity=4, unit_price=2753.00}
-- {create_time=2026-04-08 13:49:08.39, customer_id=961, discount_amount=417.00, order_amount=6736.00, order_id=7, order_status=Completed, payment_amount=6319.00, payment_method=ApplePay, product_id=47, quantity=4, unit_price=1684.00}
-- {create_time=2026-06-27 13:49:08.39, customer_id=817, discount_amount=404.00, order_amount=2885.00, order_id=8, order_status=Completed, payment_amount=2481.00, payment_method=BankTransfer, product_id=4, quantity=2, unit_price=2885.00}
-- {create_time=2025-12-16 13:49:08.39, customer_id=322, discount_amount=460.00, order_amount=1648.00, order_id=9, order_status=Completed, payment_amount=1188.00, payment_method=BankTransfer, product_id=39, quantity=4, unit_price=824.00}
-- {create_time=2026-10-17 13:49:08.39, customer_id=100, discount_amount=494.00, order_amount=7989.00, order_id=10, order_status=Completed, payment_amount=7495.00, payment_method=BankTransfer, product_id=45, quantity=1, unit_price=2663.00}
-
-Table: products
-Columns:
-- brand_name
-- category_name
-- product_id
-- product_name
-- status
-- unit_price
-Relationships:
-- no foreign keys
-Sample rows (top 10):
-- {brand_name=Microsoft, category_name=Laptop, product_id=1, product_name=Product_1, status=Active, unit_price=1812.00}
-- {brand_name=Lenovo, category_name=Tablet, product_id=2, product_name=Product_2, status=Active, unit_price=1430.00}
-- {brand_name=Huawei, category_name=Earbuds, product_id=3, product_name=Product_3, status=Active, unit_price=4465.00}
-- {brand_name=Dell, category_name=SmartHome, product_id=4, product_name=Product_4, status=Active, unit_price=3381.00}
-- {brand_name=Xiaomi, category_name=Phone, product_id=5, product_name=Product_5, status=Active, unit_price=425.00}
-- {brand_name=Apple, category_name=Laptop, product_id=6, product_name=Product_6, status=Active, unit_price=1847.00}
-- {brand_name=Microsoft, category_name=Tablet, product_id=7, product_name=Product_7, status=Active, unit_price=1993.00}
-- {brand_name=Lenovo, category_name=Earbuds, product_id=8, product_name=Product_8, status=Active, unit_price=1206.00}
-- {brand_name=Huawei, category_name=SmartHome, product_id=9, product_name=Product_9, status=Active, unit_price=3721.00}
-- {brand_name=Dell, category_name=Phone, product_id=10, product_name=Product_10, status=Active, unit_price=1304.00}
+Introspection Context:
 
 
 
-org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error on POST request for "http://localhost:11434/api/generate": "{"error":"model runner has unexpectedly stopped, this may be due to resource limitations or an internal error, check ollama server logs for details"}"
-	at org.springframework.web.client.HttpServerErrorException.create(HttpServerErrorException.java:102) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:189) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:953) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:902) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.postForObject(RestTemplate.java:518) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.OllamaAiService.callOllama(OllamaAiService.java:115) ~[classes/:na]
-	at org.sqlagent.service.OllamaAiService.generateExamples(OllamaAiService.java:182) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheInterceptor.lambda$invoke$0(CacheInterceptor.java:55) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.invokeOperation(CacheAspectSupport.java:431) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.evaluate(CacheAspectSupport.java:601) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.execute(CacheAspectSupport.java:448) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.execute(CacheAspectSupport.java:410) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheInterceptor.invoke(CacheInterceptor.java:65) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.OllamaAiService$$SpringCGLIB$$0.generateExamples(<generated>) ~[classes/:na]
-	at org.sqlagent.controller.QueryController.examples(QueryController.java:30) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.46.jar:6.0]
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.46.jar:6.0]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1776) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:975) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:493) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+User Question:
 
-2026-11-13T15:18:28.967+08:00 ERROR 36732 --- [http-nio-8083-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error on POST request for "http://localhost:11434/api/generate": "{"error":"model runner has unexpectedly stopped, this may be due to resource limitations or an internal error, check ollama server logs for details"}"] with root cause
+最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid
 
-org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error on POST request for "http://localhost:11434/api/generate": "{"error":"model runner has unexpectedly stopped, this may be due to resource limitations or an internal error, check ollama server logs for details"}"
-	at org.springframework.web.client.HttpServerErrorException.create(HttpServerErrorException.java:102) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:189) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:953) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:902) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.postForObject(RestTemplate.java:518) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.OllamaAiService.callOllama(OllamaAiService.java:115) ~[classes/:na]
-	at org.sqlagent.service.OllamaAiService.generateExamples(OllamaAiService.java:182) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheInterceptor.lambda$invoke$0(CacheInterceptor.java:55) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.invokeOperation(CacheAspectSupport.java:431) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.evaluate(CacheAspectSupport.java:601) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.execute(CacheAspectSupport.java:448) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheAspectSupport.execute(CacheAspectSupport.java:410) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.cache.interceptor.CacheInterceptor.invoke(CacheInterceptor.java:65) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.OllamaAiService$$SpringCGLIB$$0.generateExamples(<generated>) ~[classes/:na]
-	at org.sqlagent.controller.QueryController.examples(QueryController.java:30) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.46.jar:6.0]
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.2.11.jar:6.2.11]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.46.jar:6.0]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1776) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:975) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:493) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.46.jar:10.1.46]
-	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
 
-2026-11-13T15:18:29.896+08:00  INFO 36732 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : 正在生成推荐问题
-2026-11-13T15:21:21.965+08:00  INFO 36732 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: 1. 按地域统计客户数量。
-2. 按会员等级统计客户数量。
-3. 按渠道统计客户数量。
-4. 按客户状态统计客户数量。
-5. 按客户注册日期分组统计客户数量。
-6. 按客户性别统计客户数量。
-7. 按产品类别统计库存量。
-8. 按产品品牌统计库存量。
-9. 按库存状态统计库存量。
-10. 按订单状态统计订单数量。
-2026-11-13T15:24:44.128+08:00  INFO 36732 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T15:24:44.141+08:00  INFO 36732 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T15:24:44.149+08:00  INFO 36732 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T15:24:44.154+08:00  INFO 36732 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T15:29:07.745+08:00  INFO 7932 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 7932 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T15:29:07.748+08:00 DEBUG 7932 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T15:29:07.750+08:00  INFO 7932 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T15:29:09.832+08:00  INFO 7932 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T15:29:09.867+08:00  INFO 7932 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T15:29:09.867+08:00  INFO 7932 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T15:29:09.980+08:00  INFO 7932 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T15:29:09.982+08:00  INFO 7932 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2148 ms
-2026-11-13T15:29:10.503+08:00  INFO 7932 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T15:29:11.589+08:00  INFO 7932 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 46dc1583-e406-49a1-bf1a-b7131fe5e91b
-2026-11-13T15:29:11.593+08:00  INFO 7932 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T15:29:15.214+08:00  WARN 7932 --- [main] o.sqlagent.service.SchemaVectorService   : 数据库 Taobao embedding 失败，跳过写入。
-2026-11-13T15:29:15.315+08:00  INFO 7932 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T15:29:15.816+08:00  INFO 7932 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T15:29:15.824+08:00  INFO 7932 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 9.106 seconds (process running for 10.165)
-2026-11-13T15:29:55.723+08:00  INFO 7932 --- [http-nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-13T15:29:55.724+08:00  INFO 7932 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-13T15:29:55.727+08:00  INFO 7932 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
-2026-11-13T15:29:56.229+08:00  INFO 7932 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : 正在生成推荐问题
-2026-11-13T15:29:59.451+08:00  INFO 7932 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : 正在生成推荐问题
-2026-11-13T15:32:40.795+08:00  INFO 7932 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: 1. 按地区统计不同会员等级的客户数量。
-2. 统计不同会员等级的客户在不同渠道的分布。
-3. 按产品类别分析不同会员等级的客户购买行为。
-4. 统计不同会员等级的客户在不同月份的订单数量。
-5. 按订单状态筛选已完成订单的客户数量。
-6. 分析不同会员等级的客户在不同渠道下的订单金额分布。
-7. 按产品类别统计不同会员等级客户的订单数量。
-8. 统计不同会员等级的客户在不同渠道下的订单数量。
-9. 按产品类别统计不同会员等级的客户购买金额。
-10. 统计不同会员等级的客户在不同时间段内的订单数量。
-2026-11-13T15:33:02.836+08:00  INFO 7932 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: 1. 按城市统计客户数量
-2. 按会员等级统计客户数量
-3. 按渠道统计客户数量
-4. 按会员等级和城市统计客户数量
-5. 按状态统计订单数量
-6. 按渠道和会员等级统计订单数量
-7. 按会员等级和状态筛选订单数量
-8. 按城市统计库存数量
-9. 按会员等级统计库存数量
-10. 按状态和城市统计库存数量
-2026-11-13T15:37:21.421+08:00  INFO 7932 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T15:37:21.435+08:00  INFO 7932 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T15:37:21.441+08:00  INFO 7932 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T15:37:21.446+08:00  INFO 7932 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T15:42:17.434+08:00  INFO 47536 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 47536 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T15:42:17.438+08:00 DEBUG 47536 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T15:42:17.440+08:00  INFO 47536 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T15:42:19.271+08:00  INFO 47536 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T15:42:19.296+08:00  INFO 47536 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T15:42:19.296+08:00  INFO 47536 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T15:42:19.426+08:00  INFO 47536 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T15:42:19.426+08:00  INFO 47536 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1891 ms
-2026-11-13T15:42:19.922+08:00  INFO 47536 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T15:42:20.835+08:00  INFO 47536 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 40362541-e497-4ea6-b763-4efda5c23a27
-2026-11-13T15:42:20.837+08:00  INFO 47536 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T15:42:23.986+08:00  WARN 47536 --- [main] o.sqlagent.service.SchemaVectorService   : 写入 schema 向量到 Qdrant 失败，collection=Taobao
 
-org.springframework.web.client.HttpClientErrorException$BadRequest: 400 Bad Request on PUT request for "http://localhost:6333/collections/Taobao/points": "{"status":{"error":"Format error in JSON body: value Taobao is not a valid point ID, valid values are either an unsigned integer or a UUID"},"time":0.0}"
-	at org.springframework.web.client.HttpClientErrorException.create(HttpClientErrorException.java:103) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:186) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:953) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:902) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.put(RestTemplate.java:578) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.SchemaVectorService.upsertPoints(SchemaVectorService.java:218) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.seedDatabaseMetadata(SchemaVectorService.java:85) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.initializeSchemaCollection(SchemaVectorService.java:47) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:429) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1818) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1221) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1187) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1123) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.sqlagent.SqlAgentApplication.main(SqlAgentApplication.java:17) ~[classes/:na]
+<<< SQL 生成完整 Prompt 结束
+2026-11-27T10:03:32.936+08:00  INFO 30616 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaLlmGateway    : Ollama 原始返回: 根据你提供的SQL和SOP文件内容，我们需要找到最近30天内发生错误码为`WORKER_ALLOCATION_FAILED`的`ExecutionId`，并提取`SSISIR_EventLog`表中对应行的`ErrorMessage`字段中`BatchPoolId=`后的值。
 
-2026-11-13T15:42:23.994+08:00  INFO 47536 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入数据库 Taobao 的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T15:42:24.104+08:00  INFO 47536 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T15:42:24.776+08:00  INFO 47536 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T15:42:24.788+08:00  INFO 47536 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 8.206 seconds (process running for 9.029)
-2026-11-13T15:45:46.596+08:00  INFO 47536 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T15:45:46.608+08:00  INFO 47536 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T15:45:46.613+08:00  INFO 47536 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T15:45:46.618+08:00  INFO 47536 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T15:45:57.446+08:00  INFO 43580 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 43580 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T15:45:57.451+08:00 DEBUG 43580 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T15:45:57.453+08:00  INFO 43580 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T15:45:59.819+08:00  INFO 43580 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T15:45:59.863+08:00  INFO 43580 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T15:45:59.864+08:00  INFO 43580 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T15:46:00.046+08:00  INFO 43580 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T15:46:00.048+08:00  INFO 43580 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2519 ms
-2026-11-13T15:46:00.817+08:00  INFO 43580 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T15:46:01.948+08:00  INFO 43580 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: ddafb311-9b82-40ac-a4c9-20d19ea0d0a0
-2026-11-13T15:46:01.953+08:00  INFO 43580 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T15:46:04.022+08:00 DEBUG 43580 --- [main] o.sqlagent.service.SchemaVectorService   : 确保 Qdrant collection Taobao 失败，通常说明集合已存在或 Qdrant 未启动。collection=Taobao
+以下是实现此目标的SQL语句：
 
-org.springframework.web.client.HttpClientErrorException$Conflict: 409 Conflict on PUT request for "http://localhost:6333/collections/Taobao": "{"status":{"error":"Wrong input: Collection `Taobao` already exists!"},"time":0.0344227}"
-	at org.springframework.web.client.HttpClientErrorException.create(HttpClientErrorException.java:121) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:186) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:953) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:902) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.put(RestTemplate.java:578) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.SchemaVectorService.ensureCollection(SchemaVectorService.java:209) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.seedDatabaseMetadata(SchemaVectorService.java:85) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.initializeSchemaCollection(SchemaVectorService.java:48) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:429) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1818) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1221) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1187) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1123) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.sqlagent.SqlAgentApplication.main(SqlAgentApplication.java:17) ~[classes/:na]
-
-2026-11-13T15:46:04.257+08:00  INFO 43580 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入数据库 Taobao 的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T15:46:04.506+08:00  INFO 43580 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T15:46:05.747+08:00  INFO 43580 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T15:46:05.768+08:00  INFO 43580 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 9.219 seconds (process running for 9.988)
-2026-11-13T15:48:17.009+08:00  INFO 43580 --- [http-nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-13T15:48:17.011+08:00  INFO 43580 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-13T15:48:17.015+08:00  INFO 43580 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
-2026-11-13T15:48:17.446+08:00  INFO 43580 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : 正在生成推荐问题
-2026-11-13T15:50:53.121+08:00  INFO 43580 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: 1. 按地域统计不同会员等级的客户数量。
-2. 按状态筛选并统计已完成订单的数量。
-3. 按客户等级和产品类别统计销售总额。
-4. 按来源渠道统计客户注册数量。
-5. 按库存和安全库存生成产品缺货预警。
-6. 按产品类别和客户等级筛选订单数量。
-7. 按客户等级和状态统计客户购买总额。
-8. 按客户等级和来源渠道统计客户数量。
-9. 按库存和安全库存生成低库存预警。
-10. 按客户等级和产品类别统计客户购买数量。
-2026-11-13T15:54:19.971+08:00  INFO 43580 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T15:54:19.985+08:00  INFO 43580 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T15:54:19.990+08:00  INFO 43580 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T15:54:19.995+08:00  INFO 43580 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T15:54:33.055+08:00  INFO 27976 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 27976 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T15:54:33.060+08:00 DEBUG 27976 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T15:54:33.061+08:00  INFO 27976 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T15:54:34.934+08:00  INFO 27976 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T15:54:34.957+08:00  INFO 27976 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T15:54:34.958+08:00  INFO 27976 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T15:54:35.223+08:00  INFO 27976 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T15:54:35.225+08:00  INFO 27976 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2075 ms
-2026-11-13T15:54:36.319+08:00  INFO 27976 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T15:54:37.621+08:00  INFO 27976 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: fee965df-01ce-4ef0-a959-af089c390500
-2026-11-13T15:54:37.626+08:00  INFO 27976 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T15:54:43.650+08:00  INFO 27976 --- [main] o.sqlagent.service.SchemaVectorService   : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T15:54:44.124+08:00  INFO 27976 --- [main] o.sqlagent.service.SchemaVectorService   : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T15:54:44.219+08:00  INFO 27976 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入数据库 Taobao 的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T15:54:44.350+08:00  INFO 27976 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T15:54:45.063+08:00  INFO 27976 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T15:54:45.082+08:00  INFO 27976 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 12.997 seconds (process running for 13.694)
-2026-11-13T15:58:29.228+08:00  INFO 27976 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T15:58:29.239+08:00  INFO 27976 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T15:58:29.245+08:00  INFO 27976 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T15:58:29.250+08:00  INFO 27976 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T16:04:54.566+08:00  INFO 38480 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 38480 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T16:04:54.568+08:00 DEBUG 38480 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T16:04:54.569+08:00  INFO 38480 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T16:04:58.022+08:00  INFO 38480 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T16:04:58.064+08:00  INFO 38480 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T16:04:58.066+08:00  INFO 38480 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T16:04:58.254+08:00  INFO 38480 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T16:04:58.257+08:00  INFO 38480 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3607 ms
-2026-11-13T16:04:59.350+08:00  INFO 38480 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T16:05:01.026+08:00  INFO 38480 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: a44c6b2f-c162-4b69-a32a-ea9bb2365d4a
-2026-11-13T16:05:01.029+08:00  INFO 38480 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T16:05:04.880+08:00  INFO 38480 --- [main] o.sqlagent.service.SchemaVectorService   : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:05:05.355+08:00  INFO 38480 --- [main] o.sqlagent.service.SchemaVectorService   : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:05:05.455+08:00  INFO 38480 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:05:05.606+08:00  INFO 38480 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T16:05:06.284+08:00  INFO 38480 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T16:05:06.297+08:00  INFO 38480 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 12.592 seconds (process running for 13.265)
-2026-11-13T16:06:33.563+08:00  INFO 38480 --- [http-nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-13T16:06:33.564+08:00  INFO 38480 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-13T16:06:33.568+08:00  INFO 38480 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
-2026-11-13T16:06:33.856+08:00  INFO 38480 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : 正在生成推荐问题
-2026-11-13T16:07:23.033+08:00  INFO 38480 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: 1. 分析不同渠道的订单成交情况。
-2. 不同会员等级的客户复购频率。
-3. 按日统计不同状态的订单数量。
-4. 按不同会员等级筛选客户订单总金额。
-5. 不同商品类别的订单成交数量分布。
-6. 按月统计不同支付方式的订单金额。
-7. 分析不同来源渠道的客户流失率。
-8. 产品类别中不同状态商品的库存量。
-9. 按客户来源渠道统计订单金额。
-10. 分析不同会员等级的客户满意度评分。
-2026-11-13T16:08:49.577+08:00  INFO 38480 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T16:08:49.587+08:00  INFO 38480 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T16:08:49.592+08:00  INFO 38480 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T16:08:49.596+08:00  INFO 38480 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T16:08:57.568+08:00  INFO 18600 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 18600 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T16:08:57.571+08:00 DEBUG 18600 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T16:08:57.572+08:00  INFO 18600 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T16:08:59.398+08:00  INFO 18600 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T16:08:59.423+08:00  INFO 18600 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T16:08:59.423+08:00  INFO 18600 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T16:08:59.525+08:00  INFO 18600 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T16:08:59.526+08:00  INFO 18600 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1867 ms
-2026-11-13T16:08:59.954+08:00  INFO 18600 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T16:09:00.874+08:00  INFO 18600 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: ab512c03-fda3-4f15-9bef-22a2593fac19
-2026-11-13T16:09:00.878+08:00  INFO 18600 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T16:09:03.578+08:00  INFO 18600 --- [main] o.sqlagent.service.SchemaVectorService   : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:09:04.033+08:00  INFO 18600 --- [main] o.sqlagent.service.SchemaVectorService   : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:09:04.105+08:00  INFO 18600 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:09:04.210+08:00  INFO 18600 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T16:09:04.794+08:00  INFO 18600 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T16:09:04.810+08:00  INFO 18600 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 8.127 seconds (process running for 8.797)
-2026-11-13T16:09:04.815+08:00  INFO 18600 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T16:09:04.828+08:00  INFO 18600 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T16:09:04.835+08:00  INFO 18600 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T16:09:05.143+08:00  INFO 18600 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T16:15:45.567+08:00  INFO 10052 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 10052 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T16:15:45.570+08:00 DEBUG 10052 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T16:15:45.571+08:00  INFO 10052 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T16:15:47.381+08:00  INFO 10052 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T16:15:47.411+08:00  INFO 10052 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T16:15:47.412+08:00  INFO 10052 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T16:15:47.509+08:00  INFO 10052 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T16:15:47.509+08:00  INFO 10052 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1851 ms
-2026-11-13T16:15:48.003+08:00  INFO 10052 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T16:15:48.911+08:00  INFO 10052 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: d7b84bb5-58a5-43ed-ab8d-41ab36797126
-2026-11-13T16:15:48.915+08:00  INFO 10052 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T16:15:52.597+08:00  INFO 10052 --- [main] org.sqlagent.service.EmbeddingService    : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:15:53.127+08:00  INFO 10052 --- [main] org.sqlagent.service.EmbeddingService    : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:15:53.226+08:00  INFO 10052 --- [main] org.sqlagent.service.EmbeddingService    : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:15:55.603+08:00  INFO 10052 --- [main] o.sqlagent.service.SchemaVectorService   : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:15:56.097+08:00  INFO 10052 --- [main] o.sqlagent.service.SchemaVectorService   : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:15:56.141+08:00  INFO 10052 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:15:56.225+08:00  INFO 10052 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T16:15:56.930+08:00  INFO 10052 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T16:15:56.943+08:00  INFO 10052 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 12.343 seconds (process running for 13.081)
-2026-11-13T16:16:45.197+08:00  INFO 10052 --- [http-nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-13T16:16:45.198+08:00  INFO 10052 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-13T16:16:45.201+08:00  INFO 10052 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
-2026-11-13T16:16:45.641+08:00  INFO 10052 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : 正在生成推荐问题
-2026-11-13T16:17:36.587+08:00  INFO 10052 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: 1. 按状态统计每个状态的订单数量。
-2. 按客户来源渠道统计订单数量。
-3. 按客户等级分类的客户数量。
-4. 按客户等级和状态过滤的客户数量。
-5. 按客户来源渠道和状态过滤的客户数量。
-6. 按客户等级和来源渠道过滤的客户数量。
-7. 按客户来源渠道和来源渠道级别过滤的客户数量。
-8. 按产品类别和客户等级过滤的订单数量。
-9. 按客户等级和产品状态过滤的订单数量。
-10. 按客户等级和产品类别过滤的客户数量。
-2026-11-13T16:17:42.846+08:00  INFO 10052 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : 收到请求: 3. 按客户等级分类的客户数量。
-2026-11-13T16:18:07.290+08:00  INFO 10052 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT 
-    member_level, 
-    COUNT(member_level) AS customer_count
-FROM 
-    customers
-GROUP BY 
-    member_level
-2026-11-13T16:18:07.319+08:00  INFO 10052 --- [http-nio-8083-exec-2] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] success question=3. 按客户等级分类的客户数量。 sql=SELECT 
-    member_level, 
-    COUNT(member_level) AS customer_count
-FROM 
-    customers
-GROUP BY 
-    member_level attempt=1/3 rows=4
-2026-11-13T16:19:41.825+08:00  INFO 10052 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T16:19:41.839+08:00  INFO 10052 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T16:19:41.845+08:00  INFO 10052 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T16:19:41.853+08:00  INFO 10052 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T16:19:56.075+08:00  INFO 42316 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 42316 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T16:19:56.078+08:00 DEBUG 42316 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T16:19:56.080+08:00  INFO 42316 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T16:20:00.581+08:00  INFO 42316 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T16:20:00.700+08:00  INFO 42316 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T16:20:00.702+08:00  INFO 42316 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T16:20:01.070+08:00  INFO 42316 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T16:20:01.073+08:00  INFO 42316 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4897 ms
-2026-11-13T16:20:02.697+08:00  INFO 42316 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T16:20:04.839+08:00  INFO 42316 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 14d1c826-a59a-4062-87e8-ffb1ffe366fc
-2026-11-13T16:20:04.845+08:00  INFO 42316 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T16:20:08.072+08:00  INFO 42316 --- [main] org.sqlagent.service.EmbeddingService    : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:20:08.629+08:00  INFO 42316 --- [main] org.sqlagent.service.EmbeddingService    : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:20:08.790+08:00  INFO 42316 --- [main] org.sqlagent.service.EmbeddingService    : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:20:11.333+08:00  INFO 42316 --- [main] o.sqlagent.service.SchemaVectorService   : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:20:11.911+08:00  INFO 42316 --- [main] o.sqlagent.service.SchemaVectorService   : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:20:11.959+08:00  INFO 42316 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:20:12.181+08:00  INFO 42316 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T16:20:14.126+08:00  INFO 42316 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T16:20:14.169+08:00  INFO 42316 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 19.047 seconds (process running for 19.692)
-2026-11-13T16:20:15.961+08:00  INFO 42316 --- [http-nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-13T16:20:15.962+08:00  INFO 42316 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-13T16:20:15.966+08:00  INFO 42316 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
-2026-11-13T16:20:16.584+08:00  INFO 42316 --- [http-nio-8083-exec-1] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=最近30天订单总数
-2026-11-13T16:20:16.586+08:00  INFO 42316 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : 收到请求: 最近30天订单总数
-2026-11-13T16:20:23.795+08:00  INFO 42316 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT COUNT(*) AS total_orders_last_30_days
-FROM orders
-WHERE create_time >= DATEADD(day, -30, GETDATE())
-2026-11-13T16:20:23.810+08:00  INFO 42316 --- [http-nio-8083-exec-1] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] success question=最近30天订单总数 sql=SELECT COUNT(*) AS total_orders_last_30_days
-FROM orders
-WHERE create_time >= DATEADD(day, -30, GETDATE()) attempt=1/3 rows=1
-2026-11-13T16:20:50.270+08:00  INFO 42316 --- [http-nio-8083-exec-3] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, products, orders]，question=这个商城里有多少个产品
-2026-11-13T16:20:50.272+08:00  INFO 42316 --- [http-nio-8083-exec-3] org.sqlagent.service.OllamaAiService     : 收到请求: 这个商城里有多少个产品
-2026-11-13T16:21:00.796+08:00  INFO 42316 --- [http-nio-8083-exec-3] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT COUNT(product_id) AS product_count
-FROM products;
-2026-11-13T16:21:00.817+08:00  INFO 42316 --- [http-nio-8083-exec-3] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] success question=这个商城里有多少个产品 sql=SELECT COUNT(product_id) AS product_count
-FROM products; attempt=1/3 rows=1
-2026-11-13T16:21:33.670+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, inventory, orders]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:21:33.674+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:21:40.549+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, inventory, orders]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:21:40.552+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:22:07.045+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())
-2026-11-13T16:22:07.047+08:00  WARN 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 1 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())，error=Unsafe SQL
-2026-11-13T16:22:07.048+08:00  WARN 42316 --- [http-nio-8083-exec-2] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE()) attempt=1/3 error=Unsafe SQL
-2026-11-13T16:22:07.551+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, inventory, orders]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:22:07.556+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:22:16.050+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-2026-11-13T16:22:16.221+08:00  WARN 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 1 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:22:16.224+08:00  WARN 42316 --- [http-nio-8083-exec-7] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37' attempt=1/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:22:16.867+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, inventory, orders]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:22:16.870+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:22:38.853+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())
-AND i.last_update_time <= DATEADD(day, 1, GETDATE())
-ORDER BY o.create_time DESC
-2026-11-13T16:22:38.855+08:00  WARN 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 2 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())
-AND i.last_update_time <= DATEADD(day, 1, GETDATE())
-ORDER BY o.create_time DESC，error=Unsafe SQL
-2026-11-13T16:22:38.856+08:00  WARN 42316 --- [http-nio-8083-exec-2] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())
-AND i.last_update_time <= DATEADD(day, 1, GETDATE())
-ORDER BY o.create_time DESC attempt=2/3 error=Unsafe SQL
-2026-11-13T16:22:39.569+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, inventory, orders]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:22:39.573+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:22:58.665+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-ORDER BY o.product_id;
-2026-11-13T16:22:58.817+08:00  WARN 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 2 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-ORDER BY o.product_id;，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-ORDER BY o.product_id;]; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:22:58.819+08:00  WARN 42316 --- [http-nio-8083-exec-7] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-ORDER BY o.product_id; attempt=2/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-ORDER BY o.product_id;]; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:23:00.178+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, inventory, orders]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:23:00.182+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:23:25.493+08:00  INFO 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())
-AND i.last_update_time <= DATEADD(day, 1, GETDATE())
-ORDER BY o.create_time DESC
-2026-11-13T16:23:25.496+08:00  WARN 42316 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 3 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())
-AND i.last_update_time <= DATEADD(day, 1, GETDATE())
-ORDER BY o.create_time DESC，error=Unsafe SQL
-2026-11-13T16:23:25.501+08:00  WARN 42316 --- [http-nio-8083-exec-2] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())
-AND i.last_update_time <= DATEADD(day, 1, GETDATE())
-ORDER BY o.create_time DESC attempt=3/3 error=Unsafe SQL
-2026-11-13T16:23:25.505+08:00  WARN 42316 --- [http-nio-8083-exec-2] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = '37' AND i.last_update_time >= DATEADD(day, -7, GETDATE())
-AND i.last_update_time <= DATEADD(day, 1, GETDATE())
-ORDER BY o.create_time DESC attempt=3/3 error=我已经尝试了 3 次 SQL，但仍无法确定业务语义。请确认你要统计的定义，例如“已发货”还是“已完成”，以及对应字段名是什么。
-2026-11-13T16:23:55.776+08:00  INFO 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-GROUP BY o.product_id, i.stock_quantity
-ORDER BY o.product_id;
-2026-11-13T16:23:55.868+08:00  WARN 42316 --- [http-nio-8083-exec-7] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 3 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-GROUP BY o.product_id, i.stock_quantity
-ORDER BY o.product_id;，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-GROUP BY o.product_id, i.stock_quantity
-ORDER BY o.product_id;]; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:23:55.870+08:00  WARN 42316 --- [http-nio-8083-exec-7] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-GROUP BY o.product_id, i.stock_quantity
-ORDER BY o.product_id; attempt=3/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-GROUP BY o.product_id, i.stock_quantity
-ORDER BY o.product_id;]; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:23:55.872+08:00  WARN 42316 --- [http-nio-8083-exec-7] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity, COUNT(*) OVER () AS total_product_count
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-WHERE o.customer_id = 'customer_37'
-GROUP BY o.product_id, i.stock_quantity
-ORDER BY o.product_id; attempt=3/3 error=我已经尝试了 3 次 SQL，但仍无法确定业务语义。请确认你要统计的定义，例如“已发货”还是“已完成”，以及对应字段名是什么。
-2026-11-13T16:25:12.556+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, products]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试
-2026-11-13T16:25:12.559+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试
-2026-11-13T16:25:55.628+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37
-2026-11-13T16:25:55.686+08:00  WARN 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 1 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试，sql=SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37，error=StatementCallback; uncategorized SQLException for SQL [SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37]; SQL state [S0002]; error code [208]; Invalid object name 'stock'.
-2026-11-13T16:25:55.688+08:00  WARN 42316 --- [http-nio-8083-exec-4] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试 sql=SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37 attempt=1/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37]; SQL state [S0002]; error code [208]; Invalid object name 'stock'.
-2026-11-13T16:25:56.191+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, products]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试
-2026-11-13T16:25:56.194+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试
-2026-11-13T16:26:34.628+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37
-2026-11-13T16:26:34.683+08:00  WARN 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 2 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试，sql=SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37，error=StatementCallback; uncategorized SQLException for SQL [SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37]; SQL state [S0002]; error code [208]; Invalid object name 'stock'.
-2026-11-13T16:26:34.685+08:00  WARN 42316 --- [http-nio-8083-exec-4] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试 sql=SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37 attempt=2/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37]; SQL state [S0002]; error code [208]; Invalid object name 'stock'.
-2026-11-13T16:26:35.207+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, products]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试
-2026-11-13T16:26:35.210+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试
-2026-11-13T16:27:02.096+08:00  INFO 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37
-2026-11-13T16:27:02.121+08:00  WARN 42316 --- [http-nio-8083-exec-4] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 3 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试，sql=SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37，error=StatementCallback; uncategorized SQLException for SQL [SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37]; SQL state [S0002]; error code [208]; Invalid object name 'stock'.
-2026-11-13T16:27:02.122+08:00  WARN 42316 --- [http-nio-8083-exec-4] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试 sql=SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37 attempt=3/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37]; SQL state [S0002]; error code [208]; Invalid object name 'stock'.
-2026-11-13T16:27:02.122+08:00  WARN 42316 --- [http-nio-8083-exec-4] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-
-不要传customer_37，传37你试试 sql=SELECT p.product_name, p.status, COALESCE(s.quantity, 0) AS inventory
-FROM customers c
-LEFT JOIN (
-    SELECT product_id, SUM(quantity) AS quantity
-    FROM stock
-    GROUP BY product_id
-) s ON c.customer_id = s.product_id
-JOIN products p ON s.product_id = p.product_id
-WHERE c.customer_id = 37 attempt=3/3 error=我已经尝试了 3 次 SQL，但仍无法确定业务语义。请确认你要统计的定义，例如“已发货”还是“已完成”，以及对应字段名是什么。
-2026-11-13T16:28:03.945+08:00  INFO 42316 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T16:28:03.974+08:00  INFO 42316 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T16:28:03.987+08:00  INFO 42316 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T16:28:04.001+08:00  INFO 42316 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T16:28:41.573+08:00  INFO 1660 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 1660 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T16:28:41.588+08:00 DEBUG 1660 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T16:28:41.595+08:00  INFO 1660 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T16:28:48.103+08:00  INFO 1660 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T16:28:48.203+08:00  INFO 1660 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T16:28:48.204+08:00  INFO 1660 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T16:28:48.522+08:00  INFO 1660 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T16:28:48.526+08:00  INFO 1660 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 6574 ms
-2026-11-13T16:28:49.773+08:00  INFO 1660 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T16:28:51.828+08:00  INFO 1660 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: e03ba35c-f604-4a61-9c04-28d2a5b6cdbf
-2026-11-13T16:28:51.836+08:00  INFO 1660 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T16:28:59.479+08:00  INFO 1660 --- [main] org.sqlagent.service.EmbeddingService    : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:29:01.480+08:00  INFO 1660 --- [main] org.sqlagent.service.EmbeddingService    : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:29:01.777+08:00  INFO 1660 --- [main] org.sqlagent.service.EmbeddingService    : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:29:09.245+08:00 DEBUG 1660 --- [main] o.sqlagent.service.SchemaVectorService   : 删除旧 Qdrant collection Taobao 失败，继续重建。collection=Taobao
-
-org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error on DELETE request for "http://localhost:6333/collections/Taobao": "{"status":{"error":"Service internal error: failed to rename file from ./storage\\collections\\Taobao to C:\\java\\qdrant-x86_64-pc-windows-msvc\\./storage\\.deleted\\YFyf7E: 拒绝访问。 (os error 5)"},"time":0.3909687}"
-	at org.springframework.web.client.HttpServerErrorException.create(HttpServerErrorException.java:102) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:189) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:953) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:902) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.delete(RestTemplate.java:636) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.SchemaVectorService.deleteCollectionIfExists(SchemaVectorService.java:280) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.ensureCollection(SchemaVectorService.java:263) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.seedTableMetadata(SchemaVectorService.java:153) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.initializeSchemaCollection(SchemaVectorService.java:49) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:429) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1818) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1221) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1187) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1123) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.sqlagent.SqlAgentApplication.main(SqlAgentApplication.java:17) ~[classes/:na]
-
-2026-11-13T16:29:09.279+08:00 DEBUG 1660 --- [main] o.sqlagent.service.SchemaVectorService   : 确保 Qdrant collection Taobao 失败，通常说明 Qdrant 未启动。collection=Taobao
-
-org.springframework.web.client.HttpClientErrorException$BadRequest: 400 Bad Request on PUT request for "http://localhost:6333/collections/Taobao": "{"status":{"error":"Wrong input: Can't create collection with name Taobao. Collection data already exists at ./storage\\collections\\Taobao"},"time":0.0022596}"
-	at org.springframework.web.client.HttpClientErrorException.create(HttpClientErrorException.java:103) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:186) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:953) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:902) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.put(RestTemplate.java:578) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.SchemaVectorService.ensureCollection(SchemaVectorService.java:269) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.seedTableMetadata(SchemaVectorService.java:153) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.initializeSchemaCollection(SchemaVectorService.java:49) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:429) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1818) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1221) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1187) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1123) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.sqlagent.SqlAgentApplication.main(SqlAgentApplication.java:17) ~[classes/:na]
-
-2026-11-13T16:29:09.296+08:00  WARN 1660 --- [main] o.sqlagent.service.SchemaVectorService   : 写入 schema 向量到 Qdrant 失败，collection=Taobao
-
-org.springframework.web.client.HttpClientErrorException$NotFound: 404 Not Found on PUT request for "http://localhost:6333/collections/Taobao/points": "{"status":{"error":"Not found: Collection `Taobao` doesn't exist!"},"time":0.0000341}"
-	at org.springframework.web.client.HttpClientErrorException.create(HttpClientErrorException.java:112) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:186) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:953) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:902) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.springframework.web.client.RestTemplate.put(RestTemplate.java:578) ~[spring-web-6.2.11.jar:6.2.11]
-	at org.sqlagent.service.SchemaVectorService.upsertPoints(SchemaVectorService.java:293) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.seedTableMetadata(SchemaVectorService.java:154) ~[classes/:na]
-	at org.sqlagent.service.SchemaVectorService.initializeSchemaCollection(SchemaVectorService.java:49) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:429) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1818) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1221) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1187) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1123) ~[spring-beans-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.11.jar:6.2.11]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.6.jar:3.5.6]
-	at org.sqlagent.SqlAgentApplication.main(SqlAgentApplication.java:17) ~[classes/:na]
-
-2026-11-13T16:29:09.301+08:00  INFO 1660 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:29:09.594+08:00  INFO 1660 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T16:29:11.887+08:00  INFO 1660 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T16:29:11.932+08:00  INFO 1660 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 35.878 seconds (process running for 37.693)
-2026-11-13T16:29:33.484+08:00  INFO 1660 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T16:29:33.525+08:00  INFO 1660 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T16:29:33.544+08:00  INFO 1660 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T16:29:33.561+08:00  INFO 1660 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-13T16:30:26.167+08:00  INFO 24424 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 24424 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
-2026-11-13T16:30:26.176+08:00 DEBUG 24424 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-11-13T16:30:26.180+08:00  INFO 24424 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-11-13T16:30:29.921+08:00  INFO 24424 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
-2026-11-13T16:30:29.963+08:00  INFO 24424 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-13T16:30:29.964+08:00  INFO 24424 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-11-13T16:30:30.125+08:00  INFO 24424 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-13T16:30:30.127+08:00  INFO 24424 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3677 ms
-2026-11-13T16:30:30.886+08:00  INFO 24424 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-13T16:30:31.965+08:00  INFO 24424 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 33460ebc-3a26-4032-b584-84459c45cf90
-2026-11-13T16:30:31.970+08:00  INFO 24424 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-13T16:30:40.101+08:00  INFO 24424 --- [main] org.sqlagent.service.EmbeddingService    : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:30:41.150+08:00  INFO 24424 --- [main] org.sqlagent.service.EmbeddingService    : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:30:41.301+08:00  INFO 24424 --- [main] org.sqlagent.service.EmbeddingService    : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:30:47.867+08:00  INFO 24424 --- [main] o.sqlagent.service.SchemaVectorService   : 已删除旧的 Qdrant collection Taobao，准备重建。
-2026-11-13T16:30:48.797+08:00  INFO 24424 --- [main] o.sqlagent.service.SchemaVectorService   : Qdrant collection Taobao 已按最新 schema 重建。
-2026-11-13T16:30:48.875+08:00  INFO 24424 --- [main] o.sqlagent.service.SchemaVectorService   : 已写入 4 个表的 schema metadata 到 Qdrant collection Taobao。
-2026-11-13T16:30:49.296+08:00  INFO 24424 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-13T16:30:50.785+08:00  INFO 24424 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
-2026-11-13T16:30:50.815+08:00  INFO 24424 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 26.791 seconds (process running for 29.049)
-2026-11-13T16:30:57.527+08:00  INFO 24424 --- [http-nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-13T16:30:57.528+08:00  INFO 24424 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-13T16:30:57.531+08:00  INFO 24424 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
-2026-11-13T16:30:57.958+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:30:57.963+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:30:58.943+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:30:58.949+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:30:59.658+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:30:59.679+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:31:56.694+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT
-	o.product_id,
-	i.stock_quantity
+```sql
+WITH ErrorSummary AS (
+    SELECT
+        e.ExecutionId,
+        e.ErrorCode,
+        e.StartTime
+    FROM
+        SSISIR_ErrorSummary e
+    WHERE
+        e.ErrorCode = 'WORKER_ALLOCATION_FAILED'
+    AND
+        e.StartTime >= DATEADD(day, -30, GETDATE())
+),
+EventLogs AS (
+    SELECT
+        e.ExecutionId,
+        SUBSTRING(e.Message, CHARINDEX('BatchPoolId=', e.Message) + 10, LEN(e.Message) - CHARINDEX(',', e.Message, CHARINDEX('BatchPoolId=', e.Message)) - 10) AS BatchPoolId
+    FROM
+        SSISIR_EventLog e
+)
+SELECT
+    es.ExecutionId,
+    es.ErrorCode,
+    es.StartTime,
+    el.BatchPoolId
 FROM
-	orders o
+    ErrorSummary es
 JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = 'customer_37'
+    EventLogs el
+ON
+    es.ExecutionId = el.ExecutionId
 ORDER BY
-	o.create_time DESC
-2026-11-13T16:31:56.880+08:00  WARN 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 1 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = 'customer_37'
-ORDER BY
-	o.create_time DESC，error=StatementCallback; uncategorized SQLException for SQL [SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = 'customer_37'
-ORDER BY
-	o.create_time DESC]; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:31:56.882+08:00  WARN 24424 --- [http-nio-8083-exec-1] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = 'customer_37'
-ORDER BY
-	o.create_time DESC attempt=1/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = 'customer_37'
-ORDER BY
-	o.create_time DESC]; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:31:57.263+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:31:57.268+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:32:10.006+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = 'customer_37'
-2026-11-13T16:32:10.044+08:00  WARN 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 1 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = 'customer_37'，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:32:10.046+08:00  WARN 24424 --- [http-nio-8083-exec-5] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = 'customer_37' attempt=1/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:32:10.371+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:32:10.374+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:32:24.398+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = 'customer_37'
-2026-11-13T16:32:24.429+08:00  WARN 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 1 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = 'customer_37'，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:32:24.430+08:00  WARN 24424 --- [http-nio-8083-exec-8] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = 'customer_37' attempt=1/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:32:25.079+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:32:25.084+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:32:53.024+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = customer_id
-ORDER BY
-	o.create_time DESC
-2026-11-13T16:32:53.060+08:00  WARN 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 2 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = customer_id
-ORDER BY
-	o.create_time DESC，error=StatementCallback; uncategorized SQLException for SQL [SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = customer_id
-ORDER BY
-	o.create_time DESC]; SQL state [S0001]; error code [209]; Ambiguous column name 'customer_id'.
-2026-11-13T16:32:53.062+08:00  WARN 24424 --- [http-nio-8083-exec-1] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = customer_id
-ORDER BY
-	o.create_time DESC attempt=2/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = customer_id
-ORDER BY
-	o.create_time DESC]; SQL state [S0001]; error code [209]; Ambiguous column name 'customer_id'.
-2026-11-13T16:32:53.884+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:32:53.888+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:33:29.336+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = CAST(c.customer_id AS VARCHAR(50)) AND o.customer_id = 'customer_37'
-2026-11-13T16:33:29.740+08:00  WARN 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 2 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = CAST(c.customer_id AS VARCHAR(50)) AND o.customer_id = 'customer_37'，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = CAST(c.customer_id AS VARCHAR(50)) AND o.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:33:29.744+08:00  WARN 24424 --- [http-nio-8083-exec-5] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = CAST(c.customer_id AS VARCHAR(50)) AND o.customer_id = 'customer_37' attempt=2/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = CAST(c.customer_id AS VARCHAR(50)) AND o.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:33:32.034+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:33:32.038+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:33:55.269+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id
-2026-11-13T16:33:55.295+08:00  WARN 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 2 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id]; SQL state [S0002]; error code [137]; Must declare the scalar variable "@customer_id".
-2026-11-13T16:33:55.298+08:00  WARN 24424 --- [http-nio-8083-exec-8] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id attempt=2/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id]; SQL state [S0002]; error code [137]; Must declare the scalar variable "@customer_id".
-2026-11-13T16:33:56.127+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.EmbeddingService    : Qdrant 命中相关表: [customers, orders, inventory]，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:33:56.131+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : 收到请求: 我是用户37号 我买了哪些商品 这些商品当前有多少库存
-2026-11-13T16:34:36.286+08:00  INFO 24424 --- [http-nio-8083-exec-1] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = 37
-ORDER BY
-	o.create_time DESC
-2026-11-13T16:34:36.555+08:00  INFO 24424 --- [http-nio-8083-exec-1] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] success question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT
-	o.product_id,
-	i.stock_quantity
-FROM
-	orders o
-JOIN
-	customers c ON o.customer_id = c.customer_id
-JOIN
-	inventory i ON o.product_id = i.product_id
-WHERE
-	c.customer_id = 37
-ORDER BY
-	o.create_time DESC attempt=3/3 rows=8
-2026-11-13T16:35:11.972+08:00  INFO 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = c.customer_id AND c.customer_id = 'customer_37'
-2026-11-13T16:35:12.025+08:00  WARN 24424 --- [http-nio-8083-exec-5] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 3 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = c.customer_id AND c.customer_id = 'customer_37'，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = c.customer_id AND c.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:35:12.028+08:00  WARN 24424 --- [http-nio-8083-exec-5] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = c.customer_id AND c.customer_id = 'customer_37' attempt=3/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = c.customer_id AND c.customer_id = 'customer_37']; SQL state [S0005]; error code [8114]; 当前命令期间出错(完成状态 0)。Error converting data type varchar to bigint.
-2026-11-13T16:35:12.030+08:00  WARN 24424 --- [http-nio-8083-exec-5] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.customer_id = c.customer_id AND c.customer_id = 'customer_37' attempt=3/3 error=我已经尝试了 3 次 SQL，但仍无法确定业务语义。请确认你要统计的定义，例如“已发货”还是“已完成”，以及对应字段名是什么。
-2026-11-13T16:35:35.543+08:00  INFO 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : Ollama 原始返回: SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id
-ORDER BY o.order_id DESC
-TOP 100 PERCENT
-2026-11-13T16:35:35.569+08:00  WARN 24424 --- [http-nio-8083-exec-8] org.sqlagent.service.OllamaAiService     : SQL 执行失败，重试第 3 次，question=我是用户37号 我买了哪些商品 这些商品当前有多少库存，sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id
-ORDER BY o.order_id DESC
-TOP 100 PERCENT，error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id
-ORDER BY o.order_id DESC
-TOP 100 PERCENT]; SQL state [S0002]; error code [137]; Must declare the scalar variable "@customer_id".
-2026-11-13T16:35:35.571+08:00  WARN 24424 --- [http-nio-8083-exec-8] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id
-ORDER BY o.order_id DESC
-TOP 100 PERCENT attempt=3/3 error=StatementCallback; uncategorized SQLException for SQL [SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id
-ORDER BY o.order_id DESC
-TOP 100 PERCENT]; SQL state [S0002]; error code [137]; Must declare the scalar variable "@customer_id".
-2026-11-13T16:35:35.572+08:00  WARN 24424 --- [http-nio-8083-exec-8] o.s.service.AgentExecutionLogService     : [AgentExecutionLog] failed question=我是用户37号 我买了哪些商品 这些商品当前有多少库存 sql=SELECT o.product_id, i.stock_quantity
-FROM orders o
-JOIN inventory i ON o.product_id = i.product_id
-JOIN customers c ON o.customer_id = c.customer_id
-WHERE c.customer_id = @customer_id
-ORDER BY o.order_id DESC
-TOP 100 PERCENT attempt=3/3 error=我已经尝试了 3 次 SQL，但仍无法确定业务语义。请确认你要统计的定义，例如“已发货”还是“已完成”，以及对应字段名是什么。
-2026-11-13T16:36:36.717+08:00  INFO 24424 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-13T16:36:36.781+08:00  INFO 24424 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-11-13T16:36:36.800+08:00  INFO 24424 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-13T16:36:36.823+08:00  INFO 24424 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+    es.StartTime DESC;
+```
+
+### 解释：
+
+1. **ErrorSummary CTE**:
+    - 从`SSISIR_ErrorSummary`中筛选出`ErrorCode`为`WORKER_ALLOCATION_FAILED`且`StartTime`在最近30天内的记录。
+    - 选择`ExecutionId`、`ErrorCode`和`StartTime`字段。
+
+2. **EventLogs CTE**:
+    - 从`SSISIR_EventLog`表中提取每个`ExecutionId`对应的`ErrorMessage`字段。
+    - 使用`SUBSTRING`函数来提取`ErrorMessage`中`BatchPoolId=`之后的值。
+    - 使用`CHARINDEX`和`LEN`函数来定位`BatchPoolId=`及其后面的字符。
+
+3. **最终查询**:
+    - 将`ErrorSummary`和`EventLogs`进行左连接，以确保匹配的`ExecutionId`。
+    - 选择`ErrorSummary`的`ExecutionId`、`ErrorCode`和`StartTime`，以及`EventLogs`的`BatchPoolId`。
+    - 排序结果按`StartTime`降序。
+
+这个SQL语句将返回最近30天内发生`WORKER_ALLOCATION_FAILED`错误的`ExecutionId`、`ErrorCode`、`StartTime`以及对应的具体`BatchPoolId`。
+2026-11-27T10:03:32.939+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : 最终 SQL 候选：WITH ErrorSummary AS ( SELECT e.ExecutionId, e.ErrorCode, e.StartTime FROM SSISIR_ErrorSummary e WHERE e.ErrorCode = 'WORKER_ALLOCATION_FAILED' AND e.StartTime >= DATEADD(day, -30, GETDATE()) ), EventLogs AS ( SELECT e.ExecutionId, SUBSTRING(e.Message, CHARINDEX('BatchPoolId=', e.Message) + 10, LEN(e.Message) - CHARINDEX(',', e.Message, CHARINDEX('BatchPoolId=', e.Message)) - 10) AS BatchPoolId FR...(truncated)
+2026-11-27T10:03:33.448+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.application.query.QueryOrchestrator  : 最终 SQL 执行成功：rows=6
+2026-11-27T10:03:33.448+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.r.s.QuestionSqlMemoryService         : 写入 Question-SQL 记忆：question=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid，sql=WITH ErrorSummary AS ( SELECT e.ExecutionId, e.ErrorCode, e.StartTime FROM SSISIR_ErrorSummary e WHERE e.ErrorCode = 'WORKER_ALLOCATION_FAILED' AND e.StartTime >= DATEADD(day, -30, GETDATE()) ), EventLogs AS ( SELECT e.ExecutionId, SUBSTRIN...(truncated)
+2026-11-27T10:03:33.449+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL 已写入本地记忆：collection=ssis_qa，question=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid，sql=WITH ErrorSummary AS ( SELECT e.ExecutionId, e.ErrorCode, e.StartTime FROM SSISIR_ErrorSummary e WHERE e.ErrorCode = 'WORKER_ALLOCATION_FAILED' AND e.StartTime >= DATEADD(day, -30, GETDATE()) ), EventLogs AS ( SELECT e.ExecutionId, SUBSTRIN...(truncated)
+2026-11-27T10:03:33.545+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.s.sqlmemory.QuestionSqlVectorStore   : Embedding 完成：model=nomic-embed-text，textPreview=最近30天错误workER_ALLOCATION_FAILED 对应的batchpoolid，vectorSize=768
+2026-11-27T10:03:33.568+08:00 DEBUG 30616 --- [http-nio-8083-exec-2] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL Qdrant 集合已存在：collection=ssis_qa
+2026-11-27T10:03:33.593+08:00  INFO 30616 --- [http-nio-8083-exec-2] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL 已写入 Qdrant：collection=ssis_qa，vectorSize=768
+2026-11-27T10:03:49.333+08:00  INFO 30616 --- [http-nio-8083-exec-2] org.sqlagent.service.OllamaLlmGateway    : Ollama 原始返回: 最近30天出现错误 "WORKER_ALLOCATION_FAILED" 对应的 BatchPoolId 为：Resizin, icatedNodes=30; CurrentDedicatedNodes=1, ze operation still in progress, l worker nodes failed to provision, delayed due to insufficient pool capacity。
