@@ -3,7 +3,7 @@ WORKER_ALLOCATION_FAILED
 Objective:
 - Find BatchPoolId values for SSISIR_ErrorSummary rows whose ErrorCode = 'WORKER_ALLOCATION_FAILED'.
 - Join SSISIR_EventLog on ExecutionId.
-- Extract the value that appears after 'BatchPoolId=' in SSISIR_EventLog.ErrorMessage.
+- Extract the value that appears after 'BatchPoolId=' in SSISIR_EventLog.Message.
 - Return only the batch pool value(s), not the full error message.
 
 Example pattern:

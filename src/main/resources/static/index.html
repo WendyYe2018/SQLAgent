@@ -88,6 +88,37 @@
            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
        }
 
+       input, select {
+           border: 1px solid #d1d5db;
+           border-radius: 10px;
+           padding: 8px 10px;
+           font-size: 14px;
+           background: #fff;
+       }
+
+       .score-buttons {
+           display: flex;
+           gap: 8px;
+           flex-wrap: wrap;
+       }
+
+       .score-btn {
+           min-width: 44px;
+           border: 1px solid #d1d5db;
+           background: #fff;
+           color: #111827;
+           border-radius: 10px;
+           padding: 8px 10px;
+           font-weight: 600;
+           cursor: pointer;
+       }
+
+       .score-btn.active {
+           background: #1d4ed8;
+           color: #fff;
+           border-color: #1d4ed8;
+       }
+
        #question {
            min-height: 100px;
        }
@@ -96,6 +127,24 @@
            display: flex;
            gap: 12px;
            align-items: center;
+       }
+
+       .secondary {
+           background: #eef2ff;
+           color: #1e40af;
+           border: 1px solid #c7d2fe;
+           border-radius: 12px;
+           padding: 10px 14px;
+           font-size: 14px;
+           font-weight: 600;
+           cursor: pointer;
+       }
+
+       .secondary:disabled {
+           background: #f3f4f6;
+           color: #9ca3af;
+           border-color: #e5e7eb;
+           cursor: not-allowed;
        }
 
        button.primary {
@@ -202,8 +251,32 @@
                </div>
 
                <div class="panel">
-                   <h3 class="sub-title">SQL</h3>
+                   <div class="actions" style="justify-content: space-between; margin-bottom: 10px;">
+                       <h3 class="sub-title" style="margin: 0;">SQL</h3>
+                   </div>
+                   <div class="actions" style="justify-content: space-between; margin-bottom: 10px;">
+                       <span class="empty">Prompt Trace ID: <code id="promptTraceId">-</code></span>
+                   </div>
                    <textarea id="sql" readonly></textarea>
+               </div>
+
+               <div class="panel">
+                   <h3 class="sub-title">📝 Prompt打分反馈</h3>
+                   <div class="actions" style="margin-bottom: 10px;">
+                       <label style="font-size: 14px;">评分(1-5)</label>
+                       <div class="score-buttons">
+                           <button class="score-btn active" data-score="5" type="button" onclick="selectPromptScore(5)">5</button>
+                           <button class="score-btn" data-score="4" type="button" onclick="selectPromptScore(4)">4</button>
+                           <button class="score-btn" data-score="3" type="button" onclick="selectPromptScore(3)">3</button>
+                           <button class="score-btn" data-score="2" type="button" onclick="selectPromptScore(2)">2</button>
+                           <button class="score-btn" data-score="1" type="button" onclick="selectPromptScore(1)">1</button>
+                       </div>
+                   </div>
+                   <textarea id="promptComment" placeholder="可选：这次结果哪里好/不好" style="min-height: 80px;"></textarea>
+                   <div class="actions" style="margin-top: 10px;">
+                       <button id="submitPromptFeedbackBtn" class="secondary" onclick="submitPromptFeedback()" disabled>提交Prompt评分</button>
+                       <span id="promptFeedbackStatus" class="empty"></span>
+                   </div>
                </div>
 
                <div class="panel">
@@ -221,7 +294,19 @@
            answer: document.getElementById('answer'),
            sql: document.getElementById('sql'),
            tableResult: document.getElementById('table-result'),
-           databaseSelect: document.getElementById('databaseSelect')
+           databaseSelect: document.getElementById('databaseSelect'),
+           promptTraceId: document.getElementById('promptTraceId'),
+           promptComment: document.getElementById('promptComment'),
+           submitPromptFeedbackBtn: document.getElementById('submitPromptFeedbackBtn'),
+           promptFeedbackStatus: document.getElementById('promptFeedbackStatus')
+       };
+
+       const queryState = {
+           lastQuestion: '',
+           lastSql: '',
+           lastDatabase: 'taobao',
+           lastPromptTraceId: '',
+           selectedPromptScore: 5
        };
 
        function getCurrentDatabase() {
@@ -238,6 +323,25 @@
 
        function setSql(text) {
            elements.sql.value = text || '';
+       }
+
+       function setPromptTraceId(traceId) {
+           elements.promptTraceId.innerText = traceId || '-';
+       }
+
+       function setPromptFeedbackStatus(text) {
+           elements.promptFeedbackStatus.innerText = text || '';
+       }
+
+       function updatePromptFeedbackButtonState(enabled) {
+           elements.submitPromptFeedbackBtn.disabled = !enabled;
+       }
+
+       function selectPromptScore(score) {
+           queryState.selectedPromptScore = score;
+           document.querySelectorAll('.score-btn').forEach(btn => {
+               btn.classList.toggle('active', Number(btn.dataset.score) === score);
+           });
        }
 
        function renderTable(rows) {
@@ -274,11 +378,15 @@
            setSql(sqlText);
            setAnswer(data.clarificationQuestion || '我已经尝试了 3 次 SQL，但仍需要您确认业务定义。');
            setEmptyTable();
+           setPromptTraceId(data.promptTraceId || '');
+           queryState.lastPromptTraceId = data.promptTraceId || '';
+           updatePromptFeedbackButtonState(Boolean(queryState.lastPromptTraceId));
        }
 
        function handleError(data) {
            setAnswer('❌ ' + (data.error || '查询失败') + (data.lastAttemptError ? '\n' + data.lastAttemptError : ''));
            setEmptyTable();
+           setPromptFeedbackStatus('');
        }
 
        async function ask() {
@@ -290,6 +398,8 @@
            }
 
            try {
+               updatePromptFeedbackButtonState(false);
+               setPromptFeedbackStatus('');
                const response = await fetch('/api/query', {
                    method: 'POST',
                    headers: {
@@ -306,6 +416,7 @@
                }
 
                setSql(data.sql || '');
+               setPromptTraceId(data.promptTraceId || '');
 
                if (data.error) {
                    handleError(data);
@@ -314,9 +425,54 @@
 
                setAnswer(data.answer || '');
                renderTable(data.data || []);
+               queryState.lastQuestion = question;
+               queryState.lastSql = data.sql || '';
+               queryState.lastDatabase = database;
+               queryState.lastPromptTraceId = data.promptTraceId || '';
+               updatePromptFeedbackButtonState(Boolean(queryState.lastPromptTraceId));
+               setPromptFeedbackStatus('');
            } catch (error) {
                setAnswer('❌ 请求失败，请稍后再试');
                setEmptyTable();
+               updatePromptFeedbackButtonState(false);
+               setPromptFeedbackStatus('');
+               setPromptTraceId('');
+           }
+       }
+
+       async function submitPromptFeedback() {
+           if (!queryState.lastPromptTraceId) {
+               setPromptFeedbackStatus('没有可评分的 Prompt Trace ID');
+               return;
+           }
+           try {
+               const score = Number(queryState.selectedPromptScore);
+               const comment = (elements.promptComment.value || '').trim();
+               const response = await fetch('/api/query/prompt-feedback', {
+                   method: 'POST',
+                   headers: {
+                       'Content-Type': 'application/json'
+                   },
+                   body: JSON.stringify({
+                       traceId: queryState.lastPromptTraceId,
+                       database: queryState.lastDatabase,
+                       score,
+                       comment
+                   })
+               });
+               const data = await response.json();
+               if (data.status === 'success' && data.updated) {
+                   if (data.savedToMemory) {
+                       setPromptFeedbackStatus('Prompt评分提交成功（高分SQL已入历史库）');
+                   } else {
+                       setPromptFeedbackStatus('Prompt评分提交成功');
+                   }
+                   updatePromptFeedbackButtonState(false);
+                   return;
+               }
+               setPromptFeedbackStatus('Prompt评分提交失败：ID不存在或已失效');
+           } catch (error) {
+               setPromptFeedbackStatus('Prompt评分提交失败，请稍后重试');
            }
        }
 
@@ -331,6 +487,9 @@
        window.onload = () => {
            updateCurrentDatabaseLabel();
            elements.databaseSelect.addEventListener('change', updateCurrentDatabaseLabel);
+           updatePromptFeedbackButtonState(false);
+           setPromptTraceId('');
+           selectPromptScore(5);
        };
     </script>
 </body>

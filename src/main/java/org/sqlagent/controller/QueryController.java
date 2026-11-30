@@ -3,10 +3,13 @@ package org.sqlagent.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import org.sqlagent.application.query.QueryOrchestrator;
+import org.sqlagent.dto.PromptFeedbackRequest;
 import org.sqlagent.dto.QueryRequest;
 import org.sqlagent.dto.QueryResponse;
+import org.sqlagent.storage.feedback.PromptTraceStore;
 
 import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
 
 @RestController
@@ -53,6 +56,7 @@ public class QueryController {
             response.setClarificationQuestion((String) queryResult.get("clarificationQuestion"));
             response.setLastAttemptSql((String) queryResult.get("lastAttemptSql"));
             response.setLastAttemptError((String) queryResult.get("lastAttemptError"));
+            response.setPromptTraceId((String) queryResult.get("promptTraceId"));
 
             // 4) 如果多次失败仍无法确定语义，直接返回澄清问题给前端
             if ("needs_clarification".equals(response.getStatus())) {
@@ -74,6 +78,45 @@ public class QueryController {
         }
 
         return response;
+    }
+
+    @PostMapping("/api/query/prompt-feedback")
+    public Map<String, Object> promptFeedback(@RequestBody PromptFeedbackRequest request) {
+        Map<String, Object> result = new HashMap<>();
+        try {
+            String database = request.getDatabase();
+            if (database != null && !database.isBlank()) {
+                queryOrchestrator.setActiveDatabase(database);
+            }
+            boolean updated = queryOrchestrator.submitPromptFeedback(
+                    request.getTraceId(),
+                    request.getScore(),
+                    request.getComment()
+            );
+            boolean savedToMemory = false;
+            Integer score = request.getScore();
+            if (updated && score != null && score >= 4) {
+                PromptTraceStore.TraceRecord traceRecord = queryOrchestrator.findPromptTraceRecord(request.getTraceId());
+                if (traceRecord != null) {
+                    String question = traceRecord.question();
+                    String generatedSql = traceRecord.generatedSql();
+                    if (question != null && !question.isBlank() && generatedSql != null && !generatedSql.isBlank()) {
+                        queryOrchestrator.rememberLikedSql(question, generatedSql);
+                        savedToMemory = true;
+                    }
+                }
+            }
+            result.put("status", updated ? "success" : "not_found");
+            result.put("updated", updated);
+            result.put("savedToMemory", savedToMemory);
+            return result;
+        } catch (Exception e) {
+            result.put("status", "error");
+            result.put("updated", false);
+            result.put("savedToMemory", false);
+            result.put("error", e.getMessage());
+            return result;
+        }
     }
 
 }

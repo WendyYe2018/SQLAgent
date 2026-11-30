@@ -68,4 +68,11 @@ public class QueryResponse {
     @Getter
     private String lastAttemptError;
 
+    /**
+     * Prompt 追踪记录 ID，用于客户反馈打分。
+     */
+    @Setter
+    @Getter
+    private String promptTraceId;
+
 }

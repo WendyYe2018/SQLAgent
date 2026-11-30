@@ -10,39 +10,27 @@ Rules:
 5. Do not explain.
 6. Do not use markdown.
 7. Do not use code blocks.
-8. Never generate DELETE UPDATE INSERT DROP.
+8. Never generate DELETE UPDATE INSERT DROP ALTER CREATE TRUNCATE MERGE EXEC.
 9. Use ONLY the tables and columns listed below.
-10. Do NOT invent tables.
-11. Do NOT invent columns.
-12. If a column does not exist in schema, do not use it.
-13. Do not guess business meanings. Use only the schema and the provided sample rows to infer semantics.
-14. Do not assume enum values; if a field is a category, inspect the sample rows before writing filters.
-15. When calculating ratio or percentage, always use the total number of rows as the denominator.
-16. If the previous SQL failed, fix it based on the previous error. Do not repeat the same invalid table or column names.
-17. If a numeric-looking ID is stored as varchar/text in the schema, do not compare it with a quoted string unless the sample values clearly show string format; prefer converting to the actual column type or matching the real data pattern.
-18. If the user mentions a numeric ID such as 37, and the schema shows the column is varchar or text, do not add quotes automatically just because the user wrote a string-like value; instead follow the actual column type and the sample data.
-19. For user identity filters, inspect sample rows first to confirm whether the identifier is stored as bigint, int, varchar, or includes prefixes like 'customer_'.
-20. If context is almost enough but a category/value is unclear, return an intermediate query with a leading comment "intermediate_sql" and only one SQL statement.
+10. Do NOT invent tables or columns.
+11. If a column does not exist in schema, do not use it.
+12. Use schema + sample rows + SOP to infer SQL. If question-sql examples are provided, use them as optional hints only. SOP is the key message.
+13. If the previous SQL failed, fix it based on the previous error. Do not repeat the same invalid table or column names.
 
-Database Schema:
 
-{{schema}}
-
-Question-SQL Examples:
-
-{{question_sql_examples}}
+{{question_sql_examples_section}}
 
 Sample Rows Context:
 
 {{sample_rows}}
 
-SOP Context:
+[Important] Database Schema:
+
+{{schema}}
+
+[Important] SOP Context:
 
 {{sop_context}}
-
-Introspection Context:
-
-{{introspection_context}}
 
 User Question:
 

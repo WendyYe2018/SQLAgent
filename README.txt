@@ -1,141 +1,181 @@
-SQL Agent（精简版）说明
+SQL Agent（当前实现说明）
 
-一、当前保留的核心架构（已删除推荐问题等无关逻辑）
+一、整体架构图
 
-┌──────────────────────────────────────────────────────────────────┐
-│                        Browser UI (index.html)                  │
-│      输入 question + database，调用 POST /api/query             │
-└───────────────────────────────┬──────────────────────────────────┘
-                                │
-                                ▼
-┌──────────────────────────────────────────────────────────────────┐
-│ QueryController                                                  │
-│ 1) 切换当前数据库上下文                                          │
-│ 2) 调用 QueryOrchestrator.queryWithRetry                        │
-│ 3) 返回 SQL / 数据 / 回答 / 澄清信息                            │
-└───────────────────────────────┬──────────────────────────────────┘
-                                │
-                                ▼
-┌──────────────────────────────────────────────────────────────────┐
-│ QueryOrchestrator（编排核心）                                   │
-│ 1) PromptContextAssembler 组装上下文（DDL + memory + SOP）       │
-│ 2) LlmGateway 调模型生成 SQL                                    │
-│ 3) SqlValidator 校验只读安全                                    │
-│ 4) SqlExecutor 执行 SQL                                         │
-│ 5) QuestionSqlMemoryService 记录 question-sql（仅最终成功 SQL） │
-│ 6) 失败重试 + 中间SQL探测（intermediate_sql）                   │
-└───────────────┬───────────────────────┬──────────────────────────┬──────────────┘
-                │                       │                          │
-                ▼                       ▼                          ▼
-┌──────────────────────────────┐   ┌──────────────────────────┐   ┌──────────────────────────────────┐
-│ storage.metadata             │   │ retrieval.sop            │   │ storage.sqlmemory                │
-│ DatabaseMetadataService + DB │   │ SopRetrievalService      │   │ QuestionSqlVectorStore + Qdrant │
-│ 读取 SQLServer DDL/sample    │   │ 召回匹配 SOP 并注入 Prompt │   │ 存储/读取正确 question-sql 记忆  │
-└──────────────────────────────┘   └──────────────────────────┘   └──────────────────────────────────┘
+┌──────────────────────────────┐
+│ Browser UI (index.html)      │
+│ POST /api/query              │
+└───────────────┬──────────────┘
+                │
+                ▼
+┌─────────────────────────────────────────────┐
+│ QueryController                             │
+│ - 切 database 上下文                        │
+│ - 调 QueryOrchestrator.queryWithRetry       │
+└───────────────┬─────────────────────────────┘
+                │
+                ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ QueryOrchestrator                                                       │
+│ 1. 拉取 schema/sample + SOP + question-sql memory                       │
+│ 2. 路由决策 + 预算裁剪 + 组装 Prompt                              │
+│ 3. LLM 生成 SQL -> 清洗/校验 -> 执行 -> 最多重试3次                      │
+│ 4. 落 PromptTraceFeedback + 返回 promptTraceId                           │
+└─────────┬─────────────────────────────┬──────────────────────┬──────────┘
+          │                             │                      │
+          ▼                             ▼                      ▼
+┌──────────────────────────┐  ┌──────────────────────────┐  ┌────────────────────────────┐
+│ storage.metadata         │  │ retrieval.sop            │  │ storage.sqlmemory          │
+│ DatabaseMetadataService  │  │ SopRetrievalService      │  │ QuestionSqlVectorStore     │
+│ schema + sample rows     │  │ SOP 召回 + 置信度         │  │ Qdrant + 本地降级记忆       │
+└──────────────────────────┘  └──────────────────────────┘  └────────────────────────────┘
 
-二、代码目录分层（按 storage / retrieval 拆分）
 
-- `application/query/QueryOrchestrator`：查询主流程编排
-- `storage/metadata/DatabaseMetadataService`：SQL Server 元数据存储访问（DDL/sample）
-- `storage/sqlmemory/QuestionSqlVectorStore`：正确 SQL 记忆存储（Qdrant + 本地降级）
-- `storage/sop/SopDocumentStore`：按 database 加载 SOP 文档
-- `retrieval/sop/SopRetrievalService`：SOP 相关性召回（topN）
-- `retrieval/sqlmemory/QuestionSqlMemoryService`：历史 question-sql 召回与写入入口
-- `retrieval/prompt/PromptContextAssembler`：拼接 DDL/sample/memory/SOP 上下文
-- `retrieval/prompt/PromptTemplateService`：加载 Prompt 模板
-- `db/`：`DatabaseContextHolder`、`SqlExecutor`、`SqlValidator`、`SqlCleaner`
-- `service/`：`LlmGateway`、`OllamaLlmGateway`
+二、召回与注入规则（重点）
 
-三、启动步骤
+1) Metadata（schema + sample rows）
 
-1. 启动 Ollama
-   ollama serve
+- schema 来自 `INFORMATION_SCHEMA.COLUMNS`
+- sample rows：每表 `TOP 3`
+- 过滤大字段类型：`varbinary/binary/image/text/ntext/xml`
+- 行长度过长会截断
+- **内部追踪表不参与上下文**：`PromptTraceFeedback`（不会再进入 schema/sample）
+- metadataScore：
+  - 无 schema：`0.0`
+  - 有 schema 且有 sample：`0.8`
+  - 有 schema 无 sample：`0.55`
 
-2. 下载 embedding 模型
-   ollama pull nomic-embed-text
+2) SOP 召回（retrieval.sop）
 
-3. 启动 Qdrant（可选但推荐；不用也可运行，记忆将降级）
-   docker run -d --name qdrant -p 6333:6333 qdrant/qdrant
+- 路径：`src/main/resources/rag/<database>/*.txt`
+- 打分：
+  - question token 命中文件名 `+3`
+  - question token 命中文本 `+1`
+  - 错误码 token 命中文件名 `+8`
+  - 错误码 token 命中文本 `+5`
+- 按分排序后仅注入 topN（最多 3 份）
+- confidence：基于 `topScore/12` + top/second 分差增益（上限 1.0）
+- 命中文件名写入 `sop_file_names`
 
-4. 启动项目
-   mvn spring-boot:run
+3) Question-SQL 历史记忆（retrieval.sqlmemory + storage.sqlmemory）
 
-5. 访问
-   http://localhost:8083
+- 默认召回 2 条
+- 先走 Qdrant，失败自动降级本地内存
+- memoryConfidence（按召回条数）：
+  - 0条=0.0，1条=0.55，2条=0.72，3条及以上=0.82
+
+
+三、路由图（1→3→2）
+
+                ┌─────────────────────┐
+                │ sopScore >= 0.65 ?  │
+                └───────┬─────────────┘
+                        │Yes
+                        ▼
+              ┌───────────────────────┐
+              │ SOP_FIRST             │
+              │ useMemoryExamples=No  │
+              └───────────────────────┘
+                        │No
+                        ▼
+          ┌──────────────────────────────┐
+          │ metadataScore >= 0.50 ?      │
+          └────────────┬─────────────────┘
+                       │Yes
+                       ▼
+          ┌──────────────────────────────────────────┐
+          │ METADATA_FIRST                           │
+          │ useMemoryExamples = (memoryScore >= 0.60)│
+          └──────────────────────────────────────────┘
+                       │No
+                       ▼
+          ┌──────────────────────────────────────────┐
+          │ MEMORY_FALLBACK                          │
+          │ useMemoryExamples = (memoryScore > 0)    │
+          └──────────────────────────────────────────┘
+
+Prompt 预算比例：
+- SOP_FIRST：schema 30% / sample 15% / examples 10% / sop 45%
+- METADATA_FIRST：schema 45% / sample 25% / examples 10% / sop 20%
+- MEMORY_FALLBACK：schema 40% / sample 20% / examples 30% / sop 10%
 
 
 四、接口
 
-- POST /api/query
-  请求体：
-  {
-    "question": "你的问题",
-    "database": "taobao"
-  }
+1) `POST /api/query`
 
-五、客户 SOP 文档接入方式
+请求体：
+{
+  "question": "你的问题",
+  "database": "ssis"
+}
 
-- 目录规范：
-  - `src/main/resources/rag/taobao/*.txt`
-  - `src/main/resources/rag/ssis/*.txt`
-- 行为：
-  - 系统按当前 `database` 扫描对应目录下 `.txt`；
-  - 先按 `question` 关键词相关性召回，再只注入 top 1~3 份 SOP（不是全量灌入）；
-  - 作为 `SOP Context` 注入 SQL 生成提示词；
-  - 超长内容会被 token 预算自动裁剪。
+返回关键字段：
+- `status`: `success | needs_clarification | error`
+- `sql`
+- `data`
+- `answer`
+- `promptTraceId`
+
+2) `POST /api/query/prompt-feedback`
+
+请求体：
+{
+  "traceId": "prompt trace id",
+  "database": "ssis",
+  "score": 4,
+  "comment": "可选"
+}
+
+行为：
+- 更新 `PromptTraceFeedback.customer_score/customer_comment/rated_at`
+- `score >= 4` 时，把该 trace 对应 `question + generated_sql` 写入历史 question-sql 记忆库
 
 
-六、依赖检查（Qdrant 连通性）
+五、Prompt Trace 表（SQL Server）
 
-- 查看容器：
-  docker ps --filter "name=qdrant"
-- 查看端口：
-  docker port qdrant
-- 探活：
-  curl.exe http://localhost:6333/collections
+表名：`dbo.PromptTraceFeedback`
 
-如果返回 Connection refused，表示 Qdrant 未启动或端口未监听。
+核心字段：
+- `id`（自增主键）
+- `trace_id`（唯一业务ID）
+- `question`
+- `database_name`
+- `sop_score / metadata_score / memory_score`
+- `route`
+- `use_memory_examples`
+- `sop_file_names`
+- `prompt_content`
+- `generated_sql`
+- `execution_status`
+- `error_message`
+- `customer_score / customer_comment / rated_at`
+- `created_at`
 
-七、学习用日志（召回 / Prompt / 记忆）
 
-- 日志文件：`logs/sql-agent.log`
-- 日志级别（默认）：
-  - `root: INFO`
-  - `org.sqlagent: DEBUG`
-- 说明：日志里对长文本做了预览截断（`...(truncated)`），避免刷屏。
+六、依赖与启动
 
-已覆盖的关键日志链路：
+1. `ollama serve`
+2. `ollama pull nomic-embed-text`
+3. `docker run -d --name qdrant -p 6333:6333 qdrant/qdrant`（可选，推荐）
+4. `mvn spring-boot:run`
+5. 打开 `http://localhost:8083`
 
-- `QueryOrchestrator`
-  - 每次重试轮次（attempt）
-  - 是否触发 `intermediate_sql`
-  - 最终 SQL 候选与执行行数
-  - Prompt 组装后各区块长度（schema/sample/examples/sop/final）
-  - Prompt 各区块预览（DEBUG）
+Qdrant 探活：
+- `docker ps --filter "name=qdrant"`
+- `docker port qdrant`
+- `curl.exe http://localhost:6333/collections`
 
-- `retrieval.sqlmemory.QuestionSqlMemoryService`
-  - question-sql 召回数量
-  - 写入 question-sql 记忆（仅最终成功 SQL）
 
-- `storage.sqlmemory.QuestionSqlVectorStore`
-  - 向量召回起始信息（collection / limit / question）
-  - Qdrant 命中数、异常降级到本地召回
-  - embedding 向量维度（DEBUG）
-  - 记忆写入本地 / Qdrant 状态
+七、关键日志（学习链路）
 
-- `retrieval.sop.SopRetrievalService`
-  - SOP 文件扫描数量
-  - 命中文件与 score
-  - 最终注入 SOP 上下文长度
+日志文件：`logs/sql-agent.log`
 
-- `retrieval.prompt.PromptContextAssembler`
-  - schema / sample 提取结果
-  - token budget 裁剪分配与裁剪后长度
-
-你可以在发起一次 `/api/query` 后，按以下关键词 grep 日志观察完整链路：
-
-- `开始 Question-SQL 召回`
+建议 grep：
 - `开始 SOP 召回`
+- `开始 Question-SQL 召回`
+- `Prompt 路由决策`
+- `Prompt 原始上下文`
 - `Prompt 预算裁剪`
 - `Prompt 组装完成`
 - `最终 SQL 候选`
