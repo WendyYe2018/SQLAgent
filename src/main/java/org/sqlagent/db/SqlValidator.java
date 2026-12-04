@@ -40,5 +40,9 @@ public class SqlValidator {
                     "Unsafe SQL"
             );
         }
+
+        if (Pattern.compile("\\blimit\\b").matcher(head).find()) {
+            throw new RuntimeException("SQL Server does not support LIMIT; use TOP instead");
+        }
     }
 }

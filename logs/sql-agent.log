@@ -1,2 +1,173 @@
-2026-11-30T10:30:48.001+08:00  INFO 31588 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-30T10:30:48.057+08:00  INFO 31588 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-04T10:46:51.540+08:00  INFO 30136 --- [main] org.sqlagent.SqlAgentApplication         : Starting SqlAgentApplication using Java 21.0.13 with PID 30136 (C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent\target\classes started by HNU_W in C:\Users\HNU_W\.m2\repository\org\example\SpringBoot1\SQLAgent)
+2026-12-04T10:46:51.550+08:00 DEBUG 30136 --- [main] org.sqlagent.SqlAgentApplication         : Running with Spring Boot v3.5.6, Spring v6.2.11
+2026-12-04T10:46:51.551+08:00  INFO 30136 --- [main] org.sqlagent.SqlAgentApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-12-04T10:46:52.559+08:00  INFO 30136 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+2026-12-04T10:46:52.579+08:00  INFO 30136 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-04T10:46:52.580+08:00  INFO 30136 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-12-04T10:46:52.643+08:00  INFO 30136 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-04T10:46:52.643+08:00  INFO 30136 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1039 ms
+2026-12-04T10:46:53.162+08:00  INFO 30136 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-04T10:46:53.446+08:00  INFO 30136 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
+2026-12-04T10:46:53.453+08:00  INFO 30136 --- [main] org.sqlagent.SqlAgentApplication         : Started SqlAgentApplication in 2.45 seconds (process running for 3.101)
+2026-12-04T10:47:42.921+08:00  INFO 30136 --- [http-nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-04T10:47:42.921+08:00  INFO 30136 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-04T10:47:42.923+08:00  INFO 30136 --- [http-nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-04T10:48:03.020+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL 向量库切换：database=taobao，collection=taobao
+2026-12-04T10:48:03.024+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : 已切换 activeDatabase=taobao，collection=taobao，schema cache will refresh on next call
+2026-12-04T10:48:03.024+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.sqlagent.controller.QueryController    : 请求数据库切换: database=taobao
+2026-12-04T10:48:03.025+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : 进入 SQL 重试轮次：attempt=1，question=最近12个月哪个商品销量最好
+2026-12-04T10:48:03.026+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : 开始生成 SQL：question=最近12个月哪个商品销量最好，retryContext=false
+2026-12-04T10:48:13.271+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.retrieval.sop.SopRetrievalService    : 开始 SOP 召回：database=taobao，topN=3，question=最近12个月哪个商品销量最好
+2026-12-04T10:48:13.282+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.retrieval.sop.SopRetrievalService    : 扫描到 SOP 文件：count=1，database=taobao
+2026-12-04T10:48:13.284+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.retrieval.sop.SopRetrievalService    : 命中 SOP：file=taobao.txt，score=0
+2026-12-04T10:48:13.284+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.retrieval.sop.SopRetrievalService    : SOP 召回完成：selected=1，contextChars=193，topScore=0，secondScore=0，confidence=0.0
+2026-12-04T10:48:13.284+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.s.sqlmemory.QuestionSqlVectorStore   : 开始 Question-SQL 召回：collection=taobao_qa，limit=2，question=最近12个月哪个商品销量最好
+2026-12-04T10:48:16.524+08:00 DEBUG 30136 --- [http-nio-8083-exec-10] o.s.s.sqlmemory.QuestionSqlVectorStore   : Embedding 完成：model=nomic-embed-text，textPreview=最近12个月哪个商品销量最好，vectorSize=768
+2026-12-04T10:48:16.587+08:00  WARN 30136 --- [http-nio-8083-exec-10] o.s.s.sqlmemory.QuestionSqlVectorStore   : 标记 Qdrant 不可用：collection=taobao_qa
+2026-12-04T10:48:16.588+08:00  WARN 30136 --- [http-nio-8083-exec-10] o.s.s.sqlmemory.QuestionSqlVectorStore   : Qdrant 不可达，回退本地召回：collection=taobao_qa，reason=I/O error on POST request for "http://localhost:6333/collections/taobao_qa/points/search": Connection refused: getsockopt
+2026-12-04T10:48:16.589+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.s.sqlmemory.QuestionSqlVectorStore   : 本地 Question-SQL 召回为空：collection=taobao_qa
+2026-12-04T10:48:16.589+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.r.s.QuestionSqlMemoryService         : Question-SQL 召回：question=最近12个月哪个商品销量最好，requestLimit=2，retrieved=0
+2026-12-04T10:48:16.590+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : Prompt 原始上下文：schemaChars=1132，sampleChars=0，exampleChars=0，sopChars=0
+2026-12-04T10:48:16.590+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : Prompt 路由决策：route=DDL_MEMORY_FALLBACK，reason=sop_low_ddl_only，sopScore=0.0，metadataScore=0.8，memoryScore=0.0，useMemory=false
+2026-12-04T10:48:16.590+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.r.prompt.PromptContextAssembler      : Prompt 预算裁剪：maxTokens=12000，schemaBudget=7200，sampleBudget=600，examplesBudget=4200，sopBudget=0，schemaChars=1132，sampleChars=0，examplesChars=0，sopChars=0
+2026-12-04T10:48:23.941+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : Prompt 组装完成：schemaChars=1132，sampleChars=16，exampleChars=34，sopChars=32，finalChars=2885，maxTokens=12000
+2026-12-04T10:48:23.942+08:00 DEBUG 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : Schema 预览：Table: customers Columns: - city (varchar) - customer_id (bigint) - customer_name (varchar) - gender (varchar) - member_level (varchar) - register_time (datetime) - source_channel (varchar) Relationships: - no foreign keys Table: inventory Columns: - last_update_time (datetime) - product_id (bigint) - safety_stock (int) - stock_quantity (int) Relationships: - product_id -> products.product_id Tabl...(truncated)
+2026-12-04T10:48:23.942+08:00 DEBUG 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : Sample rows 预览：- no sample rows
+2026-12-04T10:48:23.943+08:00 DEBUG 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : Question-SQL 示例预览：- no similar question-sql examples
+2026-12-04T10:48:23.943+08:00 DEBUG 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : SOP 预览：- no SOP found for this database
+2026-12-04T10:48:23.943+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : Prompt trace 已记录：traceId=4bfc7b45-7cc6-485e-ac23-be488f9852db
+2026-12-04T10:48:23.943+08:00 DEBUG 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : SQL 生成 Prompt 预览：You are a Microsoft SQL Server expert. Generate SQL Server SQL only. Rules: 1. Use TOP instead of LIMIT. 2. Use GETDATE() instead of CURDATE(). 3. Use DATEADD() instead of DATE_SUB(). 4. Return SQL only. 5. Do not explain. 6. Do not use markdown. 7. Do not use code blocks. 8. Never generate DELETE UPDATE INSERT DROP ALTER CREATE TRUNCATE MERGE EXEC. 9. Use ONLY the tables and columns listed below. 10. Do NOT invent tables or columns. 11. If a column does not exist in schema, do not use it. 12. Use schema + sample rows + SOP to infer SQL. If question-sql examples are provided, treat them as successful SQL demos and reuse their syntax patterns. 13. If the previous SQL failed, fix it based on the previous error. Do not repeat the same invalid table or column names. 14. ABSOLUTE SQL Server constraint: NEVER output the keyword LIMIT in any form. 15. If you need only one row, use TOP 1 in SELECT, never LIMIT 1. 16. Before final output, self-check once: if SQL contains LIMIT, rewrite it to SQL Server syntax and output only the corrected SQL. 17. Output must start with SELECT or WITH. Never start SQL with TOP. SQL Server Syntax Demos (follow these patterns): - Single-row pattern: SELECT TO...(truncated)
+2026-12-04T10:48:23.944+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : SQL 生成完整 Prompt 开始 >>>
+You are a Microsoft SQL Server expert.
+
+Generate SQL Server SQL only.
+
+Rules:
+1. Use TOP instead of LIMIT.
+2. Use GETDATE() instead of CURDATE().
+3. Use DATEADD() instead of DATE_SUB().
+4. Return SQL only.
+5. Do not explain.
+6. Do not use markdown.
+7. Do not use code blocks.
+8. Never generate DELETE UPDATE INSERT DROP ALTER CREATE TRUNCATE MERGE EXEC.
+9. Use ONLY the tables and columns listed below.
+10. Do NOT invent tables or columns.
+11. If a column does not exist in schema, do not use it.
+12. Use schema + sample rows + SOP to infer SQL. If question-sql examples are provided, treat them as successful SQL demos and reuse their syntax patterns.
+13. If the previous SQL failed, fix it based on the previous error. Do not repeat the same invalid table or column names.
+14. ABSOLUTE SQL Server constraint: NEVER output the keyword LIMIT in any form.
+15. If you need only one row, use TOP 1 in SELECT, never LIMIT 1.
+16. Before final output, self-check once: if SQL contains LIMIT, rewrite it to SQL Server syntax and output only the corrected SQL.
+17. Output must start with SELECT or WITH. Never start SQL with TOP.
+
+SQL Server Syntax Demos (follow these patterns):
+- Single-row pattern:
+  SELECT TOP 1 t.col1, t.col2
+  FROM table_name t
+  ORDER BY t.metric DESC;
+- Aggregate ranking pattern:
+  SELECT TOP 1 p.product_name, COUNT(*) AS order_count
+  FROM orders o
+  JOIN products p ON o.product_id = p.product_id
+  WHERE o.create_time >= DATEADD(day, -30, GETDATE())
+  GROUP BY p.product_name
+  ORDER BY order_count DESC;
+
+
+
+
+Sample Rows Context:
+
+- no sample rows
+
+[Important] Database Schema:
+
+Table: customers
+Columns:
+- city (varchar)
+- customer_id (bigint)
+- customer_name (varchar)
+- gender (varchar)
+- member_level (varchar)
+- register_time (datetime)
+- source_channel (varchar)
+Relationships:
+- no foreign keys
+
+Table: inventory
+Columns:
+- last_update_time (datetime)
+- product_id (bigint)
+- safety_stock (int)
+- stock_quantity (int)
+Relationships:
+- product_id -> products.product_id
+
+Table: orders
+Columns:
+- create_time (datetime)
+- customer_id (bigint)
+- discount_amount (decimal)
+- order_amount (decimal)
+- order_id (bigint)
+- order_status (varchar)
+- payment_amount (decimal)
+- payment_method (varchar)
+- product_id (bigint)
+- quantity (int)
+- unit_price (decimal)
+Relationships:
+- customer_id -> customers.customer_id
+- product_id -> products.product_id
+
+Table: products
+Columns:
+- brand_name (varchar)
+- category_name (varchar)
+- product_id (bigint)
+- product_name (varchar)
+- status (varchar)
+- unit_price (decimal)
+Relationships:
+- no foreign keys
+
+Table: sysdiagrams
+Columns:
+- definition (varbinary)
+- diagram_id (int)
+- name (nvarchar)
+- principal_id (int)
+- version (int)
+Relationships:
+- no foreign keys
+
+
+
+[Important] SOP Context:
+
+- no SOP found for this database
+
+User Question:
+
+最近12个月哪个商品销量最好
+
+
+
+<<< SQL 生成完整 Prompt 结束
+2026-12-04T10:48:50.144+08:00  INFO 30136 --- [http-nio-8083-exec-10] org.sqlagent.service.OllamaLlmGateway    : Ollama 返回(model=qwen2.5:3b): SELECT TOP 1 p.product_name, COUNT(*) AS order_count
+FROM orders o
+JOIN products p ON o.product_id = p.product_id
+WHERE o.create_time >= DATEADD(month, -12, GETDATE())
+GROUP BY p.product_name
+ORDER BY order_count DESC
+2026-12-04T10:48:50.146+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : 最终 SQL 候选：SELECT TOP 1 p.product_name, COUNT(*) AS order_count FROM orders o JOIN products p ON o.product_id = p.product_id WHERE o.create_time >= DATEADD(month, -12, GETDATE()) GROUP BY p.product_name ORDER BY order_count DESC
+2026-12-04T10:48:50.703+08:00  INFO 30136 --- [http-nio-8083-exec-10] o.s.application.query.QueryOrchestrator  : 最终 SQL 执行成功：rows=1
+2026-12-04T10:48:58.540+08:00  INFO 30136 --- [http-nio-8083-exec-10] org.sqlagent.service.OllamaLlmGateway    : Ollama 返回(model=qwen2.5:3b): 最近 12 个月销量最高的商品是 Product_78，总销量为 123 件。
+2026-12-04T10:49:12.230+08:00  INFO 30136 --- [http-nio-8083-exec-6] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL 向量库切换：database=taobao，collection=taobao
+2026-12-04T10:49:12.232+08:00  INFO 30136 --- [http-nio-8083-exec-6] o.s.application.query.QueryOrchestrator  : 已切换 activeDatabase=taobao，collection=taobao，schema cache will refresh on next call
+2026-12-04T10:49:12.620+08:00  INFO 30136 --- [http-nio-8083-exec-6] o.s.r.s.QuestionSqlMemoryService         : 写入 Question-SQL 记忆：question=最近12个月哪个商品销量最好，sql=SELECT TOP 1 p.product_name, COUNT(*) AS order_count FROM orders o JOIN products p ON o.product_id = p.product_id WHERE o.create_time >= DATEADD(month, -12, GETDATE()) GROUP BY p.product_name ORDER BY order_count DESC
+2026-12-04T10:49:12.620+08:00  INFO 30136 --- [http-nio-8083-exec-6] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL 已写入本地记忆：collection=taobao_qa，question=最近12个月哪个商品销量最好，sql=SELECT TOP 1 p.product_name, COUNT(*) AS order_count FROM orders o JOIN products p ON o.product_id = p.product_id WHERE o.create_time >= DATEADD(month, -12, GETDATE()) GROUP BY p.product_name ORDER BY order_count DESC
+2026-12-04T10:49:12.675+08:00 DEBUG 30136 --- [http-nio-8083-exec-6] o.s.s.sqlmemory.QuestionSqlVectorStore   : Embedding 完成：model=nomic-embed-text，textPreview=最近12个月哪个商品销量最好，vectorSize=768
+2026-12-04T10:49:12.722+08:00 DEBUG 30136 --- [http-nio-8083-exec-6] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL Qdrant 集合已存在：collection=taobao_qa
+2026-12-04T10:49:12.775+08:00  INFO 30136 --- [http-nio-8083-exec-6] o.s.s.sqlmemory.QuestionSqlVectorStore   : Question-SQL 已写入 Qdrant：collection=taobao_qa，vectorSize=768

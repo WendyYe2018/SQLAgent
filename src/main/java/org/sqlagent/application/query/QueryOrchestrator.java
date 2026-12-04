@@ -202,7 +202,6 @@ public class QueryOrchestrator {
                 question,
                 3
         );
-        String sopContext = sopRetrieval.context();
         QuestionSqlMemoryService.ExampleRetrievalResult examples = questionSqlMemoryService.retrieveExamples(question, 2);
         double metadataScore = estimateMetadataConfidence(relevantSchema, sampleRowsContext);
         PromptRoutingService.PromptRoutingDecision decision = promptRoutingService.decide(
@@ -210,6 +209,9 @@ public class QueryOrchestrator {
                 metadataScore,
                 examples.confidence()
         );
+        boolean sopFirst = decision.route() == PromptRoutingService.PromptRoute.SOP_FIRST;
+        String sopContext = sopFirst ? sopRetrieval.context() : "";
+        String sampleRowsForPrompt = sopFirst ? sampleRowsContext : "";
         String examplesContext = decision.useMemoryExamples() ? examples.block() : "";
         String examplesSection = decision.useMemoryExamples()
                 ? "Question-SQL Examples:\n\n" + examplesContext + "\n"
@@ -218,7 +220,7 @@ public class QueryOrchestrator {
         PromptContextAssembler.PromptBudgetRatios ratios = budgetByRoute(decision.route());
         log.info("Prompt 原始上下文：schemaChars={}，sampleChars={}，exampleChars={}，sopChars={}",
                 relevantSchema == null ? 0 : relevantSchema.length(),
-                sampleRowsContext == null ? 0 : sampleRowsContext.length(),
+                sampleRowsForPrompt == null ? 0 : sampleRowsForPrompt.length(),
                 examplesContext == null ? 0 : examplesContext.length(),
                 sopContext == null ? 0 : sopContext.length());
         log.info("Prompt 路由决策：route={}，reason={}，sopScore={}，metadataScore={}，memoryScore={}，useMemory={}",
@@ -231,7 +233,7 @@ public class QueryOrchestrator {
 
         PromptContextAssembler.PromptSlices slices = promptContextAssembler.fitPromptBudget(
                 relevantSchema,
-                sampleRowsContext,
+                sampleRowsForPrompt,
                 examplesContext,
                 sopContext,
                 promptMaxTokens,
@@ -301,10 +303,7 @@ public class QueryOrchestrator {
         if (route == PromptRoutingService.PromptRoute.SOP_FIRST) {
             return new PromptContextAssembler.PromptBudgetRatios(0.30, 0.15, 0.10, 0.45);
         }
-        if (route == PromptRoutingService.PromptRoute.METADATA_FIRST) {
-            return new PromptContextAssembler.PromptBudgetRatios(0.45, 0.25, 0.10, 0.20);
-        }
-        return new PromptContextAssembler.PromptBudgetRatios(0.40, 0.20, 0.30, 0.10);
+        return new PromptContextAssembler.PromptBudgetRatios(0.60, 0.05, 0.35, 0.00);
     }
 
     private record PromptBuildResult(String prompt, String traceId) {}

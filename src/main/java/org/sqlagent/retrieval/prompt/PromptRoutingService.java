@@ -17,32 +17,19 @@ public class PromptRoutingService {
             );
         }
 
-        if (metadataScore >= 0.50d) {
-            boolean useMemory = memoryScore >= 0.60d;
-            return new PromptRoutingDecision(
-                    PromptRoute.METADATA_FIRST,
-                    sopScore,
-                    metadataScore,
-                    memoryScore,
-                    useMemory,
-                    useMemory ? "metadata_high_with_memory" : "metadata_high_memory_off"
-            );
-        }
-
         return new PromptRoutingDecision(
-                PromptRoute.MEMORY_FALLBACK,
+                PromptRoute.DDL_MEMORY_FALLBACK,
                 sopScore,
                 metadataScore,
                 memoryScore,
                 memoryScore > 0,
-                "fallback_to_memory"
+                memoryScore > 0 ? "sop_low_use_ddl_and_memory" : "sop_low_ddl_only"
         );
     }
 
     public enum PromptRoute {
         SOP_FIRST,
-        METADATA_FIRST,
-        MEMORY_FALLBACK
+        DDL_MEMORY_FALLBACK
     }
 
     public record PromptRoutingDecision(

@@ -1,5 +1,9 @@
 package org.sqlagent.storage.sqlmemory;
 
+import dev.langchain4j.data.embedding.Embedding;
+import dev.langchain4j.model.embedding.EmbeddingModel;
+import dev.langchain4j.model.ollama.OllamaEmbeddingModel;
+import dev.langchain4j.model.output.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,17 +33,13 @@ public class QuestionSqlVectorStore {
     @Value("${app.database-name:Taobao}")
     private String databaseName;
 
-    @Value("${ollama.base-url:http://localhost:11434}")
-    private String ollamaBaseUrl;
-
-    @Value("${ollama.embedding-model:nomic-embed-text}")
-    private String embeddingModel;
-
     @Value("${qdrant.base-url:http://localhost:6333}")
     private String qdrantBaseUrl;
 
     private final DatabaseContextHolder databaseContextHolder;
     private final RestTemplate restTemplate;
+    private final EmbeddingModel embeddingModel;
+    private final String embeddingModelName;
 
     // 只用于 question-sql 记忆；不承担 schema 召回
     private final Set<String> initializedQuestionSqlCollections = ConcurrentHashMap.newKeySet();
@@ -49,8 +49,18 @@ public class QuestionSqlVectorStore {
     private String collectionName;
     private String databaseDisplayName;
 
-    public QuestionSqlVectorStore(DatabaseContextHolder databaseContextHolder) {
+    public QuestionSqlVectorStore(
+            DatabaseContextHolder databaseContextHolder,
+            @Value("${ollama.base-url:http://localhost:11434}") String ollamaBaseUrl,
+            @Value("${ollama.embedding-model:nomic-embed-text}") String embeddingModelName,
+            @Value("${ollama.timeout-seconds:300}") long timeoutSeconds) {
         this.databaseContextHolder = databaseContextHolder;
+        this.embeddingModelName = embeddingModelName;
+        this.embeddingModel = OllamaEmbeddingModel.builder()
+                .baseUrl(ollamaBaseUrl)
+                .modelName(embeddingModelName)
+                .timeout(java.time.Duration.ofSeconds(timeoutSeconds))
+                .build();
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(500000);
         factory.setReadTimeout(1500000);
@@ -294,30 +304,22 @@ public class QuestionSqlVectorStore {
     }
 
     private List<Double> embed(String text) {
-        Map<String, Object> request = new HashMap<>();
-        request.put("model", embeddingModel);
-        request.put("input", text);
-
-        Map<String, Object> response = restTemplate.postForObject(
-                ollamaBaseUrl + "/api/embed",
-                request,
-                Map.class
-        );
-        if (response == null || !(response.get("embeddings") instanceof List<?> embeddings) || embeddings.isEmpty()) {
+        Response<Embedding> response = embeddingModel.embed(text);
+        if (response == null || response.content() == null) {
             return List.of();
         }
 
-        Object firstEmbedding = embeddings.get(0);
-        if (!(firstEmbedding instanceof List<?> values)) {
+        float[] values = response.content().vector();
+        if (values == null || values.length == 0) {
             return List.of();
         }
 
         List<Double> vector = new ArrayList<>();
-        for (Object value : values) {
-            vector.add(((Number) value).doubleValue());
+        for (float value : values) {
+            vector.add((double) value);
         }
         log.debug("Embedding 完成：model={}，textPreview={}，vectorSize={}",
-                embeddingModel, preview(text, 100), vector.size());
+                embeddingModelName, preview(text, 100), vector.size());
         return vector;
     }
 

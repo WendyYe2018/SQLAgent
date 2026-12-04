@@ -65,7 +65,7 @@ SQL Agent（当前实现说明）
   - 0条=0.0，1条=0.55，2条=0.72，3条及以上=0.82
 
 
-三、路由图（1→3→2）
+三、路由图（SOP优先，否则DDL+历史SQL）
 
                 ┌─────────────────────┐
                 │ sopScore >= 0.65 ?  │
@@ -78,26 +78,17 @@ SQL Agent（当前实现说明）
               └───────────────────────┘
                         │No
                         ▼
-          ┌──────────────────────────────┐
-          │ metadataScore >= 0.50 ?      │
-          └────────────┬─────────────────┘
-                       │Yes
-                       ▼
           ┌──────────────────────────────────────────┐
-          │ METADATA_FIRST                           │
-          │ useMemoryExamples = (memoryScore >= 0.60)│
-          └──────────────────────────────────────────┘
-                       │No
-                       ▼
-          ┌──────────────────────────────────────────┐
-          │ MEMORY_FALLBACK                          │
-          │ useMemoryExamples = (memoryScore > 0)    │
+          │ DDL_MEMORY_FALLBACK                      │
+          │ - 不注入 SOP                             │
+          │ - 不注入 sample rows                     │
+          │ - 使用 schema(DDL)                       │
+          │ - useMemoryExamples = (memoryScore > 0)  │
           └──────────────────────────────────────────┘
 
 Prompt 预算比例：
 - SOP_FIRST：schema 30% / sample 15% / examples 10% / sop 45%
-- METADATA_FIRST：schema 45% / sample 25% / examples 10% / sop 20%
-- MEMORY_FALLBACK：schema 40% / sample 20% / examples 30% / sop 10%
+- DDL_MEMORY_FALLBACK：schema 60% / sample 5% / examples 35% / sop 0%
 
 
 四、接口

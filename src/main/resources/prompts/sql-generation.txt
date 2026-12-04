@@ -14,8 +14,25 @@ Rules:
 9. Use ONLY the tables and columns listed below.
 10. Do NOT invent tables or columns.
 11. If a column does not exist in schema, do not use it.
-12. Use schema + sample rows + SOP to infer SQL. If question-sql examples are provided, use them as optional hints only. SOP is the key message.
+12. Use schema + sample rows + SOP to infer SQL. If question-sql examples are provided, treat them as successful SQL demos and reuse their syntax patterns.
 13. If the previous SQL failed, fix it based on the previous error. Do not repeat the same invalid table or column names.
+14. ABSOLUTE SQL Server constraint: NEVER output the keyword LIMIT in any form.
+15. If you need only one row, use TOP 1 in SELECT, never LIMIT 1.
+16. Before final output, self-check once: if SQL contains LIMIT, rewrite it to SQL Server syntax and output only the corrected SQL.
+17. Output must start with SELECT or WITH. Never start SQL with TOP.
+
+SQL Server Syntax Demos (follow these patterns):
+- Single-row pattern:
+  SELECT TOP 1 t.col1, t.col2
+  FROM table_name t
+  ORDER BY t.metric DESC;
+- Aggregate ranking pattern:
+  SELECT TOP 1 p.product_name, COUNT(*) AS order_count
+  FROM orders o
+  JOIN products p ON o.product_id = p.product_id
+  WHERE o.create_time >= DATEADD(day, -30, GETDATE())
+  GROUP BY p.product_name
+  ORDER BY order_count DESC;
 
 
 {{question_sql_examples_section}}
