@@ -7,24 +7,22 @@ import org.sqlagent.storage.sqlmemory.QuestionSqlVectorStore;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Service
 public class QuestionSqlMemoryService {
 
     private static final Logger log = LoggerFactory.getLogger(QuestionSqlMemoryService.class);
+    private static final Pattern SQL_LIKE_PREFIX = Pattern.compile("^\\s*(with|select|insert|update|delete|merge|create|alter|drop|truncate)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SQL_TOKEN_PATTERN = Pattern.compile("\\b(select|from|where|join|group\\s+by|order\\s+by|having|union|with|on|count\\s*\\()\\b", Pattern.CASE_INSENSITIVE);
 
     private final QuestionSqlVectorStore questionSqlVectorStore;
 
     public QuestionSqlMemoryService(QuestionSqlVectorStore questionSqlVectorStore) {
         this.questionSqlVectorStore = questionSqlVectorStore;
-    }
-
-    /**
-     * 将历史 question-sql 记忆格式化到 prompt 中，帮助模型复用已验证过的查询模式。
-     */
-    public String buildExamplesBlock(String question, int limit) {
-        return retrieveExamples(question, limit).block();
     }
 
     public ExampleRetrievalResult retrieveExamples(String question, int limit) {
@@ -62,8 +60,81 @@ public class QuestionSqlMemoryService {
         if (question == null || question.isBlank() || sql == null || sql.isBlank()) {
             return;
         }
-        log.info("写入 Question-SQL 记忆：question={}，sql={}", preview(question, 120), preview(sql, 240));
-        questionSqlVectorStore.addQuestionSqlMemory(question, sql);
+        String normalizedQuestion = question.trim();
+        String normalizedSql = sql.trim();
+        if (looksLikeSqlQuestion(normalizedQuestion)) {
+            log.info("跳过 Question-SQL 入库：问题疑似 SQL 原文，question={}", preview(normalizedQuestion, 120));
+            return;
+        }
+        if (!isHighValueSql(normalizedSql)) {
+            log.info("跳过 Question-SQL 入库：SQL 复杂度不足，sql={}", preview(normalizedSql, 240));
+            return;
+        }
+        log.info("写入 Question-SQL 记忆：question={}，sql={}", preview(normalizedQuestion, 120), preview(normalizedSql, 240));
+        questionSqlVectorStore.addQuestionSqlMemory(normalizedQuestion, normalizedSql);
+    }
+
+    private boolean looksLikeSqlQuestion(String question) {
+        if (question == null || question.isBlank()) {
+            return false;
+        }
+        if (SQL_LIKE_PREFIX.matcher(question).find()) {
+            return true;
+        }
+        Matcher matcher = SQL_TOKEN_PATTERN.matcher(question);
+        int tokenHits = 0;
+        while (matcher.find()) {
+            tokenHits++;
+            if (tokenHits >= 4) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isHighValueSql(String sql) {
+        String normalized = sql.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
+        int score = 0;
+        if (normalized.startsWith("with ")) {
+            score += 2;
+        }
+        int joinCount = countKeyword(normalized, "\\bjoin\\b");
+        if (joinCount >= 2) {
+            score += 3;
+        } else if (joinCount == 1) {
+            score += 1;
+        }
+        if (Pattern.compile("\\bover\\s*\\(").matcher(normalized).find()) {
+            score += 3;
+        }
+        if (Pattern.compile("\\(\\s*select\\b").matcher(normalized).find()) {
+            score += 2;
+        }
+        if (Pattern.compile("\\b(union|exists)\\b").matcher(normalized).find()) {
+            score += 2;
+        }
+        if (Pattern.compile("\\bhaving\\b").matcher(normalized).find()) {
+            score += 1;
+        }
+        if (Pattern.compile("\\bcase\\b").matcher(normalized).find()) {
+            score += 1;
+        }
+        if (Pattern.compile("\\bgroup\\s+by\\b").matcher(normalized).find()) {
+            score += 1;
+        }
+        if (normalized.length() >= 220) {
+            score += 1;
+        }
+        return score >= 3;
+    }
+
+    private int countKeyword(String text, String regex) {
+        Matcher matcher = Pattern.compile(regex).matcher(text);
+        int count = 0;
+        while (matcher.find()) {
+            count++;
+        }
+        return count;
     }
 
     private String preview(String text, int maxLength) {

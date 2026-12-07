@@ -1,5 +1,6 @@
 package org.sqlagent.storage.metadata;
 
+import org.sqlagent.config.NamespaceDdlCatalog;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,7 +8,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
-import org.sqlagent.db.DatabaseContextHolder;
+import org.sqlagent.infrastructure.db.DatabaseContextHolder;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -30,16 +31,27 @@ public class DatabaseMetadataService {
     @Autowired
     private DatabaseContextHolder databaseContextHolder;
 
+    @Autowired
+    private NamespaceDdlCatalog namespaceDdlCatalog;
+
     private volatile String activeDatabaseName = "Taobao";
+    private volatile String activeNamespace = "taobao";
 
     /**
      * 显式切换 metadata 服务当前数据库上下文。
      * 该值会参与 @Cacheable 的 key，确保不同库的 schema 缓存隔离。
      */
     public void setActiveDatabaseName(String databaseName) {
+        setActiveContext("default", databaseName);
+    }
+
+    public void setActiveContext(String namespace, String databaseName) {
         if (databaseName == null || databaseName.isBlank()) {
             return;
         }
+        this.activeNamespace = namespace == null || namespace.isBlank()
+                ? "default"
+                : namespace.trim().toLowerCase();
         this.activeDatabaseName = databaseName.trim();
         this.jdbcTemplate = databaseContextHolder.getJdbcTemplate(this.activeDatabaseName);
     }
@@ -48,8 +60,12 @@ public class DatabaseMetadataService {
         return activeDatabaseName;
     }
 
+    public String getActiveNamespace() {
+        return activeNamespace;
+    }
 
-    @Cacheable(value = "schema", key = "#root.target.activeDatabaseName")
+
+    @Cacheable(value = "schema", key = "#root.target.activeNamespace + '::' + #root.target.activeDatabaseName")
     public String getSchema() {
         refreshDatabaseContext();
 
@@ -94,7 +110,7 @@ public class DatabaseMetadataService {
         }
     }
 
-    @Cacheable(value = "sampleRowsContext", key = "#root.target.activeDatabaseName")
+    @Cacheable(value = "sampleRowsContext", key = "#root.target.activeNamespace + '::' + #root.target.activeDatabaseName")
     public String getSampleRowsContext() {
         refreshDatabaseContext();
         try {
@@ -249,6 +265,8 @@ public class DatabaseMetadataService {
     }
 
     private SchemaSnapshot loadSchemaSnapshot() {
+        NamespaceDdlCatalog.NamespaceSelection selection = namespaceDdlCatalog.resolve(activeNamespace);
+        Set<String> allowedTables = selection.tableSetLowerCase();
         String schemaSql = "SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, IS_NULLABLE "
                 + "FROM INFORMATION_SCHEMA.COLUMNS "
                 + "ORDER BY TABLE_NAME, COLUMN_NAME";
@@ -259,6 +277,13 @@ public class DatabaseMetadataService {
         for (Map<String, Object> row : rows) {
             String table = row.get("TABLE_NAME").toString();
             if (isPromptInternalTable(table)) {
+                continue;
+            }
+            String tableLowerCase = table.toLowerCase();
+            if (!allowedTables.isEmpty() && !allowedTables.contains(tableLowerCase)) {
+                continue;
+            }
+            if (!tables.containsKey(table) && tables.size() >= NamespaceDdlCatalog.MAX_DDL_TABLES_PER_NAMESPACE) {
                 continue;
             }
             String column = row.get("COLUMN_NAME").toString();
@@ -284,8 +309,13 @@ public class DatabaseMetadataService {
     private void refreshDatabaseContext() {
         String currentDatabase = databaseContextHolder.getCurrentDatabase();
         if (currentDatabase != null && !currentDatabase.isBlank()) {
-            activeDatabaseName = currentDatabase;
-            jdbcTemplate = databaseContextHolder.getJdbcTemplate(currentDatabase);
+            NamespaceDdlCatalog.NamespaceSelection selection = namespaceDdlCatalog.resolve(activeNamespace);
+            String resolvedDatabase = selection.database();
+            if (resolvedDatabase == null || resolvedDatabase.isBlank()) {
+                resolvedDatabase = currentDatabase;
+            }
+            activeDatabaseName = resolvedDatabase;
+            jdbcTemplate = databaseContextHolder.getJdbcTemplate(resolvedDatabase);
         }
     }
 

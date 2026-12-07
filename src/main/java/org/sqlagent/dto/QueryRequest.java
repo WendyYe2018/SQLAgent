@@ -4,6 +4,7 @@ public class QueryRequest {
 
     private String question;
     private String database;
+    private String sessionId;
 
     public String getQuestion() {
         return question;
@@ -19,5 +20,13 @@ public class QueryRequest {
 
     public void setDatabase(String database) {
         this.database = database;
+    }
+
+    public String getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
     }
 }

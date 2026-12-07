@@ -75,4 +75,11 @@ public class QueryResponse {
     @Getter
     private String promptTraceId;
 
+    /**
+     * 多轮对话会话 ID，前端应在后续请求中携带该 ID。
+     */
+    @Setter
+    @Getter
+    private String sessionId;
+
 }

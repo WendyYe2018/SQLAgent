@@ -1,4 +1,4 @@
-package org.sqlagent.service;
+package org.sqlagent.infrastructure.ai;
 
 public interface LlmGateway {
 

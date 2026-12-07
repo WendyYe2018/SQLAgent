@@ -19,6 +19,18 @@ qdrant:
 
 app:
   database-name: Taobao
+  prompt:
+    namespace-system-file: promote.txt
+  retrieval:
+    sop:
+      qdrant-collection-suffix: _sop
+      hybrid:
+        sparse-weight: 0.65
+        dense-weight: 0.35
+        min-score: 0.08
+  conversation:
+    max-turns: 8
+    max-sessions: 500
   logging:
     full-prompt: true
 

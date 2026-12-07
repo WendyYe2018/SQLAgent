@@ -1,5 +1,6 @@
 package org.sqlagent.db;
 
+import org.sqlagent.infrastructure.db.DatabaseContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

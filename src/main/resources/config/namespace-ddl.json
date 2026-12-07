@@ -1,0 +1,31 @@
+{
+  "profiles": {
+    "taobao": {
+      "database": "Taobao",
+      "tables": [
+        "orders",
+        "customers",
+        "products"
+      ]
+    },
+    "ssis": {
+      "database": "SSIS",
+      "tables": [
+        "SSISIR_ErrorSummary",
+        "SSISIR_EventLog"
+      ]
+    }
+  },
+  "confidenceProfiles": {
+    "SSIS": {
+      "sopWeight": 0.8,
+      "ddlWeight": 0.5,
+      "exampleWeight": 0.1
+    },
+    "TAOBAO": {
+      "sopWeight": 0.2,
+      "ddlWeight": 0.5,
+      "exampleWeight": 0.4
+    }
+  }
+}

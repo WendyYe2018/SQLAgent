@@ -12,17 +12,19 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
-import org.sqlagent.db.DatabaseContextHolder;
+import org.sqlagent.infrastructure.db.DatabaseContextHolder;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.StandardCharsets;
 import java.util.stream.Collectors;
 
 @Service
@@ -139,10 +141,12 @@ public class QuestionSqlVectorStore {
 
         String normalizedQuestion = question.trim();
         String normalizedSql = sql.trim();
+        String dedupQuestion = normalizeQuestionForDedup(normalizedQuestion);
+        String dedupSql = normalizeSqlForDedup(normalizedSql);
         String qaCollection = getQuestionSqlCollectionName();
 
         // 先写本地，保证 Qdrant 异常时仍有记忆能力
-        addLocalQuestionSqlMemory(qaCollection, normalizedQuestion, normalizedSql);
+        addLocalQuestionSqlMemory(qaCollection, normalizedQuestion, normalizedSql, dedupQuestion, dedupSql);
         log.info("Question-SQL 已写入本地记忆：collection={}，question={}，sql={}",
                 qaCollection, preview(normalizedQuestion, 120), preview(normalizedSql, 240));
 
@@ -169,7 +173,7 @@ public class QuestionSqlVectorStore {
             payload.put("created_at", Instant.now().toString());
 
             Map<String, Object> point = new HashMap<>();
-            point.put("id", UUID.randomUUID().toString());
+            point.put("id", buildDeterministicPointId(qaCollection, dedupQuestion, dedupSql));
             point.put("vector", vector);
             point.put("payload", payload);
 
@@ -213,11 +217,11 @@ public class QuestionSqlVectorStore {
         return examples;
     }
 
-    private void addLocalQuestionSqlMemory(String qaCollection, String question, String sql) {
+    private void addLocalQuestionSqlMemory(String qaCollection, String question, String sql, String normalizedQuestion, String normalizedSql) {
         List<QuestionSqlMemoryItem> bucket = localQuestionSqlMemory.computeIfAbsent(qaCollection, key -> new ArrayList<>());
         synchronized (bucket) {
-            bucket.removeIf(item -> item.question.equalsIgnoreCase(question) && item.sql.equalsIgnoreCase(sql));
-            bucket.add(new QuestionSqlMemoryItem(question, sql, Instant.now().toEpochMilli()));
+            bucket.removeIf(item -> item.normalizedQuestion.equals(normalizedQuestion) && item.normalizedSql.equals(normalizedSql));
+            bucket.add(new QuestionSqlMemoryItem(question, sql, normalizedQuestion, normalizedSql, Instant.now().toEpochMilli()));
             int keep = 200;
             if (bucket.size() > keep) {
                 bucket.subList(0, bucket.size() - keep).clear();
@@ -343,14 +347,46 @@ public class QuestionSqlVectorStore {
         return normalized.substring(0, maxLength) + "...(truncated)";
     }
 
+    private String normalizeQuestionForDedup(String question) {
+        if (question == null) {
+            return "";
+        }
+        return question.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
+    }
+
+    private String normalizeSqlForDedup(String sql) {
+        if (sql == null) {
+            return "";
+        }
+        String normalized = sql.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
+        while (normalized.endsWith(";")) {
+            normalized = normalized.substring(0, normalized.length() - 1).trim();
+        }
+        return normalized;
+    }
+
+    private String buildDeterministicPointId(String collection, String normalizedQuestion, String normalizedSql) {
+        String raw = collection + "|" + normalizedQuestion + "|" + normalizedSql;
+        return UUID.nameUUIDFromBytes(raw.getBytes(StandardCharsets.UTF_8)).toString();
+    }
+
     private static class QuestionSqlMemoryItem {
         private final String question;
         private final String sql;
+        private final String normalizedQuestion;
+        private final String normalizedSql;
         private final long createdAtMillis;
 
-        private QuestionSqlMemoryItem(String question, String sql, long createdAtMillis) {
+        private QuestionSqlMemoryItem(
+                String question,
+                String sql,
+                String normalizedQuestion,
+                String normalizedSql,
+                long createdAtMillis) {
             this.question = question;
             this.sql = sql;
+            this.normalizedQuestion = normalizedQuestion;
+            this.normalizedSql = normalizedSql;
             this.createdAtMillis = createdAtMillis;
         }
     }

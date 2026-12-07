@@ -3,10 +3,11 @@ package org.sqlagent.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import org.sqlagent.application.query.QueryOrchestrator;
+import org.sqlagent.infrastructure.memory.ConversationMemoryService;
 import org.sqlagent.dto.PromptFeedbackRequest;
 import org.sqlagent.dto.QueryRequest;
 import org.sqlagent.dto.QueryResponse;
-import org.sqlagent.storage.feedback.PromptTraceStore;
+import org.sqlagent.infrastructure.trace.PromptTraceStore;
 
 import java.util.List;
 import java.util.HashMap;
@@ -17,9 +18,11 @@ import java.util.Map;
 public class QueryController {
 
     private final QueryOrchestrator queryOrchestrator;
+    private final ConversationMemoryService conversationMemoryService;
 
-    public QueryController(QueryOrchestrator queryOrchestrator) {
+    public QueryController(QueryOrchestrator queryOrchestrator, ConversationMemoryService conversationMemoryService) {
         this.queryOrchestrator = queryOrchestrator;
+        this.conversationMemoryService = conversationMemoryService;
     }
 
     /**
@@ -34,20 +37,19 @@ public class QueryController {
     public QueryResponse query(@RequestBody QueryRequest request) {
 
         QueryResponse response = new QueryResponse();
+        String question = request.getQuestion();
+        String database = request.getDatabase();
+        String normalizedDatabase = normalizeDatabase(database);
+        String sessionId = conversationMemoryService.normalizeSessionId(request.getSessionId());
+        response.setSessionId(sessionId);
         try {
-            // 1) 读取本次请求参数
-            String question = request.getQuestion();
-            String database = request.getDatabase();
-
-            // 2) 如果前端指定了数据库，先切到该库再继续后续流程
-            if (database != null && !database.isBlank()) {
-                String normalizedDatabase = database.trim();
-                queryOrchestrator.setActiveDatabase(database);
-                log.info("请求数据库切换: database={}", normalizedDatabase);
-            }
+            // 2) namespace 配置驱动切库（database + DDL table 列表）
+            queryOrchestrator.setActiveDatabase(normalizedDatabase);
+            log.info("请求数据库切换: database={}", normalizedDatabase);
 
             // 3) 统一走“生成 SQL -> 校验 -> 执行 -> 失败重试”的主链路
-            Map<String, Object> queryResult = queryOrchestrator.queryWithRetry(question);
+            String conversationContext = conversationMemoryService.buildContext(normalizedDatabase, sessionId);
+            Map<String, Object> queryResult = queryOrchestrator.queryWithRetry(question, conversationContext);
             String sql = (String) queryResult.getOrDefault("sql", "");
             List<Map<String, Object>> data = (List<Map<String, Object>>) queryResult.get("data");
             response.setStatus((String) queryResult.getOrDefault("status", "success"));
@@ -62,18 +64,39 @@ public class QueryController {
             if ("needs_clarification".equals(response.getStatus())) {
                 response.setAnswer(response.getClarificationQuestion());
                 response.setSql(response.getLastAttemptSql() != null ? response.getLastAttemptSql() : sql);
+                conversationMemoryService.appendTurn(
+                        normalizedDatabase,
+                        sessionId,
+                        question,
+                        response.getAnswer(),
+                        response.getSql()
+                );
                 return response;
             }
 
             // 5) SQL 执行成功后再生成自然语言回答
             String answer = queryOrchestrator.generateAnswer(question, data);
             response.setAnswer(answer);
+            conversationMemoryService.appendTurn(
+                    normalizedDatabase,
+                    sessionId,
+                    question,
+                    answer,
+                    sql
+            );
 
         } catch (Exception e) {
             // 统一兜底错误响应，避免前端拿到 500 页面
             response.setAnswer("查询失败");
             response.setError(e.getMessage());
             response.setStatus("error");
+            conversationMemoryService.appendTurn(
+                    normalizedDatabase,
+                    sessionId,
+                    question,
+                    response.getAnswer() + "：" + e.getMessage(),
+                    response.getSql()
+            );
             e.printStackTrace();
         }
 
@@ -100,9 +123,12 @@ public class QueryController {
                 if (traceRecord != null) {
                     String question = traceRecord.question();
                     String generatedSql = traceRecord.generatedSql();
-                    if (question != null && !question.isBlank() && generatedSql != null && !generatedSql.isBlank()) {
+                    boolean executionSuccess = "success".equalsIgnoreCase(traceRecord.executionStatus());
+                    if (executionSuccess && question != null && !question.isBlank() && generatedSql != null && !generatedSql.isBlank()) {
                         queryOrchestrator.rememberLikedSql(question, generatedSql);
                         savedToMemory = true;
+                    } else if (!executionSuccess) {
+                        log.info("跳过 Question-SQL 入库：traceId={}，executionStatus={}", request.getTraceId(), traceRecord.executionStatus());
                     }
                 }
             }
@@ -117,6 +143,13 @@ public class QueryController {
             result.put("error", e.getMessage());
             return result;
         }
+    }
+
+    private String normalizeDatabase(String database) {
+        if (database == null || database.isBlank()) {
+            return "";
+        }
+        return database.trim().toLowerCase();
     }
 
 }

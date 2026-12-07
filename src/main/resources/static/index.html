@@ -237,11 +237,15 @@
                                <option value="ssis">ssis</option>
                            </select>
                        </div>
-                       <span id="currentDatabaseBadge" style="background: #e0ecff; color: #2a5bd7; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: bold;">Current DB: taobao</span>
+                       <div style="display: flex; align-items: center; gap: 8px;">
+                           <span id="currentDatabaseBadge" style="background: #e0ecff; color: #2a5bd7; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: bold;">Current DB: taobao</span>
+                           <span id="currentSessionBadge" style="background: #ecfdf5; color: #047857; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: bold;">Session: -</span>
+                       </div>
                    </div>
                    <textarea id="question" placeholder="请输入问题，例如：统计最近30天的订单总数"></textarea>
                    <div class="actions">
                        <button class="primary" onclick="ask()">发送</button>
+                       <button class="secondary" type="button" onclick="resetConversation()">新会话</button>
                    </div>
                </div>
 
@@ -306,7 +310,8 @@
            lastSql: '',
            lastDatabase: 'taobao',
            lastPromptTraceId: '',
-           selectedPromptScore: 5
+           selectedPromptScore: 5,
+           sessionId: localStorage.getItem('sqlAgentSessionId') || ''
        };
 
        function getCurrentDatabase() {
@@ -331,6 +336,16 @@
 
        function setPromptFeedbackStatus(text) {
            elements.promptFeedbackStatus.innerText = text || '';
+       }
+
+       function setSessionIdLabel(sessionId) {
+           const badge = document.getElementById('currentSessionBadge');
+           if (!badge) {
+               return;
+           }
+           const text = sessionId && sessionId.trim() ? sessionId.trim() : '-';
+           const shortText = text.length > 10 ? text.substring(0, 10) + '...' : text;
+           badge.textContent = `Session: ${shortText}`;
        }
 
        function updatePromptFeedbackButtonState(enabled) {
@@ -405,10 +420,15 @@
                    headers: {
                        'Content-Type': 'application/json'
                    },
-                   body: JSON.stringify({ question, database })
+                   body: JSON.stringify({ question, database, sessionId: queryState.sessionId || '' })
                });
 
                const data = await response.json();
+               if (data.sessionId && data.sessionId.trim()) {
+                   queryState.sessionId = data.sessionId.trim();
+                   localStorage.setItem('sqlAgentSessionId', queryState.sessionId);
+                   setSessionIdLabel(queryState.sessionId);
+               }
 
                if (data.status === 'needs_clarification') {
                    handleNeedsClarification(data);
@@ -484,11 +504,21 @@
            }
        }
 
+       function resetConversation() {
+           queryState.sessionId = '';
+           localStorage.removeItem('sqlAgentSessionId');
+           setSessionIdLabel('');
+           setPromptFeedbackStatus('已切换到新会话');
+           setPromptTraceId('');
+           updatePromptFeedbackButtonState(false);
+       }
+
        window.onload = () => {
            updateCurrentDatabaseLabel();
            elements.databaseSelect.addEventListener('change', updateCurrentDatabaseLabel);
            updatePromptFeedbackButtonState(false);
            setPromptTraceId('');
+           setSessionIdLabel(queryState.sessionId);
            selectPromptScore(5);
        };
     </script>

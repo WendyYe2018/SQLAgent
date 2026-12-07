@@ -1,0 +1,24 @@
+Taobao 指标口径：DAU（Daily Active Users）
+KeyWord: DAU,日活,DAILY_ACTIVE_USERS,ACTIVE_USER,下单用户趋势
+
+一、当前库可用口径（固定）
+1) 本库暂无行为明细日志表（如 login/event/activity）。
+2) DAU 统一按“当日下单去重用户数”近似计算。
+3) 口径公式：orders.create_time + COUNT(DISTINCT orders.customer_id)。
+
+二、SQL 生成约束
+1) 仅使用真实存在的 orders/customer 字段，不允许臆造行为日志表。
+2) 时间按“自然日”聚合，推荐 CAST(o.create_time AS date)。
+3) DAU 去重字段固定为 customer_id。
+4) customers.register_time 仅用于“新增用户”统计，不用于 DAU。
+5) 若用户问“最近 N 天 DAU 趋势”，输出按天分组并按日期升序。
+
+三、SQL Server 模式示例（实际列名以 schema 为准）
+-- 最近30天 DAU 趋势（订单去重用户口径）
+SELECT
+    CAST(o.create_time AS date) AS stat_date,
+    COUNT(DISTINCT o.customer_id) AS dau
+FROM orders o
+WHERE o.create_time >= DATEADD(day, -30, GETDATE())
+GROUP BY CAST(o.create_time AS date)
+ORDER BY stat_date ASC;

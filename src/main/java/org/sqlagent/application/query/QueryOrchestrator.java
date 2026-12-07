@@ -4,29 +4,35 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.sqlagent.config.NamespaceDdlCatalog;
+import org.sqlagent.retrieval.enhancer.NamespaceQueryEnhancer;
 import org.sqlagent.retrieval.sqlmemory.QuestionSqlMemoryService;
-import org.sqlagent.db.DatabaseContextHolder;
+import org.sqlagent.infrastructure.db.DatabaseContextHolder;
 import org.sqlagent.db.SqlExecutor;
-import org.sqlagent.service.LlmGateway;
+import org.sqlagent.infrastructure.ai.LlmGateway;
 import org.sqlagent.storage.sqlmemory.QuestionSqlVectorStore;
 import org.sqlagent.retrieval.prompt.PromptContextAssembler;
 import org.sqlagent.retrieval.prompt.PromptTemplateService;
 import org.sqlagent.retrieval.prompt.PromptRoutingService;
 import org.sqlagent.retrieval.sop.SopRetrievalService;
-import org.sqlagent.storage.feedback.PromptTraceStore;
+import org.sqlagent.retrieval.sop.SopRetrievalResult;
+import org.sqlagent.infrastructure.trace.PromptTraceStore;
 import org.sqlagent.storage.metadata.DatabaseMetadataService;
 import org.sqlagent.db.SqlCleaner;
 import org.sqlagent.db.SqlValidator;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class QueryOrchestrator {
 
     private static final Logger log = LoggerFactory.getLogger(QueryOrchestrator.class);
+    private static final DateTimeFormatter TRACE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
 
     @Value("${ollama.prompt-max-tokens:12000}")
     private int promptMaxTokens;
@@ -45,6 +51,9 @@ public class QueryOrchestrator {
     private final QuestionSqlMemoryService questionSqlMemoryService;
     private final PromptTraceStore promptTraceStore;
     private final LlmGateway llmGateway;
+    private final NamespaceDdlCatalog namespaceDdlCatalog;
+    private final List<NamespaceQueryEnhancer> queryEnhancers;
+    private volatile String activeNamespace = "default";
 
     public QueryOrchestrator(
             DatabaseMetadataService databaseMetadataService,
@@ -57,7 +66,9 @@ public class QueryOrchestrator {
             DatabaseContextHolder databaseContextHolder,
             QuestionSqlMemoryService questionSqlMemoryService,
             PromptTraceStore promptTraceStore,
-            LlmGateway llmGateway) {
+            LlmGateway llmGateway,
+            NamespaceDdlCatalog namespaceDdlCatalog,
+            List<NamespaceQueryEnhancer> queryEnhancers) {
         this.databaseMetadataService = databaseMetadataService;
         this.promptTemplateService = promptTemplateService;
         this.sqlExecutor = sqlExecutor;
@@ -69,31 +80,34 @@ public class QueryOrchestrator {
         this.questionSqlMemoryService = questionSqlMemoryService;
         this.promptTraceStore = promptTraceStore;
         this.llmGateway = llmGateway;
+        this.namespaceDdlCatalog = namespaceDdlCatalog;
+        this.queryEnhancers = queryEnhancers;
     }
 
-    public void setActiveDatabase(String database) {
-        if (database != null && !database.isBlank()) {
-            // 请求级切库：SQL 执行、schema 读取、向量集合都跟随本次 database
-            databaseContextHolder.setCurrentDatabase(database);
-            questionSqlVectorStore.setDatabaseName(database);
-            databaseMetadataService.setActiveDatabaseName(database);
-            log.info("已切换 activeDatabase={}，collection={}，schema cache will refresh on next call", database, database);
-        }
+    public void setActiveDatabase(String namespaceOrDatabase) {
+        NamespaceDdlCatalog.NamespaceSelection selection = namespaceDdlCatalog.resolve(namespaceOrDatabase);
+        activeNamespace = selection.namespace();
+        databaseContextHolder.setCurrentDatabase(selection.database());
+        // question-sql 记忆仍按 namespace 维度，不与 DDL 表清单耦合
+        questionSqlVectorStore.setDatabaseName(activeNamespace);
+        databaseMetadataService.setActiveContext(activeNamespace, selection.database());
+        log.info("已切换 namespace={}，activeDatabase={}，ddlTables={}",
+                activeNamespace, selection.database(), selection.tables().size());
     }
 
     public String generateSql(String question) {
-        return generateSqlWithTrace(question, null, null).sql();
+        return generateSqlWithTrace(question, "", null, null).sql();
     }
 
     public String generateSql(String question, String lastSql, String lastError) {
-        return generateSqlWithTrace(question, lastSql, lastError).sql();
+        return generateSqlWithTrace(question, "", lastSql, lastError).sql();
     }
 
-    private SqlGenerationResult generateSqlWithTrace(String question, String lastSql, String lastError) {
+    private SqlGenerationResult generateSqlWithTrace(String question, String conversationContext, String lastSql, String lastError) {
         log.info("开始生成 SQL：question={}，retryContext={}",
                 preview(question, 120),
                 lastSql != null && !lastSql.isBlank());
-        PromptBuildResult promptBuildResult = buildSqlPrompt(question, lastSql, lastError);
+        PromptBuildResult promptBuildResult = buildSqlPrompt(question, conversationContext, lastSql, lastError);
         String prompt = promptBuildResult.prompt();
         log.debug("SQL 生成 Prompt 预览：{}", preview(prompt, 1200));
         if (fullPromptLoggingEnabled) {
@@ -109,6 +123,10 @@ public class QueryOrchestrator {
     }
 
     public Map<String, Object> queryWithRetry(String question) {
+        return queryWithRetry(question, "");
+    }
+
+    public Map<String, Object> queryWithRetry(String question, String conversationContext) {
         String sql = null;
         String lastError = null;
         String promptTraceId = null;
@@ -117,7 +135,7 @@ public class QueryOrchestrator {
         for (int i = 0; i < 3; i++) {
             try {
                 log.info("进入 SQL 重试轮次：attempt={}，question={}", i + 1, preview(question, 120));
-                SqlGenerationResult generation = generateSqlWithTrace(question, sql, lastError);
+                SqlGenerationResult generation = generateSqlWithTrace(question, conversationContext, sql, lastError);
                 String llmResponse = generation.sql();
                 promptTraceId = generation.traceId();
 
@@ -188,44 +206,63 @@ public class QueryOrchestrator {
         }
     }
 
-    private PromptBuildResult buildSqlPrompt(String question, String lastSql, String lastError) {
+    private PromptBuildResult buildSqlPrompt(String question, String conversationContext, String lastSql, String lastError) {
         // 重试上下文：把上一轮失败信息喂给模型，减少重复犯错
         String retryContext = (lastSql == null || lastError == null)
                 ? ""
                 : "Previous SQL:\n" + lastSql + "\n\nPrevious error:\n" + lastError;
 
+        NamespaceQueryEnhancer.QueryEnhancement enhancement = enhanceForNamespace(activeNamespace, question);
+        String questionForSopRetrieval = enhancement.questionForSopRetrieval();
+
         // 各 service 只返回各自字符串，这里统一组装 prompt 输入
+        String namespaceSystemPrompt = promptTemplateService.loadNamespaceSystemPrompt(activeNamespace);
         String relevantSchema = databaseMetadataService.getSchema();
-        String sampleRowsContext = databaseMetadataService.getSampleRowsContext();
-        SopRetrievalService.SopRetrievalResult sopRetrieval = sopRetrievalService.retrieveRelevantDatabaseSop(
-                databaseContextHolder.getCurrentDatabase(),
-                question,
+        SopRetrievalResult sopRetrieval = sopRetrievalService.retrieveRelevantDatabaseSop(
+                activeNamespace,
+                questionForSopRetrieval,
                 3
         );
-        QuestionSqlMemoryService.ExampleRetrievalResult examples = questionSqlMemoryService.retrieveExamples(question, 2);
-        double metadataScore = estimateMetadataConfidence(relevantSchema, sampleRowsContext);
+        QuestionSqlMemoryService.ExampleRetrievalResult examples = questionSqlMemoryService.retrieveExamples(
+                enhancement.normalizedQuestion(),
+                2
+        );
+        double metadataScore = estimateMetadataConfidence(relevantSchema);
+        NamespaceDdlCatalog.RoutingWeights routingWeights = namespaceDdlCatalog.resolveRoutingWeights(activeNamespace);
         PromptRoutingService.PromptRoutingDecision decision = promptRoutingService.decide(
+                activeNamespace,
                 sopRetrieval.confidence(),
                 metadataScore,
-                examples.confidence()
+                examples.confidence(),
+                routingWeights
         );
         boolean sopFirst = decision.route() == PromptRoutingService.PromptRoute.SOP_FIRST;
         String sopContext = sopFirst ? sopRetrieval.context() : "";
-        String sampleRowsForPrompt = sopFirst ? sampleRowsContext : "";
+        String sampleRowsForPrompt = "";
         String examplesContext = decision.useMemoryExamples() ? examples.block() : "";
         String examplesSection = decision.useMemoryExamples()
                 ? "Question-SQL Examples:\n\n" + examplesContext + "\n"
                 : "";
 
         PromptContextAssembler.PromptBudgetRatios ratios = budgetByRoute(decision.route());
-        log.info("Prompt 原始上下文：schemaChars={}，sampleChars={}，exampleChars={}，sopChars={}",
+        log.info("查询预处理完成：namespace={}，normalizedQuestion={}，timestamps={}，enhanceReason={}，extraKeywords={}",
+                activeNamespace,
+                preview(enhancement.normalizedQuestion(), 120),
+                enhancement.timestamps() == null ? 0 : enhancement.timestamps().size(),
+                enhancement.reason(),
+                String.join(",", enhancement.extraKeywords()));
+        log.info("Prompt 原始上下文：namespacePromptChars={}，schemaChars={}，sampleChars={}，exampleChars={}，sopChars={}",
+                namespaceSystemPrompt == null ? 0 : namespaceSystemPrompt.length(),
                 relevantSchema == null ? 0 : relevantSchema.length(),
-                sampleRowsForPrompt == null ? 0 : sampleRowsForPrompt.length(),
+                0,
                 examplesContext == null ? 0 : examplesContext.length(),
                 sopContext == null ? 0 : sopContext.length());
-        log.info("Prompt 路由决策：route={}，reason={}，sopScore={}，metadataScore={}，memoryScore={}，useMemory={}",
+        log.info("Prompt 路由决策：route={}，reason={}，weights=[sop={},ddl={},example={}]，sopScore={}，metadataScore={}，memoryScore={}，useMemory={}",
                 decision.route(),
                 decision.reason(),
+                routingWeights.sopWeight(),
+                routingWeights.ddlWeight(),
+                routingWeights.exampleWeight(),
                 decision.sopScore(),
                 decision.metadataScore(),
                 decision.memoryScore(),
@@ -242,10 +279,12 @@ public class QueryOrchestrator {
 
         String prompt = promptTemplateService.loadPrompt("sql-generation.txt");
         String finalPrompt = prompt
+                .replace("{{namespace_system_prompt}}", namespaceSystemPrompt == null ? "" : namespaceSystemPrompt)
                 .replace("{{schema}}", slices.schemaContext())
                 .replace("{{sample_rows}}", slices.sampleRowsContext())
                 .replace("{{question_sql_examples_section}}", examplesSection)
                 .replace("{{sop_context}}", slices.sopContext())
+                .replace("{{conversation_context}}", conversationContext == null ? "" : conversationContext)
                 .replace("{{question}}", question)
                 .replace("{{retry_context}}", retryContext);
 
@@ -258,7 +297,10 @@ public class QueryOrchestrator {
                 decision.route().name(),
                 decision.useMemoryExamples(),
                 finalPrompt,
-                sopRetrieval.selectedFileNames()
+                sopRetrieval.selectedFileNames(),
+                enhancement.reason(),
+                questionForSopRetrieval,
+                formatTimestamps(enhancement.timestamps())
         );
 
         log.info("Prompt 组装完成：schemaChars={}，sampleChars={}，exampleChars={}，sopChars={}，finalChars={}，maxTokens={}",
@@ -287,16 +329,12 @@ public class QueryOrchestrator {
         return normalized.substring(0, maxLength) + "...(truncated)";
     }
 
-    private double estimateMetadataConfidence(String schemaContext, String sampleRowsContext) {
+    private double estimateMetadataConfidence(String schemaContext) {
         boolean hasSchema = schemaContext != null && !schemaContext.isBlank() && !"- empty schema context".equals(schemaContext);
-        boolean hasSamples = sampleRowsContext != null && !sampleRowsContext.isBlank() && !"- no sample rows".equals(sampleRowsContext);
         if (!hasSchema) {
             return 0d;
         }
-        if (hasSamples) {
-            return 0.8d;
-        }
-        return 0.55d;
+        return 0.8d;
     }
 
     private PromptContextAssembler.PromptBudgetRatios budgetByRoute(PromptRoutingService.PromptRoute route) {
@@ -306,7 +344,35 @@ public class QueryOrchestrator {
         return new PromptContextAssembler.PromptBudgetRatios(0.60, 0.05, 0.35, 0.00);
     }
 
+    private NamespaceQueryEnhancer.QueryEnhancement enhanceForNamespace(String namespace, String question) {
+        if (queryEnhancers != null) {
+            for (NamespaceQueryEnhancer enhancer : queryEnhancers) {
+                if (enhancer != null && enhancer.supports(namespace)) {
+                    return enhancer.enhance(namespace, question);
+                }
+            }
+        }
+        String normalized = question == null ? "" : question.replaceAll("\\s+", " ").trim();
+        return new NamespaceQueryEnhancer.QueryEnhancement(
+                normalized,
+                normalized,
+                List.of(),
+                List.of(),
+                "fallback_no_enhancer"
+        );
+    }
+
     private record PromptBuildResult(String prompt, String traceId) {}
 
     private record SqlGenerationResult(String sql, String traceId) {}
+
+    private String formatTimestamps(List<java.time.LocalDateTime> timestamps) {
+        if (timestamps == null || timestamps.isEmpty()) {
+            return "";
+        }
+        return timestamps.stream()
+                .map(time -> time == null ? "" : TRACE_TIME_FORMATTER.format(time))
+                .filter(text -> !text.isBlank())
+                .collect(Collectors.joining(","));
+    }
 }

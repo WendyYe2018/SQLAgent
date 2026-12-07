@@ -1,0 +1,62 @@
+[
+  {
+    "id": "route-001",
+    "namespace": "ssis",
+    "sopScore": 0.92,
+    "metadataScore": 0.80,
+    "memoryScore": 0.55,
+    "sopWeight": 0.70,
+    "ddlWeight": 0.20,
+    "exampleWeight": 0.10,
+    "expectedRoute": "SOP_FIRST",
+    "expectedUseMemory": false
+  },
+  {
+    "id": "route-002",
+    "namespace": "ssis",
+    "sopScore": 0.01,
+    "metadataScore": 0.80,
+    "memoryScore": 0.55,
+    "sopWeight": 0.55,
+    "ddlWeight": 0.30,
+    "exampleWeight": 0.15,
+    "expectedRoute": "DDL_MEMORY_FALLBACK",
+    "expectedUseMemory": true
+  },
+  {
+    "id": "route-003",
+    "namespace": "ssis",
+    "sopScore": 0.03,
+    "metadataScore": 0.80,
+    "memoryScore": 0.02,
+    "sopWeight": 0.30,
+    "ddlWeight": 0.60,
+    "exampleWeight": 0.10,
+    "expectedRoute": "DDL_MEMORY_FALLBACK",
+    "expectedUseMemory": false
+  },
+  {
+    "id": "route-004",
+    "namespace": "ssis",
+    "sopScore": 0.40,
+    "metadataScore": 0.60,
+    "memoryScore": 0.70,
+    "sopWeight": 0.30,
+    "ddlWeight": 0.25,
+    "exampleWeight": 0.45,
+    "expectedRoute": "DDL_MEMORY_FALLBACK",
+    "expectedUseMemory": true
+  },
+  {
+    "id": "route-005",
+    "namespace": "ssis",
+    "sopScore": 0.20,
+    "metadataScore": 0.50,
+    "memoryScore": 0.30,
+    "sopWeight": 0.80,
+    "ddlWeight": 0.10,
+    "exampleWeight": 0.10,
+    "expectedRoute": "SOP_FIRST",
+    "expectedUseMemory": false
+  }
+]

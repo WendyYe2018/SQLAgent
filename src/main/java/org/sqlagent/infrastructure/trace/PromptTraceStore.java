@@ -1,10 +1,10 @@
-package org.sqlagent.storage.feedback;
+package org.sqlagent.infrastructure.trace;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
-import org.sqlagent.db.DatabaseContextHolder;
+import org.sqlagent.infrastructure.db.DatabaseContextHolder;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,13 +30,16 @@ public class PromptTraceStore {
             String route,
             boolean useMemoryExamples,
             String promptContent,
-            String sopFileNames) {
+            String sopFileNames,
+            String enhancementReason,
+            String sopRetrievalQuery,
+            String enhancementTimestamps) {
         ensureTable();
         String traceId = UUID.randomUUID().toString();
         JdbcTemplate jdbc = databaseContextHolder.getCurrentJdbcTemplate();
         String sql = "INSERT INTO dbo.PromptTraceFeedback (" +
-                "trace_id, question, database_name, sop_score, metadata_score, memory_score, route, use_memory_examples, prompt_content, sop_file_names" +
-                ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                "trace_id, question, database_name, sop_score, metadata_score, memory_score, route, use_memory_examples, prompt_content, sop_file_names, enhancement_reason, sop_retrieval_query, enhancement_timestamps" +
+                ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         jdbc.update(
                 sql,
                 traceId,
@@ -48,7 +51,10 @@ public class PromptTraceStore {
                 safe(route),
                 useMemoryExamples,
                 safe(promptContent),
-                safe(sopFileNames)
+                safe(sopFileNames),
+                safe(enhancementReason),
+                safe(sopRetrievalQuery),
+                safe(enhancementTimestamps)
         );
         return traceId;
     }
@@ -93,7 +99,7 @@ public class PromptTraceStore {
         ensureTable();
         JdbcTemplate jdbc = databaseContextHolder.getCurrentJdbcTemplate();
         return jdbc.query(
-                "SELECT trace_id, question, generated_sql, database_name FROM dbo.PromptTraceFeedback WHERE trace_id = ?",
+                "SELECT trace_id, question, generated_sql, database_name, execution_status FROM dbo.PromptTraceFeedback WHERE trace_id = ?",
                 rs -> {
                     if (!rs.next()) {
                         return null;
@@ -102,7 +108,8 @@ public class PromptTraceStore {
                             rs.getString("trace_id"),
                             rs.getString("question"),
                             rs.getString("generated_sql"),
-                            rs.getString("database_name")
+                            rs.getString("database_name"),
+                            rs.getString("execution_status")
                     );
                 },
                 traceId.trim()
@@ -131,6 +138,9 @@ public class PromptTraceStore {
                             "use_memory_examples BIT NOT NULL, " +
                             "prompt_content NVARCHAR(MAX) NOT NULL, " +
                             "sop_file_names NVARCHAR(1000) NULL, " +
+                            "enhancement_reason NVARCHAR(256) NULL, " +
+                            "sop_retrieval_query NVARCHAR(MAX) NULL, " +
+                            "enhancement_timestamps NVARCHAR(1000) NULL, " +
                             "generated_sql NVARCHAR(MAX) NULL, " +
                             "execution_status VARCHAR(64) NULL, " +
                             "error_message NVARCHAR(2000) NULL, " +
@@ -194,6 +204,18 @@ public class PromptTraceStore {
                             "ALTER TABLE dbo.PromptTraceFeedback ADD sop_file_names NVARCHAR(1000) NULL"
             );
             databaseContextHolder.getCurrentJdbcTemplate().execute(
+                    "IF COL_LENGTH('dbo.PromptTraceFeedback', 'enhancement_reason') IS NULL " +
+                            "ALTER TABLE dbo.PromptTraceFeedback ADD enhancement_reason NVARCHAR(256) NULL"
+            );
+            databaseContextHolder.getCurrentJdbcTemplate().execute(
+                    "IF COL_LENGTH('dbo.PromptTraceFeedback', 'sop_retrieval_query') IS NULL " +
+                            "ALTER TABLE dbo.PromptTraceFeedback ADD sop_retrieval_query NVARCHAR(MAX) NULL"
+            );
+            databaseContextHolder.getCurrentJdbcTemplate().execute(
+                    "IF COL_LENGTH('dbo.PromptTraceFeedback', 'enhancement_timestamps') IS NULL " +
+                            "ALTER TABLE dbo.PromptTraceFeedback ADD enhancement_timestamps NVARCHAR(1000) NULL"
+            );
+            databaseContextHolder.getCurrentJdbcTemplate().execute(
                     "IF COL_LENGTH('dbo.PromptTraceFeedback', 'retry_context') IS NOT NULL " +
                             "ALTER TABLE dbo.PromptTraceFeedback DROP COLUMN retry_context"
             );
@@ -212,5 +234,6 @@ public class PromptTraceStore {
             String traceId,
             String question,
             String generatedSql,
-            String databaseName) {}
+            String databaseName,
+            String executionStatus) {}
 }

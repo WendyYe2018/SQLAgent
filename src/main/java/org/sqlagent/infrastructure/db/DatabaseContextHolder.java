@@ -1,4 +1,4 @@
-package org.sqlagent.db;
+package org.sqlagent.infrastructure.db;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;

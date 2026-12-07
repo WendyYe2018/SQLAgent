@@ -1,0 +1,158 @@
+[
+  {
+    "id": "sop-001",
+    "namespace": "ssis",
+    "question": "SSIS 2024-11-01 08:00:00.000 有 WORKER_ALLOCATION_FAILED 为什么",
+    "topN": 3,
+    "sparseWeight": 0.65,
+    "denseWeight": 0.35,
+    "minHybridScore": 0.08,
+    "keywordBoost": 10,
+    "docs": [
+      {
+        "fileName": "WORKER_ALLOCATION_FAILED.txt",
+        "content": "KeyWord: WORKER_ALLOCATION_FAILED\nAction: check BatchPoolId from EventLog."
+      },
+      {
+        "fileName": "general_timeout.txt",
+        "content": "KeyWord: TIMEOUT\nAction: verify source timeout."
+      }
+    ],
+    "denseScores": {
+      "worker_allocation_failed.txt": 0.92,
+      "general_timeout.txt": 0.12
+    },
+    "expectedTopFile": "WORKER_ALLOCATION_FAILED.txt",
+    "expectedRouteHint": "SOP_FIRST"
+  },
+  {
+    "id": "sop-002",
+    "namespace": "ssis",
+    "question": "IR worker allocation failed 告警排查",
+    "topN": 3,
+    "sparseWeight": 0.80,
+    "denseWeight": 0.20,
+    "minHybridScore": 0.10,
+    "keywordBoost": 12,
+    "docs": [
+      {
+        "fileName": "WORKER_ALLOCATION_FAILED.txt",
+        "content": "KeyWord: WORKER_ALLOCATION_FAILED\nAction: check BatchPoolId from EventLog."
+      },
+      {
+        "fileName": "queue_delay.txt",
+        "content": "KeyWord: QUEUE_DELAY\nAction: review backlog."
+      }
+    ],
+    "denseScores": {
+      "worker_allocation_failed.txt": 0.70,
+      "queue_delay.txt": 0.55
+    },
+    "expectedTopFile": "WORKER_ALLOCATION_FAILED.txt",
+    "expectedRouteHint": "SOP_FIRST"
+  },
+  {
+    "id": "sop-003",
+    "namespace": "ssis",
+    "question": "最近 pipeline 超时告警",
+    "topN": 3,
+    "sparseWeight": 0.65,
+    "denseWeight": 0.35,
+    "minHybridScore": 0.25,
+    "keywordBoost": 10,
+    "docs": [
+      {
+        "fileName": "WORKER_ALLOCATION_FAILED.txt",
+        "content": "KeyWord: WORKER_ALLOCATION_FAILED\nAction: check BatchPoolId from EventLog."
+      },
+      {
+        "fileName": "general_timeout.txt",
+        "content": "KeyWord: TIMEOUT\nAction: verify source timeout."
+      }
+    ],
+    "denseScores": {
+      "worker_allocation_failed.txt": 0.15,
+      "general_timeout.txt": 0.18
+    },
+    "expectedTopFile": "",
+    "expectedRouteHint": "DDL_MEMORY_FALLBACK"
+  },
+  {
+    "id": "sop-004",
+    "namespace": "ssis",
+    "question": "worker allocation failed 处理步骤",
+    "topN": 3,
+    "sparseWeight": 0.40,
+    "denseWeight": 0.60,
+    "minHybridScore": 0.08,
+    "keywordBoost": 6,
+    "docs": [
+      {
+        "fileName": "WORKER_ALLOCATION_FAILED.txt",
+        "content": "KeyWord: WORKER_ALLOCATION_FAILED\nAction: check BatchPoolId from EventLog."
+      },
+      {
+        "fileName": "general_timeout.txt",
+        "content": "KeyWord: TIMEOUT\nAction: verify source timeout."
+      }
+    ],
+    "denseScores": {
+      "worker_allocation_failed.txt": 0.68,
+      "general_timeout.txt": 0.20
+    },
+    "expectedTopFile": "WORKER_ALLOCATION_FAILED.txt",
+    "expectedRouteHint": "SOP_FIRST"
+  },
+  {
+    "id": "sop-005",
+    "namespace": "ssis",
+    "question": "告警很多 但没有明确错误码",
+    "topN": 3,
+    "sparseWeight": 0.65,
+    "denseWeight": 0.35,
+    "minHybridScore": 0.35,
+    "keywordBoost": 10,
+    "docs": [
+      {
+        "fileName": "WORKER_ALLOCATION_FAILED.txt",
+        "content": "KeyWord: WORKER_ALLOCATION_FAILED\nAction: check BatchPoolId from EventLog."
+      },
+      {
+        "fileName": "general_timeout.txt",
+        "content": "KeyWord: TIMEOUT\nAction: verify source timeout."
+      }
+    ],
+    "denseScores": {
+      "worker_allocation_failed.txt": 0.22,
+      "general_timeout.txt": 0.19
+    },
+    "expectedTopFile": "",
+    "expectedRouteHint": "DDL_MEMORY_FALLBACK"
+  },
+  {
+    "id": "sop-006",
+    "namespace": "ssis",
+    "question": "请分析WORKER_ALLOCATION_FAILED错误",
+    "topN": 3,
+    "sparseWeight": 0.50,
+    "denseWeight": 0.50,
+    "minHybridScore": 0.08,
+    "keywordBoost": 14,
+    "docs": [
+      {
+        "fileName": "WORKER_ALLOCATION_FAILED.txt",
+        "content": "KeyWord: WORKER_ALLOCATION_FAILED\nAction: check BatchPoolId from EventLog."
+      },
+      {
+        "fileName": "network_error.txt",
+        "content": "KeyWord: NETWORK\nAction: check network path."
+      }
+    ],
+    "denseScores": {
+      "worker_allocation_failed.txt": 0.75,
+      "network_error.txt": 0.33
+    },
+    "expectedTopFile": "WORKER_ALLOCATION_FAILED.txt",
+    "expectedRouteHint": "SOP_FIRST"
+  }
+]

@@ -1,4 +1,4 @@
-WORKER_ALLOCATION_FAILED
+KeyWord: WORKER_ALLOCATION_FAILED
 
 Objective:
 - Find BatchPoolId values for SSISIR_ErrorSummary rows whose ErrorCode = 'WORKER_ALLOCATION_FAILED'.
@@ -10,16 +10,48 @@ Example pattern:
 - BatchPoolId=ssisir-prod-pool-eastus-01
 - Expected output: ssisir-prod-pool-eastus-01
 
-WITH CTE AS
-(
-    SELECT
-        e.ExecutionId,
-        value AS Line
-    FROM SSISIR_EventLog e
-    CROSS APPLY STRING_SPLIT(e.Message, CHAR(10))
-)
-SELECT
-    ExecutionId,
-    REPLACE(Line, 'BatchPoolId=', '') AS BatchPoolId
-FROM CTE
-WHERE Line LIKE 'BatchPoolId=%';
+[Please use the following directly!!! only change starttime and endtime values to your desired range]
+
+
+When the user provides an exact timestamp, treat it as an incident occurrence time rather than an exact database StartTime value.
+
+Generate a diagnostic time window around the incident time:
+
+StartTime = IncidentTime - 1 hour
+EndTime = IncidentTime + 1 hour
+
+Examples:
+
+User:
+2024-11-01 08:00:00.000 这个时间有WORKER_ALLOCATION_FAILED错误报警
+
+Reasoning:
+IncidentTime = 2024-11-01 08:00:00.000
+
+Derived Parameters:
+StartTime = 2024-11-01 07:00:00.000
+EndTime = 2024-11-01 09:00:00.000
+
+Use these derived parameters when querying SSISIR_ErrorSummary.
+
+Never generate:
+WHERE StartTime = '2024-11-01 08:00:00.000'
+
+Prefer:
+WHERE StartTime BETWEEN @StartTime AND @EndTime
+
+DECLARE @StartTime DATETIME = '2024-11-01 00:10:00.000';
+DECLARE @EndTime   DATETIME = '2024-11-01 22:00:00.000';
+
+SELECT DISTINCT
+    SUBSTRING(
+        el.Message,
+        CHARINDEX('BatchPoolId=', el.Message) + LEN('BatchPoolId='),
+        LEN(el.Message)
+    ) AS BatchPoolId
+FROM SSISIR_ErrorSummary es
+INNER JOIN SSISIR_EventLog el
+    ON es.ExecutionId = el.ExecutionId
+WHERE es.ErrorCode = 'WORKER_ALLOCATION_FAILED'
+  AND es.StartTime BETWEEN @StartTime AND @EndTime
+  AND el.Message LIKE '%BatchPoolId%';

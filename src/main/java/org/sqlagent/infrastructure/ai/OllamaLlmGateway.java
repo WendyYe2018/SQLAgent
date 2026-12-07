@@ -1,4 +1,4 @@
-package org.sqlagent.service;
+package org.sqlagent.infrastructure.ai;
 
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.model.ollama.OllamaChatModel;
